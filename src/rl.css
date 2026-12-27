@@ -1,0 +1,85 @@
+.rLab h3+p,.rLab .label+h3{margin-top:8px}
+.rLab .st{margin:18px 0}.rLab .st td,.rLab .st th{padding:13px 16px 13px 0}
+.rLab img,.rClose{display:block;width:100%;height:auto;border-radius:10px}
+.rLab figcaption{margin-top:8px}.rStrip{margin:14px 0 20px}
+.rFrames{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.rFrames b,.rFrames span{display:block}.rFrames span{color:var(--teal);font:12px var(--mono);margin:10px 0 4px}.rFrames b{font-size:14px}
+.rLab .sceneCopy{margin-bottom:26px}.rLab .label{display:block}
+.rLoop,.rPair,.rContact,.rPort,.rLink{display:grid;gap:24px;margin:24px 0}
+.rLoop{grid-template-columns:repeat(4,1fr);gap:22px}
+.rLoop>div{border-top:2px solid var(--teal);padding:14px 0;position:relative}
+.rLoop span{font:600 13px var(--mono);display:block;color:var(--teal);margin-bottom:9px}
+.rLoop>div:after{position:absolute;content:"→";font-size:24px;top:-22px;right:0;color:var(--teal);background:var(--paper)}
+.rLoop>div:last-child:after{display:none}
+.rCard{border:1px solid var(--rule);border-radius:14px;background:white;padding:22px;margin:22px 0}
+.rCard .fine{margin-top:12px}.rCard .note{margin:12px 0}
+.rCells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rCell{padding:15px 10px;text-align:center;border:1px solid #c1d6cc;border-radius:8px;background:rgba(85,183,139,calc(.04 + var(--tone)*.47))}
+.rCell span,.rCell b{display:block;font-size:14px}.rCell b{font:400 28px var(--serif);margin-top:6px;font-variant-numeric:tabular-nums}
+.rPair{grid-template-columns:1fr 1fr;gap:28px}.rPair h3,.rProtocol h3,.rLink h3{font-size:19px}
+.rPair p,.rContact p,.rLoop b,.rLink p,.rProtocol p,.rList li{font-size:15px}
+.rTint>div{border-top:3px solid var(--teal);padding-top:13px}.rTint>div+div{border-color:var(--violet)}.rTint>div+div .label{color:var(--violet)}
+.rTrainer h3{margin-top:6px}.rSeed,.rBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.rSeed span{margin:0 auto 0 0}
+.rBar{display:grid;grid-template-columns:145px 1fr 112px;gap:14px;margin:16px 0}.rBar>div{height:22px;border-radius:4px;overflow:hidden;background:#ecf0ee}.rBar i{display:block;height:100%;background:var(--f)}
+.rBar b,.rBar strong{color:var(--f)}.rBar strong{text-align:right;font:600 16px var(--mono)}
+.rProtocol>div{display:grid;grid-template-columns:40px 1fr;gap:12px;border-top:1px solid var(--rule);padding:17px 0}
+.rProtocol span{font:500 23px var(--serif);color:var(--teal)}
+.rContact{grid-template-columns:1.03fr 1fr;align-items:center;background:white;border:1px solid var(--rule);border-radius:14px;padding:16px;gap:28px}
+.rContact .choice{margin:16px 0 8px}.rContact .fine{font-size:13px;min-height:3.2em}
+.rpOne,.rpTwo{display:inline-block}.rpOne:before,.rpTwo:before{content:"";width:.75em;height:.75em;display:inline-block;background:#00cbef;border-radius:50%;margin-right:6px;border:1px solid #15677b}
+.rpTwo:before{background:#ff9136;border-color:#7c380e;border-radius:0;transform:rotate(45deg)}
+.rPort{grid-template-columns:1fr 2.3fr;align-items:center}.rList{padding-left:1.15em}.rList li{padding:4px 0 4px 5px}.rList li::marker{font:600 14px var(--mono);color:var(--teal)}
+.rLink{background:var(--sky);padding:18px 22px;grid-template-columns:1fr auto;align-items:center;border-radius:10px}
+.rLink .cta{font-size:14px;font-weight:600}.rVis{max-width:960px;margin:0 auto}.rVis .bBar{margin-top:10px}.rVis output{font:13px var(--mono);color:var(--quiet)}
+#rWipe{position:relative;isolation:isolate;--cut:43%;overflow:hidden;border-radius:11px}
+#rWipe img{border-radius:0;pointer-events:none}.rFlat{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rWipe i{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 4px #0007}
+#rWipe:after{pointer-events:none;content:"↔";display:grid;place-items:center;color:var(--ink);width:42px;height:42px;border-radius:50%;background:white;position:absolute;left:var(--cut);top:50%;transform:translate(-50%,-50%);font:24px var(--sans);box-shadow:0 2px 10px #0004}
+#rSplit{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#rWipe:focus-within{outline:3px solid #c38234;outline-offset:3px}
+@media screen{
+ #newton[data-pad="1"] .rPad2,#newton[data-pad="2"] .rPad1,#newton[data-pad="none"] .rMarks{display:none}
+ .rLab .bBar button{min-height:38px}.rLab .bBar .choice{gap:5px}
+ #start .quick{gap:12px 17px}
+}
+@media screen and (min-width:1031px){nav{gap:8px}nav a{font-size:11.8px}}
+@media screen and (max-width:1250px) and (min-width:1031px){.navprint{display:none}}
+@media screen and (max-width:920px){
+ .rFrames{grid-template-columns:repeat(3,1fr)}.rContact,.rLink{grid-template-columns:1fr;gap:15px}.rLink .cta{justify-self:start}
+ .rContact figure{max-width:470px}.rPort{grid-template-columns:1fr 2fr}
+}
+@media screen and (max-width:690px){
+ .rLab .st td,.rLab .st th{padding:6px 0}
+ .rPort,.rPair{grid-template-columns:1fr;gap:14px}.rLoop{grid-template-columns:1fr 1fr;gap:14px 20px}
+ .rFrames{gap:12px 7px}.rFrames b,.rFrames span{font-size:12px}.rLoop b{font-size:14px}
+ .rCard,.rContact,.rLink{padding:14px}.rCell{padding:10px 1px}.rCell b{font-size:16px}.rCell span{font-size:11px}
+ .rCells{gap:3px}.rTrainer .choice button,.rLab .choice button{padding:7px 9px;min-height:41px}
+ .rSeed span{width:100%}.rSeed button{font-size:13px;padding:8px}
+ .rBar{grid-template-columns:1fr auto;gap:7px}.rBar>div{grid-row:2;grid-column:span 2}.rBar b,.rBar strong{font-size:14px}
+ .rContact .fine{min-height:0}.rProtocol>div{grid-template-columns:27px 1fr;gap:6px}.rPort figure{max-width:270px}.rLoop>div:nth-child(2):after{display:none}
+}
+@media print{
+ #guideindex ul{gap:3px 8px}#guideindex li{font-size:8.5pt}
+ .rLab .st,.rLoop,.rPair,.rContact,.rPort,.rLink,.rLab .sceneCopy,.rCard,.rStrip{margin:13px 0}
+ .rLab .st td,.rLab .st th{padding:8px 11px 8px 0}
+ .rLab h3,.rPair h3,.rProtocol h3,.rLink h3{font-size:13pt}
+ .rPair p,.rContact p,.rLoop b,.rLink p,.rProtocol p,.rList li,.rLab .sceneCopy p,.rLab .st{font-size:10pt}
+ .rLab .note,.rLab .fine,.rLab .ref,.rLab figcaption{font-size:8.9pt}
+ .rLoop{gap:16px}.rLoop>div{padding:9px 0 4px}.rLoop span{font-size:9pt}.rLoop>div:after{background:white}
+ .rFrames{gap:6px}.rFrames b,.rFrames span{font-size:8pt}.rLab .sceneCopy>div{padding:14px}
+ .rPass{display:grid;grid-template-columns:52px 1fr;align-items:center;margin:5px 0}
+ .rCell{padding:5px 0}.rCell span,.rPass>b{font-size:8pt}.rCell b{font-size:12pt;margin-top:2px}
+ .rPair,.rPort,.rContact{gap:18px}.rProtocol>div{padding:11px 0;grid-template-columns:28px 1fr}
+ .rProtocol h3+p,.rLab h3+p{margin-top:5px}.rLab p+p{margin-top:7px}
+ .rLink,.rCard,.rContact{padding:12px}.rCard .bBar{margin-bottom:8px}
+ .rPort{grid-template-columns:1fr 2fr}.rList li{padding:3px}
+ .rLink .cta{display:block;background:none;padding:5px;color:var(--teal);text-decoration:underline;font-size:9pt}
+ .rLab .bTake{margin-top:12px}.rTrainer .fine{margin-top:6px}
+}
+@media print{
+ #start .hero figure{width:76%}
+ #rl .bTake{padding:8px 12px}
+ #rl .sceneCopy{margin:10px 0}
+ #rl .st{margin:10px 0}#rl .st td,#rl .st th{padding:6px 10px 6px 0}
+ .rLab .sceneCopy h3{font-size:12pt}
+}

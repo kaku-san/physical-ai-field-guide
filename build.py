@@ -17,6 +17,31 @@ def embed(name, mime):
     return "data:" + mime + ";base64," + base64.b64encode((ROOT / "media" / name).read_bytes()).decode("ascii")
 
 
+def practice_chapter():
+    photos = [(0, "Start"), (40, "Close request"), (51, "Both pads touch"),
+              (60, "Lift"), (72, "Over the plate"), (76, "Goal reached")]
+    frames = "".join(
+        f'<div><img src="{embed(f"bowl-{step}.jpg", "image/jpeg")}" alt="Inkling replay at step {step}">'
+        f'<span>Step {step}</span><b>{title}</b></div>' for step, title in photos)
+    camera = json.loads((ROOT / "data/contacts.json").read_text())
+    if [camera[k] for k in ("width", "height", "trial", "step")] != [1280,720,0,65]:
+        raise ValueError("Check the observer camera calibration and replay step")
+    marks, counts = [], [0,0]
+    for contact in camera["contacts"]:
+        finger = ["gripper0_finger_joint1_tip","gripper0_finger_joint2_tip"].index(contact["body"])
+        counts[finger] += 1
+        point = ('<circle r="2.25" fill="#05d9f9"/>' if finger == 0 else
+                 '<path d="M0,-3L3,0 0,3 -3,0Z" fill="#ff9237"/>')
+        marks.append(f'<g class="rMarks rPad{finger+1}" transform="translate({contact["x"]} {contact["y"]})"'
+                     f' stroke="#052b37" stroke-width="0.55">{point}</g>')
+    if counts != [3,4]:
+        raise ValueError("Fingertip contact counts differ from the lesson")
+    html = read("rl.html").replace("__FRAMES__", frames).replace("__POINTS__", "".join(marks))
+    for name in ("raw", "studio", "agent"):
+        html = html.replace("__"+name.upper()+"__", embed(name+".jpg", "image/jpeg"))
+    return html.replace("__LAB__", LAB)
+
+
 def build():
     guide = read("guide-base.html")
 
@@ -32,8 +57,8 @@ def build():
     change("26 December 2026</div>\n<h1>", "27 December 2026</div>\n<h1>")
     change("Research snapshot · 26 Dec 2026", "Research · 26 Dec 2026 &nbsp; / &nbsp; Bowl lab · 27 Dec 2026")
     change("Measurements are the research teams’ reports, reviewed on 26 December 2026. I did not rerun physical trials.", 'The <a href="#bowl">bowl lab</a> uses our simulation results and Kratik’s recorded actions. Other measurements come from the teams’ reports, reviewed on 26 December 2026. We ran no physical trials.')
-    before('<a href="#teams">Planning</a>', '<a href="#bowl">Bowl lab</a>')
-    change('<a class="cta" href="#inkling">Explore Kratik’s experiment ↓</a>', '<a class="cta" href="#bowl">Open the bowl lab ↓</a><a href="#inkling">Kratik’s experiment</a>')
+    before('<a href="#teams">Planning</a>', '<a href="#bowl">Bowl lab</a><a href="#rl">RL lab</a>')
+    change('<a class="cta" href="#inkling">Explore Kratik’s experiment ↓</a>', '<a class="cta" href="#rl">Learn by practice ↓</a><a href="#bowl">Bowl lab</a><a href="#render">Compare renders</a><a href="#superdex">SuperDex Lab</a><a href="#inkling">Kratik’s experiment</a>')
     change("then see how Kratik Lodha taught a general AI model to move a virtual arm by writing numbers.", "then compare Kratik’s Inkling with our Versal-9B on the same simulated bowl task.")
     before('<div class="printonly" id="stackbook">', '<p class="readnext screenonly"><a href="#bowl">See layers 4, 7 and 11 in the bowl lab ↓</a></p>')
     before('<button type="button" data-key="29">Bottle on rack</button>', '<button type="button" data-key="0">Black bowl</button>')
@@ -42,10 +67,10 @@ def build():
     before('<a href="#voyager">GPT-Ada vs. 6.3</a>', '<a href="#bowl-tests">Our bowl trials</a>')
     before('<div id="yamtime"></div>', '<p class="screenonly fine">Compare this real desk demo with <a href="#bowl-tests">our simulated bowl test</a>.</p>')
     change("I checked the scores against the published logs.", 'See <a href="#bowl">our bowl comparison</a> and its <a href="' + LAB + '/benchmark/APPROACH.md">measurements</a>.')
-    # The lab follows the Inkling chapter and adds four A4 pages.
+    # Four pages on the bowl trials and eight on learning by practice.
     guide = re.sub(r'<li><b>([0-9]{2})</b><a href="#',
-                   lambda m: m[0].replace(m[1], str(int(m[1])+4)) if int(m[1])>=15 else m[0], guide)
-    before('<li><b>19</b><a href="#teams">', '<li><b>15</b><a href="#bowl">Bowl lab · replay</a></li><li><b>16</b><a href="#bowl-height">Timing the grasp</a></li><li><b>17</b><a href="#bowl-tests">Astra and the fingers</a></li>')
+                   lambda m: m[0].replace(m[1], str(int(m[1])+12)) if int(m[1])>=15 else m[0], guide)
+    before('<li><b>27</b><a href="#teams">', '<li><b>15</b><a href="#bowl">Bowl lab · replay</a></li><li><b>16</b><a href="#bowl-height">Timing the grasp</a></li><li><b>17</b><a href="#bowl-tests">Astra and the fingers</a></li><li><b>19</b><a href="#rl">Reinforcement learning</a></li><li><b>21</b><a href="#rl-practice">Practice resets</a></li><li><b>22</b><a href="#rpilot">Bowl experiment</a></li><li><b>24</b><a href="#newton">Newton and contact</a></li><li><b>25</b><a href="#render">Recreate the view</a></li><li><b>26</b><a href="#superdex">SuperDex Lab</a></li>')
     audit = json.loads((ROOT / "data/audit.json").read_text())
     if len(audit["trials"]) != 3:
         raise ValueError("Expected three matched starting scenes")
@@ -55,9 +80,12 @@ def build():
             if len(trial[k]["height_cm_through_close"]) != trial[k]["first_close"]+1:
                 raise ValueError("Incomplete trace")
     before('<section id="teams" class="piece">', read("bowl.html").replace("__LAB__", LAB))
+    change('<a href="#teams">Continue · PI and LatentVerse ↓</a>', '<a href="#rl">Next · Learn with rewards ↓</a>')
+    before('<section id="teams" class="piece">', practice_chapter())
     before('document.querySelectorAll("table").forEach', read("bowl.js").replace(
         "__AUDIT__", json.dumps(audit, separators=(",", ":"), allow_nan=False)))
-    before('</style></body></html>', read('bowl.css'))
+    before('document.querySelectorAll("table").forEach', read("rl.js").replace("__PRACTICE__", read("practice.js")))
+    before('</style></body></html>', read('bowl.css') + read('rl.css'))
     guide = guide.replace('__STILL__', embed('step40.jpg', 'image/jpeg'))
     change('__CHART__', embed('height.png', 'image/png'))
     change('__VIDEO__', embed('comparison.mp4', 'video/mp4'))

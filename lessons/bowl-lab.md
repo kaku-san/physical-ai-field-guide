@@ -55,3 +55,5 @@ We kept Versal’s base model fixed and trained a small add-on using 41 bowl dem
 Three familiar scenes help locate a failure. We would need fresh scenes to see whether a fix generalizes.
 
 [Kratik’s method](https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md) · [Published controls](https://huggingface.co/datasets/kratikl/Inkling-MuJoCo/tree/26348aa682bbb4405d0c9ea7b0a214d162774ceb/evaluation/official) · [Our measurements](../data/audit.json) · [Timing investigation](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/APPROACH.md) · [Live comparison](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/LIVE.md)
+
+[Next lesson · How can a robot learn from a missed bowl? →](reinforcement-learning.md)

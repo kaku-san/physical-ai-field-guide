@@ -1,0 +1,159 @@
+<section id="rl" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 1 of 8 &nbsp; · &nbsp; Same bowl</div>
+<h2>Who tells the robot what to do?</h2></div>
+<p>At step 40, Inkling’s fingers are at the rim. Should they close? We can show a learner what an expert did or let it try and see whether the bowl lands on the plate.</p></div>
+<figure class="rStrip"><div class="rFrames">__FRAMES__</div>
+<figcaption>Inkling replay · trial 0. These six frames show one successful attempt. The exercise uses simplified rules.</figcaption></figure>
+<div class="sceneCopy"><div><span class="label">Imitation learning</span><h3>“What did the demonstrator do here?”</h3><p>A recording pairs a view of the bowl with the next movements. The learner predicts those movements, measures how far it missed and adjusts its model. This form of imitation is called <b>behavior cloning</b>.</p></div>
+<div><span class="label">Reinforcement learning · RL</span><h3>“Which choice leads to a placement?”</h3><p>The learner tries a movement. Physics changes the scene. The task gives a number called a <b>reward</b>. The learner uses many attempts to favor choices that lead to higher total reward, even several moves later.</p></div></div>
+<h3>What happened in our lab?</h3>
+<table class="st"><thead><tr><th>Run</th><th>What taught the hand?</th><th>What changed during a trial?</th></tr></thead><tbody>
+<tr><th>Kratik’s Inkling</th><td>1,604 demonstrations, 40 tasks. The adapter wrote actions as numbers.</td><td>We replayed his saved commands. The replay trained nothing.</td></tr>
+<tr><th>Our Versal-9B</th><td>41 bowl demonstrations. We trained an adapter and kept the base fixed.</td><td>Fresh images changed the next plan. The learned weights stayed fixed.</td></tr>
+<tr><th>Versal + Astra</th><td>Same trained adapter. Astra could change the instruction or grip rule at five checkpoints.</td><td>Astra helped keep the fingers closed. Neither system learned from the final score.</td></tr>
+</tbody></table>
+<p class="bTake"><b>Scoring a robot is only the first step.</b> Both Versal runs scored 0/3. We used the score to evaluate them. RL would feed outcomes into training to change later decisions.</p>
+<p class="fine">A <b>policy</b> chooses an action from an observation. A VLA uses vision and language to produce actions. It can learn by imitation, RL or both. A small policy can also learn without language.</p>
+<p class="ref"><a href="https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md">Kratik’s method</a> · <a href="__LAB__/benchmark/TUNING.md">Our training</a> · <a href="__LAB__/benchmark/LIVE.md">Live test</a> · <a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro.html">RL basics</a></p>
+<div class="readnext screenonly"><a href="#credit">Next · How credit moves back ↓</a><a href="#rl-practice">Try the learning experiment</a><a href="#render">See the two renderings</a></div>
+</section>
+
+<section id="credit" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 2 of 8 &nbsp; · &nbsp; Delayed rewards</div>
+<h2>How does a good grasp get credit?</h2></div>
+<p>Imagine the robot scores <b>1</b> when the bowl lands on the plate and <b>0</b> on every other move. Closing the fingers earns zero even in a perfect attempt. How can it learn to close?</p></div>
+<div class="rLoop"><div><span>01 &nbsp; Observe</span><b>The rim is between the fingers.</b></div><div><span>02 &nbsp; Act</span><b>Try closing the fingers.</b></div><div><span>03 &nbsp; Simulate</span><b>The fingers touch. Reward is 0.</b></div><div><span>04 &nbsp; Learn</span><b>Is the new situation promising?</b></div></div>
+<h3>Follow one way to learn, called Q-learning</h3>
+<p>Keep a table of estimates. Each entry answers “If I do this here, how much reward could I earn from now on?” The immediate reward is what happened on this move. The estimate also counts what might happen next.</p>
+<div class="rCard">
+<div class="bBar"><div class="label">A worked example &nbsp; / &nbsp; Five decisions</div>
+<div id="rBack" class="choice screenonly" role="group" aria-label="How many successful passes to illustrate"><button data-key="0">Before</button><button data-key="1">1 pass</button><button data-key="2">2 passes</button><button data-key="5">5 passes</button></div></div>
+<div class="screenonly" id="rValues"></div><p class="screenonly note" id="rValueText" aria-live="polite"></p>
+<div class="printonly" id="rValuePrint"></div>
+<p class="fine">For this example we supply five successful moves in order, repeatedly. The next page lets the learner discover which moves work. These estimates are teaching numbers, separate from the robot logs.</p>
+</div>
+<div class="rPair">
+<div><h3>First pass</h3><p>Every estimate begins at zero. Only the last move sees a reward of 1. We move its estimate halfway from 0 to 1. Placing is now worth <b>0.50</b>.</p></div>
+<div><h3>Second pass</h3><p>Carrying earns 0 but reaches the place where 0.50 is available. We count 90% of that future value and learn halfway toward it. The estimate for carrying becomes <b>0.225</b>.</p></div>
+</div>
+<p class="bTake"><b>Work backward through the consequences.</b> On later visits, lifting becomes valuable because it enables carrying. Then gripping becomes valuable because it enables lifting. This is one way a final reward can influence an early decision.</p>
+<p class="fine"><b>What can go wrong?</b> Reward the robot for holding the bowl high every second and it might keep holding it. In our supervised trial 0 the bowl rose 11.29 cm but missed the plate. Track lift for diagnosis and keep placement as the goal.</p>
+<p class="ref"><a href="https://gymnasium.farama.org/tutorials/training_agents/frozenlake_q_learning/">Gymnasium’s Q-learning tutorial</a> · <a href="#bowl-tests">Our lift and placement results</a></p>
+<div class="readnext screenonly"><a href="#rl-practice">Next · Change where practice begins ↓</a></div>
+</section>
+
+<section id="rl-practice" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 3 of 8 &nbsp; · &nbsp; Interactive experiment</div>
+<h2>What if practice starts halfway?</h2></div>
+<p>When most attempts fail at reaching, the learner rarely gets to practice placing. A <b>reset</b> chooses where the next attempt starts. Give it some starts with the bowl already in its fingers.</p></div>
+<div class="rPair"><div><h3>A &nbsp; Always start far away</h3><p>Every attempt begins with reaching. A random learner has to pick the right move five times in a row to earn 1. With three choices each time, that’s one chance in 243.</p></div>
+<div><h3>B &nbsp; Mix the starting points</h3><p>Half the time, start at the beginning. Otherwise pick one of four later stages at random. If the hand starts over the plate, the first lucky placement is just one choice in three.</p></div></div>
+<div class="rCard rTrainer">
+<div class="bBar"><div><div class="label">Toy simulation &nbsp; / &nbsp; Q-learning</div><h3>How many learned the whole task?</h3></div>
+<div id="rBudget" class="choice screenonly" role="group" aria-label="Training decisions per learner"><button data-key="0">0</button><button data-key="25">25</button><button data-key="100">100</button><button data-key="250">250</button><button data-key="1000">1,000</button><button data-key="2500">2,500</button></div></div>
+<div class="screenonly">
+<p class="note" id="rCount"></p><div id="rResults" aria-live="polite"></div>
+<div class="rSeed"><span id="rSeeds" class="fine"></span><button type="button" id="rReRoll" class="smallbtn">Try 100 new seeds</button><button type="button" id="rRestart" class="smallbtn">Reset example</button></div>
+</div>
+<div class="printonly" id="rPracticePrint"></div>
+<p class="fine">We train 100 separate learners per group with different random seeds. Each sees only its stage and chooses one of three moves. One advances and two end the attempt. Only placing pays. The budget counts decisions, so shorter attempts do not buy more moves.</p>
+</div>
+<h3>What do the numbers mean?</h3>
+<p>Each learner takes a final test from the beginning, with learning and random exploration switched off. It must prefer the right move at all five stages. A tie counts as undecided. An easy practice win alone earns no credit on this test.</p>
+<p class="bTake"><b>Try 25, then 100, then 1,000 decisions.</b> The mixed group gets more chances to learn the ending early. As practice grows, the other group can catch up. This is a deliberately simple game with five stages. It has no arm physics, camera or Versal weights.</p>
+<p class="fine">The learner tries a random move 20% of the time. Otherwise it chooses a highest estimate, breaking ties at random. It uses the same half-step update and 90% future weight as before. Real contact and motions can have many valid solutions.</p>
+<p class="ref"><a href="https://github.com/kaku-san/physical-ai-field-guide/blob/main/src/practice.js">See the exact game rules and learner</a> · <a href="https://omnireset.github.io/">Research on diverse resets</a></p>
+<div class="readnext screenonly"><a href="#rpilot">Next · Try this with real simulator physics ↓</a></div>
+</section>
+<section id="rpilot" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 4 of 8 &nbsp; · &nbsp; Proposed experiment</div><h2>Can we teach the arm to finish?</h2></div>
+<p>Start with the failure we saw. Versal with Astra lifted the bowl, then ran out of time. Can a small policy learn to carry and lower an already grasped bowl? Test that skill first. Then ask if practicing it helps from the original start.</p></div>
+<div class="rProtocol">
+<div><span>01</span><div><h3>Keep the same simulator</h3><p>Reuse LIBERO Spatial task 0, the simulated Panda arm, two fingers and MuJoCo. Keep 20 commands per simulated second and the original placement test. Leave Astra and Versal out of the first comparison so the reset strategy is the only training difference.</p></div></div>
+<div><span>02</span><div><h3>Give the learner a simpler view</h3><p>Start with the simulator’s exact distances and directions from hand to bowl and bowl to plate, finger opening and velocities. Ask for small movements and a grip command. Keep the wrist angle fixed for an initial carry exercise. The existing controller moves the joints.</p></div></div>
+<div><span>03</span><div><h3>Save valid practice positions</h3><p>Use new training layouts. On each, guide the robot near the rim, into a stable lift or above the plate. Save positions, speeds and controller state, or replay the actions that got it there. Resume each example briefly. Reject starts that drop, jump or already pass the task.</p></div></div>
+<div><span>04</span><div><h3>Train two copies</h3><p>Use <b>PPO</b>, a method that collects attempts, compares outcomes with expectations and makes small changes to the policy. Give 1 only on placement. Group A always starts at the beginning. Group B starts there half the time and divides the rest between the three saved stages.</p></div></div>
+<div><span>05</span><div><h3>Test the complete job</h3><p>Keep the network, actions, reward, training steps and random seeds matched. Log the cost of preparing resets. Freeze both policies. Start from the full task each time, allow 220 steps and count placements. Repeat training with several seeds.</p></div></div>
+</div>
+<p class="bTake"><b>Keep two scorecards.</b> A carry test starts with a grasp and measures finishing. A full test starts with empty fingers and measures everything. A gain on the first alone means we still need to work on reaching or gripping.</p>
+<p class="fine">Use trials 0–2 for familiar checks only. Reserve official trials 3–49 for the final comparison and keep all official states out of training. Measure contact, lift and sideways gap to locate failures. If neither learner gets any reward, check the goal and reset quality before interpreting the outcome.</p>
+<p class="fine"><b>Still a proposal.</b> Exact object positions give the learner an advantage over camera-based policies. Test with matching observations before comparing it to Inkling or Versal. The existing four-versus-eight movement test remains a separate question.</p>
+<p class="ref"><a href="__LAB__/benchmark/bowl.py">Our simulator and scoring loop</a> · <a href="__LAB__/benchmark/APPROACH.md">Earlier diagnosis</a> · <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">PPO explained</a></p>
+<div class="readnext screenonly"><a href="#rreading">Next · Where the idea came from ↓</a><a href="#bowl-plan">The original timing hypothesis</a></div>
+</section>
+
+<section id="rreading" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 5 of 8 &nbsp; · &nbsp; Pranay’s reading list</div><h2>Where should a robot spend its practice time?</h2></div>
+<p>Three papers in Pranay’s thread cover different parts of this question. A fourth asks what a robot can learn from its own joints. Here is what each idea would mean at our table.</p></div>
+<div class="rPair rTint"><div><span class="label">Dense resets</span><h3>Change where an attempt begins</h3><p>Offer many plausible starting positions around the rim and during the lift. Placement can still earn the only reward.</p></div><div><span class="label">Dense rewards</span><h3>Change what earns points</h3><p>Pay for progress such as getting closer or lifting. A robot could learn to optimize an intermediate score and leave the job unfinished.</p></div></div>
+<table class="st"><thead><tr><th>Study</th><th>What it tests</th><th>What we could borrow</th></tr></thead><tbody>
+<tr><th><a href="https://omnireset.github.io/">OmniReset</a></th><td>Generate many ways for a hand and an object to meet. Learn by trying actions from those situations.</td><td>Practice a range of grip angles, positions and partly completed lifts. Check that every starting pose is physically possible.</td></tr>
+<tr><th><a href="https://sgs-rl.github.io/">SGS</a><span>Success-Guided Sampling</span></th><td>Adjust the mix as the policy improves. Focus practice on cases close to the edge of what it can currently do.</td><td>If it places reliably but drops mid-carry, spend more time on shaky carries. Keep testing full starts.</td></tr>
+<tr><th><a href="https://alpha-nist.github.io/">AlphaNIST</a></th><td>Train one policy across 20 assembly tasks using varied starts and a binary goal. The team reports 98.2% training success.</td><td>Try a shared policy across several object layouts. Measure what happens with just a placement reward before adding intermediate points.</td></tr>
+<tr><th><a href="https://younghyopark.me/blind-proprioceptive-assembly/">Blind Precise Assembly</a></th><td>Use joint motion and past commands to infer contact. The peg insertion policy transferred to real hardware.</td><td>Compare expected and actual finger movement. Can the robot tell the rim stopped its fingers without a clear camera view?</td></tr>
+</tbody></table>
+<p class="bTake"><b>Why this matters for the bowl.</b> Handing the robot a picture of a successful grasp supplies an observation. Restoring a working grasp in simulation lets it try a different next move and experience the result. That is what makes a reset useful.</p>
+<p class="fine">Our little game uses a fixed mix. SGS adapts the mix. AlphaNIST’s 98.2% applies to that paper’s training distribution. Pranay’s clip and our three bowl trials have separate evidence.</p>
+<p class="ref"><a href="https://x.com/pthangeda_/status/2136901013449630119">Pranay’s paper list</a> · <a href="https://x.com/pthangeda_/status/2136901760925016330">His contact notes</a> · <a href="https://arxiv.org/abs/2610.12465">SGS paper</a> · <a href="https://arxiv.org/abs/2610.13354">AlphaNIST paper</a></p>
+<div class="readnext screenonly"><a href="#newton">Next · Read the simulation footage ↓</a></div>
+</section>
+
+<section id="newton" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 6 of 8 &nbsp; · &nbsp; The NIST board</div><h2>What do the dots and arrows show?</h2></div>
+<p>Pranay Thangeda’s virtual Wuji hand manipulates small parts on an assembly board. Close-ups reveal contacts that the fingers would normally hide. Here is how to read that kind of view using our bowl.</p></div>
+<div class="rContact">
+<figure><svg class="rClose" viewBox="493 170 200 142" role="img" aria-label="Seven recorded collision contacts near the bowl rim, magnified at simulator step 65. Some overlap."><image href="__RAW__" width="1280" height="720"/>__POINTS__</svg>
+<figcaption>MuJoCo · trial 0 · step 65. The dots also show contacts hidden behind the fingers. Some dots overlap.</figcaption></figure>
+<div><span class="label">Measured in our replay</span><h3>Two fingers, seven contact points</h3>
+<p>MuJoCo recorded <b class="rpOne">three points on pad 1</b> and <b class="rpTwo">four on pad 2</b> touching the bowl. Their locations help explain the grasp. Counting dots cannot tell us how hard the fingers squeezed.</p>
+<div id="rPads" class="choice screenonly" role="group" aria-label="Inspect measured contacts by fingertip"><button data-key="both">Both pads</button><button data-key="1">Pad 1</button><button data-key="2">Pad 2</button><button data-key="none">Hide dots</button></div>
+<p id="rPadNote" class="screenonly fine" aria-live="polite"></p>
+</div></div>
+<div class="rPair"><div><h3>Where is the pressure?</h3><p>Press a fingertip against the rim. Real pressure spreads across a small patch. A <b>hydroelastic contact model</b> estimates pressure over that area to compute the resulting force and turning effect. Pranay says he used it selectively in Newton.</p></div>
+<div><h3>Which way is the push?</h3><p>A simulator can draw arrows for directions or forces. A legend is needed to interpret their colors and lengths. Our dots mark positions from MuJoCo. Our overlay contains no measured force arrows or pressure map.</p></div></div>
+<h3>What did Pranay actually run?</h3>
+<p>He reports two hours on an RTX 5090 using <b>Newton</b>, a physics engine, with a virtual I2RT YAM arm and a Wuji hand. He credits SuperDex Lab for the hand asset and mentions making early physics steps cheaper. He describes Opus as helping to speed up his work.</p>
+<p class="bTake"><b>Evidence limit.</b> He confirms this was all simulated. The thread leaves the algorithm, camera inputs, renderer and success rate open. It gives no evidence of live Opus control. The papers suggest useful experiments. They do not specify his complete setup.</p>
+<p class="ref"><a href="https://x.com/pthangeda_/status/2136898112086016357">Original demo</a> · <a href="https://x.com/pthangeda_/status/2136908017274605568">Simulation only</a> · <a href="https://x.com/pthangeda_/status/2136904567573115057">Training speed</a> · <a href="https://drake.mit.edu/doxygen_cxx/group__hydroelastic__user__guide.html">Pressure patches</a> · <a href="https://github.com/newton-physics/newton/blob/main/newton/examples/contacts/example_nut_bolt_hydro.py">Newton contact example</a> · <a href="https://github.com/kaku-san/physical-ai-field-guide/blob/main/data/contacts.json">Our coordinates</a></p>
+<div class="readnext screenonly"><a href="#render">Next · See the same scene in Blender ↓</a></div>
+</section>
+<section id="render" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 7 of 8 &nbsp; · &nbsp; Rendering the replay</div><h2>Same lift, different picture</h2></div>
+<p>The bowl rose <b>9.19 cm</b> in both views. We paused the same Inkling replay at step 65, moved a separate camera close to the fingers, then rendered that pose a second time with Blender.</p></div>
+<div class="screenonly rVis">
+<figure><div id="rWipe"><img alt="The gripper lifts a patterned bowl above a plate under soft studio lighting." src="__STUDIO__"><img alt="The identical camera and pose with standard MuJoCo lighting." class="rFlat" src="__RAW__"><i></i>
+<input type="range" id="rSplit" min="0" max="100" value="43" aria-label="Percent of the image showing the original MuJoCo view"></div>
+<figcaption>Drag across the picture to compare the rim, the shadows and the grain of the table. You can also use the arrow keys.</figcaption></figure>
+<div class="bBar"><div id="rViews" class="choice" role="group" aria-label="Choose a render"><button data-key="100">MuJoCo</button><button data-key="43">Compare</button><button data-key="0">Blender</button></div><output id="rSplitNum" for="rSplit"></output></div>
+</div>
+<div class="printonly"><div class="rPair rPrintPair"><figure><img alt="Original close-up in MuJoCo" src="__RAW__"><figcaption>A &nbsp; MuJoCo observer camera</figcaption></figure><figure><img alt="Blender rendering with soft shadows" src="__STUDIO__"><figcaption>B &nbsp; The same pose rendered with Blender</figcaption></figure></div></div>
+<div class="rPort">
+<figure><img src="__AGENT__" alt="The table camera view of the same lift"><figcaption>Step 65 · original viewing angle, rendered larger for inspection.</figcaption></figure>
+<div><h3>How to reproduce this view</h3>
+<ol class="rList"><li><b>Recreate the lift.</b> Replay the 65 recorded commands. Check the height and save the object shapes, positions, camera and contacts. Keep the two 256 × 256 policy cameras unchanged.</li>
+<li><b>Place the spectator camera.</b> Frame the fingers, bowl and plate at 1280 × 720. Use the same lens and viewpoint in both renderers.</li>
+<li><b>Light the scene.</b> Reuse the bowl texture. Add wood grain, ceramic reflections, four soft lights, a dark backdrop and a slight background blur. Render in Blender Cycles at 32 samples with denoising.</li></ol></div></div>
+<div class="rPair"><div><h3>To make a video</h3><p>Record every pose and contact at 20 steps per second. Animate those poses with the camera fixed. Add a small close-up during gripping. Check the first contact frame against the log before exporting.</p></div><div><h3>To improve the physics</h3><p>Check whether the rim is hollow, fingertips slip plausibly and the bowl releases cleanly. Change one contact setting at a time. Rerun the trial and compare touch, lift and placement.</p></div></div>
+<p class="bTake"><b>What changed here?</b> We made a new still from recorded geometry. The original video and score remain intact. Feeding the new lighting into the policy, changing friction or switching engines would each be a new experiment.</p>
+<p class="ref"><a href="https://github.com/kaku-san/physical-ai-field-guide/tree/main/tools/studio">Rebuild both views and export contacts</a> · <a href="__LAB__/benchmark/replay.py">Original replay code</a> · <a href="https://github.com/newton-physics/newton/blob/main/docs/guide/visualization.rst">Newton’s RTX and USD alternatives</a></p>
+<div class="readnext screenonly"><a href="#superdex">Next · Try SuperDex Lab ↓</a><a href="#newton">See the contact points ↑</a></div>
+</section>
+
+<section id="superdex" class="piece bLab rLab">
+<div class="chap"><div><div class="eyebrow">Learning by practice &nbsp; / &nbsp; 8 of 8 &nbsp; · &nbsp; SuperDex Lab</div><h2>Which simulator should we try?</h2></div>
+<p>Keep LIBERO and MuJoCo to compare with our earlier runs. Use Meta’s <a href="https://projectsuperdex.com/lab/">SuperDex Lab</a> for a separate exercise in training a policy. Its ready-made Reach task isolates the part of the bowl job that took us longest.</p></div>
+<div class="rLoop"><div><span>Studio</span><b>Build the scene and its objects.</b></div><div><span>Robotics</span><b>Choose a robot and its controls.</b></div><div><span>Physics</span><b>Calculate motion and contact.</b></div><div><span>Lab</span><b>Train and test the policy.</b></div></div>
+<h3>Start on an Apple Silicon Mac</h3>
+<p>SuperDex Lab 1.2.0 has a macOS 14+ package for Apple Silicon. Use standard Python 3.12 in a separate environment. The simulator collects practice on the CPU. The model can update on the CPU too. Start small on a 32 GB machine.</p>
+<table class="st"><thead><tr><th>Exercise</th><th>What to do</th><th>What to look for</th></tr></thead><tbody>
+<tr><th>1 &nbsp; Try Reach</th><td>Use the release’s pretrained policy or try five PPO updates with 32 virtual arms and four CPU threads.</td><td>Does the arm move? Do the logs and saved model appear? Five updates only check the setup.</td></tr>
+<tr><th>2 &nbsp; Score the reach</th><td>Compare early and later saved policies on the same evaluation targets. Inspect per-attempt results.</td><td>How often did the hand get within 5 cm? The test says nothing yet about picking up a bowl.</td></tr>
+<tr><th>3 &nbsp; Add a grasp</th><td>Try cube lifting, then the Wuji hand turning a cube. Compare a hand alone with a hand on an FR3 arm.</td><td>Can it keep hold while moving? Which joints or inputs did the new task add?</td></tr>
+</tbody></table>
+<div class="rLink"><div><h3>Follow the Mac walkthrough</h3><p>Setup commands, a short CPU run, a pretrained option and evaluation instructions. The procedure is documented. We haven’t run SuperDex here.</p></div><a class="cta" href="https://github.com/kaku-san/physical-ai-field-guide/blob/main/lessons/superdex.md">Open the walkthrough ↗</a></div>
+<h3>To get closer to Pranay’s setup</h3>
+<p>He used the <a href="https://x.com/pthangeda_/status/2136903414504210537">Wuji asset from SuperDex</a> and reported training with Newton. For a similar build, mount a Wuji hand on a bare YAM arm, align the wrist and joint limits, and validate one peg and socket before adding the rest of the board. Verify sizes, friction and contact behavior whenever you move assets between engines.</p>
+<p class="bTake"><b>Choose one question at a time.</b> For better pictures, render our saved motion. For learning, try Reach or our reset experiment. To study Newton contacts, build a separate task. Newton currently runs on CPU on macOS, so the reported two-hour 5090 run gives us no Mac runtime estimate.</p>
+<p class="ref"><a href="https://projectsuperdex.com/lab/docs/lab/getting_started/">SuperDex quickstart</a> · <a href="https://pypi.org/project/superdex-lab/1.2.0/">Mac package</a> · <a href="https://projectsuperdex.com/lab/docs/lab/environments/">Task catalog</a> · <a href="https://projectsuperdex.com/robotics/docs/assets/bot_assets/">Robot assets</a> · <a href="https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robot_models/arm/yam/v1/README.md">YAM arm</a> · <a href="https://newton-physics.github.io/newton/latest/guide/installation.html">Newton requirements</a></p>
+<div class="readnext screenonly"><a href="#teams">Continue · Physical Intelligence and LatentVerse ↓</a><a href="#rl-practice">Run the exercise again ↑</a><a href="#bowl">Return to the original trials ↑</a></div>
+</section>

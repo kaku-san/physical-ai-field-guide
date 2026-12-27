@@ -2,7 +2,17 @@
 
 How does a robot go from “put the bowl on the plate” to moving its fingers? Follow the camera view, the model’s choice, the arm movement and the simulator’s verdict.
 
-**[Start with the bowl lab](lessons/bowl-lab.md)** · [Read the 49-page guide](robot-models.pdf) · [Get the interactive edition](index.html) · [See the 39-second replay](media/comparison.mp4)
+**[Learn reinforcement learning with the bowl](lessons/reinforcement-learning.md)** · [Read the 57-page guide](robot-models.pdf) · [Get the interactive edition](index.html) · [See the 39-second replay](media/comparison.mp4)
+
+## Can the robot learn from the score?
+
+In the [bowl lab](lessons/bowl-lab.md), a missed placement was just a result. In the [reinforcement learning chapter](lessons/reinforcement-learning.md), the learner uses outcomes to change later decisions. Use the interactive lab to give two groups the same number of moves and different places to start.
+
+| Recorded lift · MuJoCo | Same lift · Blender |
+|---|---|
+| ![Original close-up of step 65](media/raw.jpg) | ![Blender rendering with the same pose and camera](media/studio.jpg) |
+
+The fingers are in the same position in both pictures. [Recreate these views](tools/studio/README.md), inspect the [seven fingertip contact records](data/contacts.json) or follow the [SuperDex Lab starter exercise for Mac](lessons/superdex.md). The new training comparison runs in a five-stage game. The full physics study is a proposal.
 
 ## One task, three attempts at the same moment
 
@@ -14,9 +24,9 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 
 ## How to use the guide
 
-- **In GitHub**, open the [bowl lesson](lessons/bowl-lab.md) or the [PDF](robot-models.pdf). The new chapter starts on page 15.
+- **In GitHub**, open the [new lesson](lessons/reinforcement-learning.md) or start on page 19 of the [PDF](robot-models.pdf).
 - **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. The video, charts and lesson data are embedded. Only external references require internet access.
-- **For a first pass**, click **Open the bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
+- **For a first pass**, click **Bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
 
 | PDF pages | Question |
 | --- | --- |
@@ -24,11 +34,14 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 | 3–7 | How do the 11 layers of a robot work together? |
 | 8–14 | How did Kratik train Inkling and test it in simulation? |
 | **15–18** | **Why did Versal close late, and what did supervision change?** |
-| 19–28 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
-| 29–34 | How do world models and world action models differ? What do Figure and other teams use? |
-| 35–42 | Which results can we compare across the Astra, Voyager and robot experiments? |
-| 43–47 | What does TypeSafe’s Jev check, and when might that help? |
-| 48–49 | What should we test next? Where can we check the evidence? |
+| **19–21** | **How can a reward teach a grasp? What happens when practice starts halfway?** |
+| **22–23** | **How could we test RL on this bowl? What do OmniReset, SGS and AlphaNIST teach us?** |
+| **24–26** | **How do Newton, contact physics, rendering and SuperDex Lab fit together?** |
+| 27–36 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
+| 37–42 | How do world models and world action models differ? What do Figure and other teams use? |
+| 43–50 | Which results can we compare across the Astra, Voyager and robot experiments? |
+| 51–55 | What does TypeSafe’s Jev check, and when might that help? |
+| 56–57 | What should we test next? Where can we check the evidence? |
 
 ## Evidence and sources
 
@@ -41,7 +54,7 @@ The illustrated desk is a teaching example. The bowl lab uses recorded measureme
 
 ## Edit and rebuild
 
-The earlier chapters live in [the base guide](src/guide-base.html). Edit the new chapter in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). Keep the short [GitHub lesson](lessons/bowl-lab.md) in sync when the results change.
+The earlier chapters live in [the base guide](src/guide-base.html). Edit the bowl trials in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). The practice chapter uses [rl.html](src/rl.html), [rl.css](src/rl.css), [rl.js](src/rl.js) and the [small Q-learning simulator](src/practice.js). Run `node tools/test-practice.cjs` to check the printed results. Keep both GitHub lessons in sync when measurements change.
 
 Run `python3 build.py` from this folder to rebuild `index.html` using only the Python standard library. Open the result, check the three trials, then use **Print / PDF** with A4 paper, background graphics enabled and browser headers and footers disabled. With Chrome and the Node package `playwright` installed, `node tools/print.cjs` also regenerates `robot-models.pdf`.
 
