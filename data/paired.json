@@ -1,0 +1,2240 @@
+{
+  "cafe": [
+    {
+      "arm": "base",
+      "row": 0,
+      "case": 0,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 35,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.45,
+      "peak_tilt_deg": 0.22,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 138.437
+    },
+    {
+      "arm": "base",
+      "row": 1,
+      "case": 1,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 68,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 37.24,
+      "peak_tilt_deg": 0.05,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.125
+    },
+    {
+      "arm": "base",
+      "row": 2,
+      "case": 2,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 128,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.0,
+      "peak_tilt_deg": 0.76,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 119.93
+    },
+    {
+      "arm": "base",
+      "row": 3,
+      "case": 0,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 6,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.47,
+      "peak_tilt_deg": 0.09,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.31,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.358
+    },
+    {
+      "arm": "base",
+      "row": 4,
+      "case": 1,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 36,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 37.11,
+      "peak_tilt_deg": 0.14,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.3,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.297
+    },
+    {
+      "arm": "base",
+      "row": 5,
+      "case": 2,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 7,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.02,
+      "peak_tilt_deg": 0.13,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.31,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.324
+    },
+    {
+      "arm": "tuned",
+      "row": 0,
+      "case": 0,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.45,
+      "peak_tilt_deg": 0.22,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 139.341
+    },
+    {
+      "arm": "tuned",
+      "row": 1,
+      "case": 1,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.22,
+      "final_table_center_gap_cm": 38.57,
+      "peak_tilt_deg": 5.59,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.817
+    },
+    {
+      "arm": "tuned",
+      "row": 2,
+      "case": 2,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 11,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.0,
+      "peak_tilt_deg": 0.76,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.81
+    },
+    {
+      "arm": "tuned",
+      "row": 3,
+      "case": 0,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.44,
+      "peak_tilt_deg": 0.14,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.23,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.983
+    },
+    {
+      "arm": "tuned",
+      "row": 4,
+      "case": 1,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 37.05,
+      "peak_tilt_deg": 0.14,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.3,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.951
+    },
+    {
+      "arm": "tuned",
+      "row": 5,
+      "case": 2,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.06,
+      "peak_tilt_deg": 0.13,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.3,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.955
+    },
+    {
+      "arm": "astra",
+      "row": 0,
+      "case": 0,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": null,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.45,
+      "peak_tilt_deg": 0.22,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.639
+    },
+    {
+      "arm": "astra",
+      "row": 1,
+      "case": 1,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": true,
+      "first_close": 197,
+      "lifted": false,
+      "peak_lift_cm": 0.6,
+      "final_table_center_gap_cm": 35.27,
+      "peak_tilt_deg": 7.44,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.313
+    },
+    {
+      "arm": "astra",
+      "row": 2,
+      "case": 2,
+      "item": "bottle",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 11,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.0,
+      "peak_tilt_deg": 0.76,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.308
+    },
+    {
+      "arm": "astra",
+      "row": 3,
+      "case": 0,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 201,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 35.43,
+      "peak_tilt_deg": 0.14,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.23,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 120.877
+    },
+    {
+      "arm": "astra",
+      "row": 4,
+      "case": 1,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 124,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 37.19,
+      "peak_tilt_deg": 0.14,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.31,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 121.034
+    },
+    {
+      "arm": "astra",
+      "row": 5,
+      "case": 2,
+      "item": "coffee",
+      "steps": 240,
+      "grasped": false,
+      "first_close": 217,
+      "lifted": false,
+      "peak_lift_cm": 0.0,
+      "final_table_center_gap_cm": 39.07,
+      "peak_tilt_deg": 0.13,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.31,
+      "placed": false,
+      "clean": false,
+      "calls": 60,
+      "inference_seconds": 121.128
+    },
+    {
+      "row": 0,
+      "arm": "skill",
+      "item": "bottle",
+      "steps": 236,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.09,
+      "final_table_center_gap_cm": 2.52,
+      "peak_tilt_deg": 1.97,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": true,
+      "clean": true
+    },
+    {
+      "row": 3,
+      "arm": "skill",
+      "item": "coffee",
+      "steps": 235,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.27,
+      "final_table_center_gap_cm": 2.54,
+      "peak_tilt_deg": 1.13,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.25,
+      "placed": true,
+      "clean": true
+    },
+    {
+      "row": 1,
+      "arm": "skill",
+      "item": "bottle",
+      "steps": 236,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.0,
+      "final_table_center_gap_cm": 1.8,
+      "peak_tilt_deg": 1.91,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": true,
+      "clean": true
+    },
+    {
+      "row": 4,
+      "arm": "skill",
+      "item": "coffee",
+      "steps": 235,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.22,
+      "final_table_center_gap_cm": 2.0,
+      "peak_tilt_deg": 0.79,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.22,
+      "placed": true,
+      "clean": true
+    },
+    {
+      "row": 2,
+      "arm": "skill",
+      "item": "bottle",
+      "steps": 236,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.01,
+      "final_table_center_gap_cm": 1.49,
+      "peak_tilt_deg": 2.04,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 0,
+      "shift_cm": 0.0,
+      "placed": true,
+      "clean": true
+    },
+    {
+      "row": 5,
+      "arm": "skill",
+      "item": "coffee",
+      "steps": 235,
+      "grasped": true,
+      "first_close": 68,
+      "lifted": true,
+      "peak_lift_cm": 8.24,
+      "final_table_center_gap_cm": 1.82,
+      "peak_tilt_deg": 1.04,
+      "tipped": false,
+      "dropped": false,
+      "lost": 0,
+      "contents": 28,
+      "shift_cm": 0.05,
+      "placed": true,
+      "clean": true
+    }
+  ],
+  "libero": [
+    {
+      "arm": "versal",
+      "row": 0,
+      "task": 0,
+      "trial": 0,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 80.251,
+      "clipped": 0,
+      "views": "1fce18f3a308662f8dfcd086a4b5c28d4c371810516e2203c6d1c0b0b3f2ba83",
+      "initial": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "hash": "26e6a2cad974b1e7b3cca4081cf62481b5a6148ca06c856b900bbf604957a99f"
+    },
+    {
+      "arm": "versal",
+      "row": 1,
+      "task": 0,
+      "trial": 1,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 80.308,
+      "clipped": 0,
+      "views": "d2c2a3235b3eac933d7d5389111ca4ac77bee369818da08de7cf2d7f8a758fa7",
+      "initial": "7e37e0c67213d1237e09e0e5e381cd9bfd4b0bfc2013807549c0436c0e84e655",
+      "hash": "767e6e9542a25767652bc98ea3e72dfd2e274d545a97c760c650964f7af5050c"
+    },
+    {
+      "arm": "versal",
+      "row": 2,
+      "task": 0,
+      "trial": 2,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.208,
+      "clipped": 0,
+      "views": "73e309d13f6b9501c985a98efb6dc7fa6a2c96a0fb18e3d17c2adce379871c63",
+      "initial": "221658d3c5c68a7d9d4606eee6e2dedfc8a847525fd96da47b17615374007fe9",
+      "hash": "a1c1313619159cab348917c0b55a3ddf365c3c5beaccfe869d59c8f4aa82a0be"
+    },
+    {
+      "arm": "versal",
+      "row": 3,
+      "task": 2,
+      "trial": 0,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.676,
+      "clipped": 0,
+      "views": "814e8a420b23815ec8edd547d973c4a77a251e30b96aab721ead5c1187a1a39f",
+      "initial": "c42c3f992ef65b98b14e2f505837a6a31516c00a1afabd0607aa6d70362ca6fd",
+      "hash": "8d099653ce5a5ba4ecedb55c7c21a7d1a059d78c2669d34c8580908a1795c078"
+    },
+    {
+      "arm": "versal",
+      "row": 4,
+      "task": 2,
+      "trial": 1,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.232,
+      "clipped": 0,
+      "views": "11833822df710453ec2dbaf4e507ac61178f80590410d4c7a898dcbba16cebc2",
+      "initial": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+      "hash": "fab57e58d1b3ddf68a9966020b526d6b82d432e0f0014109fefb0fd577692a04"
+    },
+    {
+      "arm": "versal",
+      "row": 5,
+      "task": 2,
+      "trial": 2,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.636,
+      "clipped": 0,
+      "views": "5cbf730754c113e996084c2509061451ccb4f15795f896bd998f1dfebe7fef53",
+      "initial": "6ddde9726e27c4056cb694383550e8d8ec146a763be870e5b2f90283fc9c85ab",
+      "hash": "03e807f64dce75dc88a195068a0ce61a6ad98b90c813871faf95caade0630b56"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 0,
+      "task": 0,
+      "trial": 0,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 62.389,
+      "clipped": 0,
+      "views": "1fce18f3a308662f8dfcd086a4b5c28d4c371810516e2203c6d1c0b0b3f2ba83",
+      "initial": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "hash": "f9c31942eec67bd06589f55e5b3cf42f1401951c13d5ca1db8fb901509f5ba30"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 1,
+      "task": 0,
+      "trial": 1,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.692,
+      "clipped": 0,
+      "views": "d2c2a3235b3eac933d7d5389111ca4ac77bee369818da08de7cf2d7f8a758fa7",
+      "initial": "7e37e0c67213d1237e09e0e5e381cd9bfd4b0bfc2013807549c0436c0e84e655",
+      "hash": "3a5ea1d674ef7929a059b9ccca722e3bb8c3006d6fcac5733204568cd177d414"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 2,
+      "task": 0,
+      "trial": 2,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.81,
+      "clipped": 0,
+      "views": "73e309d13f6b9501c985a98efb6dc7fa6a2c96a0fb18e3d17c2adce379871c63",
+      "initial": "221658d3c5c68a7d9d4606eee6e2dedfc8a847525fd96da47b17615374007fe9",
+      "hash": "c437e8d25be7350fc25c3583a36b14c2e9ffc488ef2668c9228eba642812654e"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 3,
+      "task": 2,
+      "trial": 0,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.592,
+      "clipped": 0,
+      "views": "814e8a420b23815ec8edd547d973c4a77a251e30b96aab721ead5c1187a1a39f",
+      "initial": "c42c3f992ef65b98b14e2f505837a6a31516c00a1afabd0607aa6d70362ca6fd",
+      "hash": "3277e4b34fdc78d2540951e15bbe3d97a6a56e6234f6c6c4ec107de5503ee6c1"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 4,
+      "task": 2,
+      "trial": 1,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.556,
+      "clipped": 0,
+      "views": "11833822df710453ec2dbaf4e507ac61178f80590410d4c7a898dcbba16cebc2",
+      "initial": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+      "hash": "282eb0af9015c2b4c3005eb9e7087fae54ffd7c5f1c8843709bf183147b61f95"
+    },
+    {
+      "arm": "versal_astra",
+      "row": 5,
+      "task": 2,
+      "trial": 2,
+      "success": false,
+      "steps": 300,
+      "calls": 30,
+      "seconds": 61.632,
+      "clipped": 0,
+      "views": "5cbf730754c113e996084c2509061451ccb4f15795f896bd998f1dfebe7fef53",
+      "initial": "6ddde9726e27c4056cb694383550e8d8ec146a763be870e5b2f90283fc9c85ab",
+      "hash": "59553dc9d231366cc213ef3ab090177f88c63714dc134c10a470e8121df6dbf7"
+    },
+    {
+      "arm": "pi05",
+      "row": 3,
+      "task": 2,
+      "trial": 0,
+      "success": true,
+      "steps": 79,
+      "calls": 8,
+      "seconds": 0.536,
+      "clipped": 26,
+      "views": "814e8a420b23815ec8edd547d973c4a77a251e30b96aab721ead5c1187a1a39f",
+      "initial": "c42c3f992ef65b98b14e2f505837a6a31516c00a1afabd0607aa6d70362ca6fd",
+      "hash": "1728dddc631116a43b24db8a121042e0773345e0534c4f3ebfbcea8d45526504"
+    },
+    {
+      "arm": "pi05",
+      "row": 4,
+      "task": 2,
+      "trial": 1,
+      "success": true,
+      "steps": 86,
+      "calls": 9,
+      "seconds": 0.605,
+      "clipped": 34,
+      "views": "11833822df710453ec2dbaf4e507ac61178f80590410d4c7a898dcbba16cebc2",
+      "initial": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+      "hash": "4d864e5acd3b3c44811757e6020ca0307e86454afdee2d0919b2f360b67e71f2"
+    },
+    {
+      "arm": "pi05",
+      "row": 5,
+      "task": 2,
+      "trial": 2,
+      "success": true,
+      "steps": 84,
+      "calls": 9,
+      "seconds": 0.603,
+      "clipped": 60,
+      "views": "5cbf730754c113e996084c2509061451ccb4f15795f896bd998f1dfebe7fef53",
+      "initial": "6ddde9726e27c4056cb694383550e8d8ec146a763be870e5b2f90283fc9c85ab",
+      "hash": "bd58ca309c57ae5809322896d5daf13e2c206578ceddcf33b72faa2426c4ad41"
+    },
+    {
+      "arm": "pi05",
+      "row": 0,
+      "task": 0,
+      "trial": 0,
+      "success": true,
+      "steps": 125,
+      "calls": 13,
+      "seconds": 31.743,
+      "clipped": 81,
+      "views": "1fce18f3a308662f8dfcd086a4b5c28d4c371810516e2203c6d1c0b0b3f2ba83",
+      "initial": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "hash": "3f9faf3d7d886d740eb5e3c6e9067a2a52658fa4d6cd42d90ec95ce580ca21ab"
+    },
+    {
+      "arm": "pi05",
+      "row": 1,
+      "task": 0,
+      "trial": 1,
+      "success": true,
+      "steps": 132,
+      "calls": 14,
+      "seconds": 0.944,
+      "clipped": 59,
+      "views": "d2c2a3235b3eac933d7d5389111ca4ac77bee369818da08de7cf2d7f8a758fa7",
+      "initial": "7e37e0c67213d1237e09e0e5e381cd9bfd4b0bfc2013807549c0436c0e84e655",
+      "hash": "19d7f6a23a4423918c019911500a1efa7b4e75ef560f27f56ed18ae156b3bba5"
+    },
+    {
+      "arm": "pi05",
+      "row": 2,
+      "task": 0,
+      "trial": 2,
+      "success": true,
+      "steps": 120,
+      "calls": 12,
+      "seconds": 0.815,
+      "clipped": 90,
+      "views": "73e309d13f6b9501c985a98efb6dc7fa6a2c96a0fb18e3d17c2adce379871c63",
+      "initial": "221658d3c5c68a7d9d4606eee6e2dedfc8a847525fd96da47b17615374007fe9",
+      "hash": "5f52782821287caba984a936fc8eca3af96c57830331a4ac486b664e1b04c9ee"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 0,
+      "task": 0,
+      "trial": 0,
+      "success": true,
+      "steps": 125,
+      "calls": 13,
+      "seconds": 0.883,
+      "clipped": 81,
+      "views": "1fce18f3a308662f8dfcd086a4b5c28d4c371810516e2203c6d1c0b0b3f2ba83",
+      "initial": "5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4",
+      "hash": "ac0d8bb99fe7226caab90ec55ba1cd1cbf34f6addef46c48bf003a5059007d3f"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 1,
+      "task": 0,
+      "trial": 1,
+      "success": true,
+      "steps": 132,
+      "calls": 14,
+      "seconds": 0.936,
+      "clipped": 59,
+      "views": "d2c2a3235b3eac933d7d5389111ca4ac77bee369818da08de7cf2d7f8a758fa7",
+      "initial": "7e37e0c67213d1237e09e0e5e381cd9bfd4b0bfc2013807549c0436c0e84e655",
+      "hash": "29c1e93071014ea3f4a7f224fa135197473bb3d40e7198de5a4ac6154d2ee91b"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 2,
+      "task": 0,
+      "trial": 2,
+      "success": true,
+      "steps": 120,
+      "calls": 12,
+      "seconds": 0.801,
+      "clipped": 90,
+      "views": "73e309d13f6b9501c985a98efb6dc7fa6a2c96a0fb18e3d17c2adce379871c63",
+      "initial": "221658d3c5c68a7d9d4606eee6e2dedfc8a847525fd96da47b17615374007fe9",
+      "hash": "77c144ee3da822d6df191f9f95e956016e0f0223710ba52236b7538f902aa697"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 3,
+      "task": 2,
+      "trial": 0,
+      "success": true,
+      "steps": 103,
+      "calls": 11,
+      "seconds": 0.736,
+      "clipped": 37,
+      "views": "814e8a420b23815ec8edd547d973c4a77a251e30b96aab721ead5c1187a1a39f",
+      "initial": "c42c3f992ef65b98b14e2f505837a6a31516c00a1afabd0607aa6d70362ca6fd",
+      "hash": "30cf5a6dbfac9a30bb6a5455e892ffb426c1dc37802ec35b54e3b01c7a31628d"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 4,
+      "task": 2,
+      "trial": 1,
+      "success": true,
+      "steps": 103,
+      "calls": 11,
+      "seconds": 0.736,
+      "clipped": 39,
+      "views": "11833822df710453ec2dbaf4e507ac61178f80590410d4c7a898dcbba16cebc2",
+      "initial": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+      "hash": "413431b16311915f251ace98ab7114c94c35ab7db7ab1a9d9b03354eadcf1d79"
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 5,
+      "task": 2,
+      "trial": 2,
+      "success": true,
+      "steps": 117,
+      "calls": 12,
+      "seconds": 0.799,
+      "clipped": 66,
+      "views": "5cbf730754c113e996084c2509061451ccb4f15795f896bd998f1dfebe7fef53",
+      "initial": "6ddde9726e27c4056cb694383550e8d8ec146a763be870e5b2f90283fc9c85ab",
+      "hash": "2cf00a8ceeab1e15cd5ed647672e52536651f74074443b6b7e00f64f12b55d3f"
+    }
+  ],
+  "cafe_note": "Astra got both fingers onto one bottle. It rose 0.6 cm, short of the 2.5 cm lift threshold. With Astra, the median closest distance to the cup grip fell from 21.7 to 9.4 cm. No Versal trial lifted a cup.",
+  "libero_note": "Astra changed none of the six outcomes for either model. All three \u03c00.5 bottle deliveries took longer. On start 0, Astra held the fingers open through step 50. The first close moved from step 28 to 52 and delivery from 79 to 103.",
+  "reviews": {
+    "cafe": [
+      {
+        "step": 0,
+        "sha256": "d67e3ee2b84eb195d85aae663e16a2d6333d997c000826dd07a489570f184473",
+        "rows": {
+          "0": {
+            "step": 0,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          },
+          "1": {
+            "step": 0,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          },
+          "2": {
+            "step": 0,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          },
+          "3": {
+            "step": 0,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          },
+          "4": {
+            "step": 0,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          },
+          "5": {
+            "step": 0,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 32
+          }
+        }
+      },
+      {
+        "step": 32,
+        "sha256": "d2ad7a1bc58cc236b4a158e8aa44782bfe3a79df4b2a890a4ad9bc200e29a0e0",
+        "rows": {
+          "0": {
+            "step": 32,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          },
+          "1": {
+            "step": 32,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          },
+          "2": {
+            "step": 32,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          },
+          "3": {
+            "step": 32,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          },
+          "4": {
+            "step": 32,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          },
+          "5": {
+            "step": 32,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 68
+          }
+        }
+      },
+      {
+        "step": 68,
+        "sha256": "ae11d2e2ab675065ddbe28f6b58c0ca1b90598ffd4ef63ccb6a5ca1e5f6f4831",
+        "rows": {
+          "0": {
+            "step": 68,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          },
+          "1": {
+            "step": 68,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          },
+          "2": {
+            "step": 68,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          },
+          "3": {
+            "step": 68,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          },
+          "4": {
+            "step": 68,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          },
+          "5": {
+            "step": 68,
+            "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 108
+          }
+        }
+      },
+      {
+        "step": 108,
+        "sha256": "86700fffb6cb7b788595ca1e39f752dd423ce51367067ef03183ac5a36d45589",
+        "rows": {
+          "0": {
+            "step": 108,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          },
+          "1": {
+            "step": 108,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          },
+          "2": {
+            "step": 108,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          },
+          "3": {
+            "step": 108,
+            "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          },
+          "4": {
+            "step": 108,
+            "instruction": "Move right to center over the coffee cup and lower the gripper. Pick up the cup and place it upright on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          },
+          "5": {
+            "step": 108,
+            "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 152
+          }
+        }
+      },
+      {
+        "step": 152,
+        "sha256": "50ff6605b3834c75172bc238c31cf94b97f7f806297a27f88b55262d8ead9030",
+        "rows": {
+          "0": {
+            "step": 152,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 196
+          },
+          "1": {
+            "step": 152,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 196
+          },
+          "2": {
+            "step": 152,
+            "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 196
+          },
+          "3": {
+            "step": 152,
+            "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 196
+          },
+          "4": {
+            "step": 152,
+            "instruction": "Reach down and right to grasp the cup.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 5,
+            "until": 196
+          },
+          "5": {
+            "step": 152,
+            "instruction": "Move down to the coffee cup.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 5,
+            "until": 196
+          }
+        }
+      },
+      {
+        "step": 196,
+        "sha256": "7f31aa85a8470b7c1567c44035ebb172fc4a8c562b975a0d579ecd7d54962441",
+        "rows": {
+          "0": {
+            "step": 196,
+            "instruction": "Reach down and grasp the green bottle. Lift it upright onto the blue table on the right.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 224
+          },
+          "1": {
+            "step": 196,
+            "instruction": "Lift the green bottle and move it right to the blue table. Keep it upright.",
+            "grip": "CLOSE",
+            "pace": "NORMAL",
+            "grip_overrides": 20,
+            "until": 224
+          },
+          "2": {
+            "step": 196,
+            "instruction": "Reach down and grasp the green bottle. Lift it upright onto the blue table on the right.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 224
+          },
+          "3": {
+            "step": 196,
+            "instruction": "Reach down and grasp the cup.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 1,
+            "until": 224
+          },
+          "4": {
+            "step": 196,
+            "instruction": "Reach down and right to grasp the cup.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 224
+          },
+          "5": {
+            "step": 196,
+            "instruction": "Move down to the coffee cup.",
+            "grip": "LATCH",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 224
+          }
+        }
+      },
+      {
+        "step": 224,
+        "sha256": "23b1818ca534503040dda94841b81f1e1354930f65722208dda18c269323de27",
+        "rows": {
+          "0": {
+            "step": 224,
+            "instruction": "Move down to the bottle cap and grasp it.",
+            "grip": "FOLLOW",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 240
+          },
+          "1": {
+            "step": 224,
+            "instruction": "Move right with the bottle to the blue table.",
+            "grip": "CLOSE",
+            "pace": "NORMAL",
+            "grip_overrides": 4,
+            "until": 240
+          },
+          "2": {
+            "step": 224,
+            "instruction": "Move straight down to the green bottle.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 0,
+            "until": 240
+          },
+          "3": {
+            "step": 224,
+            "instruction": "Reach down and grasp the cup.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 16,
+            "until": 240
+          },
+          "4": {
+            "step": 224,
+            "instruction": "Reach down and right to grasp the cup.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 5,
+            "until": 240
+          },
+          "5": {
+            "step": 224,
+            "instruction": "Move down to the coffee cup.",
+            "grip": "OPEN",
+            "pace": "NORMAL",
+            "grip_overrides": 12,
+            "until": 240
+          }
+        }
+      }
+    ],
+    "libero": [
+      {
+        "arm": "versal_astra",
+        "number": 0,
+        "step": 0,
+        "sha256": "25b2c022a4550a87f489405eb058c275851ac4154c39d8b21c36e3a285b75291",
+        "rows": {
+          "0": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 0,
+            "until": 50,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "versal_astra",
+        "number": 50,
+        "step": 50,
+        "sha256": "8ee45f5cbb4144d9fc283d94613862fc45d6d2b85d3ed5a8b4c98a4d5b97243b",
+        "rows": {
+          "0": {
+            "step": 50,
+            "until": 100,
+            "overrides": 11,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 50,
+            "until": 100,
+            "overrides": 10,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 50,
+            "until": 100,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 50,
+            "until": 100,
+            "overrides": 33,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 50,
+            "until": 100,
+            "overrides": 22,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 50,
+            "until": 100,
+            "overrides": 26,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "versal_astra",
+        "number": 100,
+        "step": 100,
+        "sha256": "841f05be247a0620bdaadfa7a0b1d6a2048df8ec62b2c11d92536ce44f8271fa",
+        "rows": {
+          "0": {
+            "step": 100,
+            "until": 150,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 100,
+            "until": 150,
+            "overrides": 0,
+            "instruction": "grasp the middle drawer handle of the cabinet and pull it open",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 100,
+            "until": 150,
+            "overrides": 0,
+            "instruction": "open the middle drawer",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 100,
+            "until": 150,
+            "overrides": 26,
+            "instruction": "pick up the wine bottle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 100,
+            "until": 150,
+            "overrides": 8,
+            "instruction": "pick up the wine bottle and put it on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 100,
+            "until": 150,
+            "overrides": 6,
+            "instruction": "grasp the wine bottle by its neck",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "versal_astra",
+        "number": 150,
+        "step": 150,
+        "sha256": "aae01e694ce1f16eeca98271b5824692ac4adb70ff1a8a121d2a2b20feb7bae3",
+        "rows": {
+          "0": {
+            "step": 150,
+            "until": 200,
+            "overrides": 30,
+            "instruction": "move right to grasp the middle drawer handle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 150,
+            "until": 200,
+            "overrides": 31,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 150,
+            "until": 200,
+            "overrides": 24,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 150,
+            "until": 200,
+            "overrides": 0,
+            "instruction": "pick up the wine bottle",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 150,
+            "until": 200,
+            "overrides": 0,
+            "instruction": "pick up the wine bottle",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 150,
+            "until": 200,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "versal_astra",
+        "number": 200,
+        "step": 200,
+        "sha256": "49ab3014c6b6b839bbd919d601315242d28768766e207e402837abc1e7c26a17",
+        "rows": {
+          "0": {
+            "step": 200,
+            "until": 250,
+            "overrides": 10,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "CLOSE",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 200,
+            "until": 250,
+            "overrides": 37,
+            "instruction": "move right to grasp the middle drawer handle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 200,
+            "until": 250,
+            "overrides": 25,
+            "instruction": "move right to grasp the middle drawer handle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 200,
+            "until": 250,
+            "overrides": 30,
+            "instruction": "move left and down to grab the wine bottle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 200,
+            "until": 250,
+            "overrides": 44,
+            "instruction": "grasp the wine bottle by its neck",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 200,
+            "until": 250,
+            "overrides": 7,
+            "instruction": "move forward and down to pick up the wine bottle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "versal_astra",
+        "number": 250,
+        "step": 250,
+        "sha256": "ce35b36cc54bdb5e4c57fcaa8ace5ca0aa3dc3e4015a98642d2be4057d05d285",
+        "rows": {
+          "0": {
+            "step": 250,
+            "until": 300,
+            "overrides": 14,
+            "instruction": "pull the middle drawer out to the right",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 250,
+            "until": 300,
+            "overrides": 22,
+            "instruction": "move right to grasp the middle drawer handle",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 250,
+            "until": 300,
+            "overrides": 11,
+            "instruction": "pull open the middle drawer of the cabinet",
+            "grip": "CLOSE",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 250,
+            "until": 300,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 250,
+            "until": 300,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 250,
+            "until": 300,
+            "overrides": 0,
+            "instruction": "pick up the wine bottle and place it on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "pi05_astra",
+        "number": 1000,
+        "step": 0,
+        "sha256": "25b2c022a4550a87f489405eb058c275851ac4154c39d8b21c36e3a285b75291",
+        "rows": {
+          "0": {
+            "step": 0,
+            "until": 50,
+            "overrides": 27,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 0,
+            "until": 50,
+            "overrides": 44,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 0,
+            "until": 50,
+            "overrides": 18,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 0,
+            "until": 50,
+            "overrides": 38,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 0,
+            "until": 50,
+            "overrides": 39,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 0,
+            "until": 50,
+            "overrides": 28,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "OPEN",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "pi05_astra",
+        "number": 1050,
+        "step": 50,
+        "sha256": "240f8d526331f45e298bb23a321d5f99b4616c980ce7ed2697401d9abb6d876f",
+        "rows": {
+          "0": {
+            "step": 50,
+            "until": 100,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 50,
+            "until": 100,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 50,
+            "until": 100,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 50,
+            "until": 100,
+            "overrides": 37,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "LATCH",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 50,
+            "until": 100,
+            "overrides": 30,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "LATCH",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 50,
+            "until": 100,
+            "overrides": 32,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "LATCH",
+            "pace": "NORMAL"
+          }
+        }
+      },
+      {
+        "arm": "pi05_astra",
+        "number": 1100,
+        "step": 100,
+        "sha256": "c06f6291d69acaf2362573a26521548cd5ab6a9975dccdc52f80bc26420a61aa",
+        "rows": {
+          "0": {
+            "step": 100,
+            "until": 125,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "LATCH",
+            "pace": "NORMAL"
+          },
+          "1": {
+            "step": 100,
+            "until": 132,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "2": {
+            "step": 100,
+            "until": 120,
+            "overrides": 0,
+            "instruction": "open the middle drawer of the cabinet",
+            "grip": "LATCH",
+            "pace": "NORMAL"
+          },
+          "3": {
+            "step": 100,
+            "until": 103,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "4": {
+            "step": 100,
+            "until": 103,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          },
+          "5": {
+            "step": 100,
+            "until": 117,
+            "overrides": 0,
+            "instruction": "put the wine bottle on top of the cabinet",
+            "grip": "FOLLOW",
+            "pace": "NORMAL"
+          }
+        }
+      }
+    ]
+  },
+  "drawer": [
+    {
+      "arm": "versal",
+      "row": 0,
+      "trial": 0,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.01945591574429461,
+      "final_qpos_m": 0.0008489569309355529,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 1.945591574429461,
+      "final_open_cm": 0.0,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal",
+      "row": 1,
+      "trial": 1,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": 0.0,
+      "final_qpos_m": 0.0016599095298663845,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 0.0,
+      "final_open_cm": 0.0,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal",
+      "row": 2,
+      "trial": 2,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.005551491118435594,
+      "final_qpos_m": 0.0013503409796342435,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 0.5551491118435594,
+      "final_open_cm": 0.0,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 0,
+      "trial": 0,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.05271225046530764,
+      "final_qpos_m": -0.02458442489900732,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 5.271225046530764,
+      "final_open_cm": 2.458442489900732,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 1,
+      "trial": 1,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.004939488748930769,
+      "final_qpos_m": 0.0015116920856279397,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 0.4939488748930769,
+      "final_open_cm": 0.0,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 2,
+      "trial": 2,
+      "substeps": 7500,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": 0.0,
+      "final_qpos_m": 0.0,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 0.0,
+      "final_open_cm": 0.0,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 0,
+      "trial": 0,
+      "substeps": 3125,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.14752948403246016,
+      "final_qpos_m": -0.14752948403246016,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.752948403246016,
+      "final_open_cm": 14.752948403246016,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 125,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 1,
+      "trial": 1,
+      "substeps": 3300,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.1440672692501825,
+      "final_qpos_m": -0.1440672692501825,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.406726925018251,
+      "final_open_cm": 14.406726925018251,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 132,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 2,
+      "trial": 2,
+      "substeps": 3000,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.14548516132164502,
+      "final_qpos_m": -0.14548516132164502,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.548516132164501,
+      "final_open_cm": 14.548516132164501,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 120,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 0,
+      "trial": 0,
+      "substeps": 3125,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.14752948403246016,
+      "final_qpos_m": -0.14752948403246016,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.752948403246016,
+      "final_open_cm": 14.752948403246016,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 125,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 1,
+      "trial": 1,
+      "substeps": 3300,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.1440672692501825,
+      "final_qpos_m": -0.1440672692501825,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.406726925018251,
+      "final_open_cm": 14.406726925018251,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 132,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 2,
+      "trial": 2,
+      "substeps": 3000,
+      "initial_qpos_m": 0.0,
+      "min_qpos_m": -0.14548516132164502,
+      "final_qpos_m": -0.14548516132164502,
+      "initial_open_cm": 0.0,
+      "max_open_cm": 14.548516132164501,
+      "final_open_cm": 14.548516132164501,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 120,
+      "same_outcome_and_step": true
+    }
+  ],
+  "bottle": [
+    {
+      "arm": "versal",
+      "row": 3,
+      "trial": 0,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal",
+      "row": 4,
+      "trial": 1,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal",
+      "row": 5,
+      "trial": 2,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 3,
+      "trial": 0,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 4,
+      "trial": 1,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "versal_astra",
+      "row": 5,
+      "trial": 2,
+      "both_fingers": false,
+      "both_finger_substeps": 0,
+      "substeps": 7500,
+      "max_height_gain_m": 2.4954477684246967e-07,
+      "success": false,
+      "replay_success": false,
+      "replay_steps": 300,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 3,
+      "trial": 0,
+      "both_fingers": true,
+      "both_finger_substeps": 1025,
+      "substeps": 1975,
+      "max_height_gain_m": 0.28945607254458416,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 79,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 4,
+      "trial": 1,
+      "both_fingers": true,
+      "both_finger_substeps": 1082,
+      "substeps": 2150,
+      "max_height_gain_m": 0.2960655349174871,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 86,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05",
+      "row": 5,
+      "trial": 2,
+      "both_fingers": true,
+      "both_finger_substeps": 1130,
+      "substeps": 2100,
+      "max_height_gain_m": 0.27646234880626064,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 84,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 3,
+      "trial": 0,
+      "both_fingers": true,
+      "both_finger_substeps": 1037,
+      "substeps": 2575,
+      "max_height_gain_m": 0.30822797388095935,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 103,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 4,
+      "trial": 1,
+      "both_fingers": true,
+      "both_finger_substeps": 1052,
+      "substeps": 2575,
+      "max_height_gain_m": 0.2886120940995972,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 103,
+      "same_outcome_and_step": true
+    },
+    {
+      "arm": "pi05_astra",
+      "row": 5,
+      "trial": 2,
+      "both_fingers": true,
+      "both_finger_substeps": 1524,
+      "substeps": 2925,
+      "max_height_gain_m": 0.3283908725910537,
+      "success": true,
+      "replay_success": true,
+      "replay_steps": 117,
+      "same_outcome_and_step": true
+    }
+  ],
+  "approach": [
+    {
+      "arm": "base",
+      "row": 0,
+      "min_tcp_to_demo_grip_cm": 14.82,
+      "nearest_step": 32
+    },
+    {
+      "arm": "tuned",
+      "row": 0,
+      "min_tcp_to_demo_grip_cm": 2.94,
+      "nearest_step": 240
+    },
+    {
+      "arm": "astra",
+      "row": 0,
+      "min_tcp_to_demo_grip_cm": 3.64,
+      "nearest_step": 240
+    },
+    {
+      "arm": "skill",
+      "row": 0,
+      "min_tcp_to_demo_grip_cm": 0.27,
+      "nearest_step": 54
+    },
+    {
+      "arm": "base",
+      "row": 1,
+      "min_tcp_to_demo_grip_cm": 8.76,
+      "nearest_step": 165
+    },
+    {
+      "arm": "tuned",
+      "row": 1,
+      "min_tcp_to_demo_grip_cm": 1.0,
+      "nearest_step": 225
+    },
+    {
+      "arm": "astra",
+      "row": 1,
+      "min_tcp_to_demo_grip_cm": 0.83,
+      "nearest_step": 238
+    },
+    {
+      "arm": "skill",
+      "row": 1,
+      "min_tcp_to_demo_grip_cm": 0.3,
+      "nearest_step": 53
+    },
+    {
+      "arm": "base",
+      "row": 2,
+      "min_tcp_to_demo_grip_cm": 12.68,
+      "nearest_step": 161
+    },
+    {
+      "arm": "tuned",
+      "row": 2,
+      "min_tcp_to_demo_grip_cm": 4.8,
+      "nearest_step": 197
+    },
+    {
+      "arm": "astra",
+      "row": 2,
+      "min_tcp_to_demo_grip_cm": 4.78,
+      "nearest_step": 197
+    },
+    {
+      "arm": "skill",
+      "row": 2,
+      "min_tcp_to_demo_grip_cm": 0.33,
+      "nearest_step": 51
+    },
+    {
+      "arm": "base",
+      "row": 3,
+      "min_tcp_to_demo_grip_cm": 21.51,
+      "nearest_step": 21
+    },
+    {
+      "arm": "tuned",
+      "row": 3,
+      "min_tcp_to_demo_grip_cm": 21.72,
+      "nearest_step": 21
+    },
+    {
+      "arm": "astra",
+      "row": 3,
+      "min_tcp_to_demo_grip_cm": 9.44,
+      "nearest_step": 240
+    },
+    {
+      "arm": "skill",
+      "row": 3,
+      "min_tcp_to_demo_grip_cm": 0.16,
+      "nearest_step": 71
+    },
+    {
+      "arm": "base",
+      "row": 4,
+      "min_tcp_to_demo_grip_cm": 18.81,
+      "nearest_step": 96
+    },
+    {
+      "arm": "tuned",
+      "row": 4,
+      "min_tcp_to_demo_grip_cm": 10.45,
+      "nearest_step": 227
+    },
+    {
+      "arm": "astra",
+      "row": 4,
+      "min_tcp_to_demo_grip_cm": 6.6,
+      "nearest_step": 240
+    },
+    {
+      "arm": "skill",
+      "row": 4,
+      "min_tcp_to_demo_grip_cm": 0.28,
+      "nearest_step": 67
+    },
+    {
+      "arm": "base",
+      "row": 5,
+      "min_tcp_to_demo_grip_cm": 24.67,
+      "nearest_step": 32
+    },
+    {
+      "arm": "tuned",
+      "row": 5,
+      "min_tcp_to_demo_grip_cm": 25.4,
+      "nearest_step": 21
+    },
+    {
+      "arm": "astra",
+      "row": 5,
+      "min_tcp_to_demo_grip_cm": 17.31,
+      "nearest_step": 240
+    },
+    {
+      "arm": "skill",
+      "row": 5,
+      "min_tcp_to_demo_grip_cm": 0.28,
+      "nearest_step": 69
+    }
+  ]
+}

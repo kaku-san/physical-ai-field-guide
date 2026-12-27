@@ -2,7 +2,11 @@
 
 How does a robot go from “put the bowl on the plate” to moving its fingers? Follow the camera view, the model’s choice, the arm movement and the simulator’s verdict.
 
-**[Learn reinforcement learning with the bowl](lessons/reinforcement-learning.md)** · [Read the 57-page guide](robot-models.pdf) · [Get the interactive edition](index.html) · [See the 39-second replay](media/comparison.mp4)
+**[Compare VLA and RUA](lessons/paired.md)** · **[Learn reinforcement learning with the bowl](lessons/reinforcement-learning.md)** · [Read the 59-page guide](robot-models.pdf) · [Get the interactive edition](index.html) · [See the 39-second replay](media/comparison.mp4)
+
+## Does a planner help the same robot?
+
+Start on **pages 27–28**. Compare a robot acting alone with the same robot taking advice from GPT-6.3 Astra. Read the [matched results](lessons/paired.md), watch the [drawer and bottle trials](media/libero-trials.mp4) or follow the [café transfers](media/cafe-trials.mp4). Each row in a video is one starting scene. Read across it to compare the decisions.
 
 ## Can the robot learn from the score?
 
@@ -24,7 +28,7 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 
 ## How to use the guide
 
-- **In GitHub**, open the [new lesson](lessons/reinforcement-learning.md) or start on page 19 of the [PDF](robot-models.pdf).
+- **In GitHub**, open the [paired trials](lessons/paired.md) or start on page 27 of the [PDF](robot-models.pdf).
 - **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. The video, charts and lesson data are embedded. Only external references require internet access.
 - **For a first pass**, click **Bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
 
@@ -37,11 +41,12 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 | **19–21** | **How can a reward teach a grasp? What happens when practice starts halfway?** |
 | **22–23** | **How could we test RL on this bowl? What do OmniReset, SGS and AlphaNIST teach us?** |
 | **24–26** | **How do Newton, contact physics, rendering and SuperDex Lab fit together?** |
-| 27–36 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
-| 37–42 | How do world models and world action models differ? What do Figure and other teams use? |
-| 43–50 | Which results can we compare across the Astra, Voyager and robot experiments? |
-| 51–55 | What does TypeSafe’s Jev check, and when might that help? |
-| 56–57 | What should we test next? Where can we check the evidence? |
+| **27–28** | **What changed when Astra supervised Versal-9B or π0.5? Did training help in the café?** |
+| 29–38 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
+| 39–44 | How do world models and world action models differ? What do Figure and other teams use? |
+| 45–52 | Which results can we compare across the Astra, Voyager and robot experiments? |
+| 53–57 | What does TypeSafe’s Jev check, and when might that help? |
+| 58–59 | What should we test next? Where can we check the evidence? |
 
 ## Evidence and sources
 
@@ -54,7 +59,7 @@ The illustrated desk is a teaching example. The bowl lab uses recorded measureme
 
 ## Edit and rebuild
 
-The earlier chapters live in [the base guide](src/guide-base.html). Edit the bowl trials in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). The practice chapter uses [rl.html](src/rl.html), [rl.css](src/rl.css), [rl.js](src/rl.js) and the [small Q-learning simulator](src/practice.js). Run `node tools/test-practice.cjs` to check the printed results. Keep both GitHub lessons in sync when measurements change.
+The earlier chapters live in [the base guide](src/guide-base.html). Edit the bowl trials in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). The practice chapter uses [rl.html](src/rl.html), [rl.css](src/rl.css), [rl.js](src/rl.js) and the [small Q-learning simulator](src/practice.js). Run `node tools/test-practice.cjs` to check the printed results. The comparison pages use [paired.json](data/paired.json) and the files starting with `paired` in [src](src). Keep the GitHub lessons in sync when measurements change.
 
 Run `python3 build.py` from this folder to rebuild `index.html` using only the Python standard library. Open the result, check the three trials, then use **Print / PDF** with A4 paper, background graphics enabled and browser headers and footers disabled. With Chrome and the Node package `playwright` installed, `node tools/print.cjs` also regenerates `robot-models.pdf`.
 

@@ -1,0 +1,32 @@
+<section id="paired" class="piece bLab paired">
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 1 of 2 &nbsp; · &nbsp; LIBERO Goal</div>
+<h2>Does Astra help the same robot?</h2></div><p>Open the middle drawer. Then, in a separate scene, put a wine bottle on the cabinet. Each task has three official starting scenes. Keep the arm, cameras and time limit fixed.</p></div>
+<div class="bThree">
+<div><span class="label">01 &nbsp; / &nbsp; VLA alone</span><h3>The policy moves</h3><p>Versal or π0.5 sees the instruction and two camera views. It produces movement commands. The arm takes ten steps, then looks again.</p></div>
+<div><span class="label">02 &nbsp; / &nbsp; Robot-use agent (RUA)</span><h3>Astra supervises</h3><p>The same VLA still moves the arm. At checkpoints GPT-6.3 Astra can revise the subtask, hold the fingers open or closed, and slow the motion.</p></div>
+<div><span class="label">03 &nbsp; / &nbsp; Compare</span><h3>Match each start</h3><p>A gain means Astra helped finish a start the solo model missed. A loss means the solo model succeeded and the supervised version missed.</p></div>
+</div>
+_LIB_TABLE_
+<p class="bTake"><b>Read across each pair.</b> _LIB_TAKE_</p>
+_LIB_PLAYER_
+<p><b>How fair is this?</b> π0.5 used a checkpoint already trained on LIBERO. Versal used its stock weights. We used ten commands per camera update for both models. PI’s example uses five. Compare each model with itself. We tested six of 500 starts in LIBERO Goal.</p>
+<p class="fine">Kratik’s saved Inkling actions reproduced six successes on these starts. That checks the simulation. We ran fresh decisions for the four rows above. Each attempt had up to 300 commands after settling. The simulator paused for visual reviews.</p>
+<p class="ref"><a href="_HF_/tree/main/libero-results">Scores, reviews and replays</a> · <a href="https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479/examples/libero">π0.5 evaluation</a> · <a href="https://huggingface.co/datasets/kratikl/Inkling-MuJoCo">Inkling logs</a></p>
+<div class="readnext screenonly"><a href="#cafe">Next · Train for the café ↓</a><a href="#bowl-tests">Compare the bowl trials</a></div>
+</section>
+<section id="cafe" class="piece bLab paired">
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 2 of 2 &nbsp; · &nbsp; Custom café test</div>
+<h2>Can it carry an open cup?</h2></div><p>Move a capped bottle or cup across the gap between two tables. The cup holds 28 movable beads. They show when contents escape, but they cannot reproduce splashing coffee.</p></div>
+<div class="bThree">
+<div><span class="label">01 &nbsp; / &nbsp; Teach</span><h3>24 demonstrations</h3><p>A script knew the starting coordinates. We recorded successful movements and trained a small add-on for Versal to imitate them.</p></div>
+<div><span class="label">02 &nbsp; / &nbsp; Hold back</span><h3>4 validation runs</h3><p>Pick the training pass with the lowest error on separate examples. Lock the weights. Test three new positions per item, with unseen bottle weights.</p></div>
+<div><span class="label">03 &nbsp; / &nbsp; Score</span><h3>6 attempts per row</h3><p>Both fingers must touch. The object must rise, cross the gap and settle upright after release. A clean transfer also requires no tipping, drops or lost beads.</p></div>
+</div>
+_CAFE_TABLE_
+<p class="bTake"><b>Tuned Versal with Astra had _CAFE_DELTA_.</b> _CAFE_TAKE_</p>
+_CAFE_PLAYER_
+<p><b>Why include a specialist?</b> Given the item type, it locates the object by color in the first image and follows a timed movement learned from demonstrations. It knows one destination. The test gives it no opportunity to prove recovery from a slip.</p>
+<p class="fine">An untouched cup can lose zero beads. Count spills during actual carries. Test weight adaptation by repeating the same starting position at different hidden weights. In this small sample, weight and position varied together.</p>
+<p class="ref"><a href="_HF_/tree/main/series">Café scores and trained adapter</a> · <a href="_HF_/tree/main/skill-check">Specialist checks</a> · <a href="https://ruabench.github.io/docs/fill-cup.html">Related test · RUABench Fill Cup</a></p>
+<div class="readnext screenonly"><a href="#teams">Continue · Physical Intelligence and LatentVerse ↓</a><a href="#paired">Back to VLA and RUA</a></div>
+</section>
