@@ -1,0 +1,66 @@
+.bLab video,.bFull,#bChart{width:100%;height:auto;display:block}
+.bLab video{background:#f7f6f0;border-radius:10px}
+.bMovie{padding:16px 20px 12px;background:white;border:1px solid var(--rule);border-radius:15px}
+.bBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:11px;margin-bottom:14px}
+.bBar .choice button,.bReview button{padding:7px 13px}
+#bCaption{margin:12px 0 4px;min-height:3em}
+.bThree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 12px}
+.bThree>div{border-top:3px solid var(--teal);padding-top:12px}
+.bThree>div:nth-child(2){border-color:var(--blue)}.bThree>div:nth-child(3){border-color:var(--violet)}
+.bThree>div:nth-child(2) span{color:var(--blue)}.bThree>div:nth-child(3) span{color:var(--violet)}
+.bThree h3,.bPart h3,.bCheck h3{margin:7px 0 9px}.bThree p,.bPart p{font-size:15px}
+.bLab .bTake{margin:20px 0 14px;border-radius:10px;background:var(--mint);padding:16px 19px;color:#234539;line-height:1.5}
+.bLab .st{margin:12px 0}.bLab .st td,.bLab .st th{padding:10px 12px 10px 0}
+.bLab .bNums{font-variant-numeric:tabular-nums}.bLab .bNums tbody th{width:34%}
+.bPart .fine{font-size:13px}.bPart+.bPart,.bTake+.bPart{margin-top:23px}
+.bPlot,.bStrength{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(200px,1fr);align-items:center;gap:28px}
+.bStep{margin:6px 0 0;font-weight:610}.bStep .smallbtn{padding:5px 10px}.bStep output{font-family:var(--mono)}
+#bRange{width:100%;margin:4px 0 0;accent-color:var(--teal);height:26px;cursor:pointer}
+#bKey{display:grid;gap:8px}#bKey>div{padding:9px 0 10px 17px;border-left:3px solid var(--path)}
+#bKey b,#bKey span,#bKey strong{display:block;font-size:15px}
+#bKey b{color:var(--path)}#bKey span{color:var(--quiet);font-size:13px}
+#bKey strong{font:normal 30px/1.25 var(--serif);font-variant-numeric:tabular-nums}
+#bKey i{display:inline-block;vertical-align:middle;margin-right:7px;width:22px;border-top:3px solid var(--path)}#bKey i.pathold{border-top-style:dashed}#bKey i.pathsolo{border-top-style:dotted}
+.bExplorer .fine{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+.bReview,.bCheck{padding:18px 23px;background:white;border:1px solid var(--rule);margin:17px 0;border-radius:12px}
+.bReview{display:grid;align-items:center;gap:24px;grid-template-columns:max-content 1fr}
+#bDecision{min-height:6em;font-size:15px}.bReview p{margin:6px 0 0}
+.bCheck p{margin-top:14px;font-size:15px}
+.bStrength{grid-template-columns:1.1fr 1fr;gap:30px}
+.bBars{border:1px solid var(--rule);padding:11px 17px;border-radius:12px;background:white}
+.bBarRow{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:5px;text-align:center;align-items:end}
+.bBarRow+.bBarRow{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px}
+.bBarRow b{text-align:left;align-self:center;font-size:14px}
+.bBarRow span{font:13px var(--mono)}.bBarRow i{display:block;border-radius:4px 4px 0 0;margin:3px auto;width:70%}
+.bBarRow small{display:block;font-size:12px;color:var(--quiet)}
+@media screen and (min-width:1031px){nav{gap:9px}nav a{font-size:12px}}
+@media screen and (min-width:1031px) and (max-width:1199px){.navprint{display:none}}
+@media screen and (min-width:791px) and (max-width:1030px){nav{gap:5px 11px}}
+@media screen and (max-width:840px){
+ .bPlot,.bReview,.bStrength{grid-template-columns:1fr;gap:13px}
+ #bKey{grid-template-columns:repeat(3,minmax(0,1fr))}#bKey>div{border-left:0;border-top:3px solid var(--path);padding:9px 0}
+ #bKey strong{font-size:24px}.bThree{gap:14px}.bThree .label{font-size:10px}
+}
+@media screen and (max-width:680px){
+ .bThree{grid-template-columns:1fr}.bLab h2{font-size:34px}
+ .bMovie,.bExplorer,.bCheck,.bReview{padding:13px}.bLab .choice button{font-size:13px;min-height:42px;padding:6px 9px}
+ .bLab .st tbody th,.bLab .st td{width:100%;padding:5px 0}.bLab .bNums td{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:baseline;text-align:right}
+ .bLab .bNums td:before{text-align:left}.bLab .bNums tr{margin:4px 0}
+ #bKey{grid-template-columns:1fr;gap:0}#bKey>div{display:grid;grid-template-columns:1fr auto;gap:2px 5px;border-top:1px solid var(--rule);align-items:center}
+ #bKey>div span{grid-column:span 2}#bKey b{font-size:14px}#bKey strong{font-size:19px}
+ .bBars{padding:10px 8px}.bBarRow b{font-size:13px}.bBarRow small,.bBarRow span{font-size:11px}
+ .bBarRow{grid-template-columns:1.4fr repeat(4,1fr)}#bDecision{min-height:0}
+}
+@media print{
+ .bLab h2{font-size:25pt}.bLab .chap{margin-bottom:12px}.bLab .chap p{font-size:10.6pt}
+ .bLab figcaption{font-size:9pt;margin:6px 0}
+ .bLab .bTake{font-size:10pt;padding:10px 13px;margin:13px 0 10px}
+ .bThree{gap:14px;margin:14px 0 8px}.bThree>div{padding-top:7px}.bThree h3,.bPart h3{font-size:13pt;margin:4px 0 6px}
+ .bThree p,.bPart p,.bLab .st{font-size:9.9pt}.bPart .fine{font-size:9pt}
+ .bLab .ref{margin-top:9px}.bLab .st{margin:8px 0}.bLab .st td,.bLab .st th{padding:7px 9px 7px 0}
+ .bLab .st thead th{font-size:7.7pt}.bLab .bNums th:first-child{width:32%}
+ .bPart+.bPart,.bTake+.bPart{margin-top:13px}
+ .bStrength{gap:17px}.bBarRow b{font-size:10pt}.bBarRow span{font-size:9pt}.bBarRow small{font-size:8pt}
+ .bBars{padding:6px 9px}.bBarRow+.bBarRow{margin-top:7px;padding-top:5px}
+ #bowl-plan{zoom:.93}#guideindex ul{gap:4px 9px}#guideindex li{font-size:8.9pt}
+}

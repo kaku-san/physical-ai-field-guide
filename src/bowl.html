@@ -1,0 +1,104 @@
+<section id="bowl" class="piece bLab">
+<div class="chap"><div><div class="eyebrow">Bowl lab &nbsp; / &nbsp; 1 of 4 &nbsp; · &nbsp; LIBERO Spatial 0</div>
+<h2>Why did our hand close so late?</h2></div>
+<p>Pick up the black bowl between the striped plate and the little dish. Put it on the plate. In the first scene, Inkling asked the fingers to close at step <b>40</b>. Our latest Versal-9B waited until step <b>103</b>. Watch where the two hands are at step 40.</p></div>
+<div class="screenonly bMovie">
+<div class="bBar"><div class="choice" id="bClips" role="group" aria-label="Replay a starting scene"><button type="button" data-key="0">Trial 0</button><button type="button" data-key="1">Trial 1</button><button type="button" data-key="2">Trial 2</button></div>
+<div class="choice" id="bMoments" role="group" aria-label="Pause at a moment"><button type="button" data-key="40">Step 40</button><button type="button" data-key="first">Versal closes</button><button type="button" data-key="220">Final position</button></div></div>
+<video id="bFilm" width="1656" height="832" playsinline controls preload="metadata" poster="__STILL__" aria-label="Three silent replays of the bowl task. The written results follow." aria-describedby="bCaption" src="__VIDEO__"></video>
+<p class="note" id="bCaption" aria-live="polite"></p>
+</div>
+<figure class="printonly"><img class="bFull" src="__STILL__" alt="Trial 0 at step 40. The Inkling hand is next to the rim. Both Versal hands are high above the table."><figcaption>Trial 0 at step 40. Look at the fingers on the left, then the empty space below the other two hands. The first Astra review comes eight steps later.</figcaption></figure>
+<div class="bThree">
+<div><span class="label">Left &nbsp; / &nbsp; 3 of 3 placed</span><h3>Inkling replay</h3><p>We replayed Kratik’s published commands. The simulator confirmed all three placements at steps 76, 74 and 78.</p></div>
+<div><span class="label">Middle &nbsp; / &nbsp; 0 of 3 placed</span><h3>Versal alone</h3><p>We trained a small add-on for Versal-9B. The model saw fresh camera views and picked the next movements. It ran out of time on all three starts.</p></div>
+<div><span class="label">Right &nbsp; / &nbsp; 0 of 3 placed</span><h3>Versal with Astra</h3><p>Same trained model, same starts. GPT-6.3 Astra reviewed the cameras five times and could change the instruction or the grip. Versal still moved the arm.</p></div>
+</div>
+<p class="bTake"><b>What counts as a win?</b> LIBERO checks whether the bowl is on the plate within 220 steps. Lifting it earns no partial credit. These are three starting positions for one task. Kratik’s 92.85% covers 2,000 attempts across 40 tasks.</p>
+<p class="ref">Each step advances the simulation by 0.05 seconds. The replay skips time spent computing. The earlier <a href="#inktrace">wine bottle log</a> is a different task. &nbsp; <a href="__LAB__/benchmark/LIVE.md">Six live trials</a> · <a href="__LAB__/results/paired/measurements.json">Replay checks</a></p>
+<div class="readnext screenonly"><a href="#bowl-height">Next · Measure the approach ↓</a><a id="bPair" href="#models">Compare Inkling and Versal-9B</a><a id="bScores" href="#trialExplore">See all 50 bowl starts</a></div>
+</section>
+
+<section id="bowl-height" class="piece bLab">
+<div class="chap"><div><div class="eyebrow">Bowl lab &nbsp; / &nbsp; 2 of 4 &nbsp; · &nbsp; Measured movement</div>
+<h2>The delay starts in the arm</h2></div>
+<p>Across the three scenes, Inkling’s hand was <b>2 cm</b> above the bowl center at step 40. Versal’s was still <b>32 cm</b> above it. The newer hand first moved up, then took a longer, slower path down.</p></div>
+<div class="screenonly bExplorer pale">
+<div class="bBar"><h3>Height above the bowl center</h3><div class="choice" id="bTrials" role="group" aria-label="Compare hand paths by trial"><button type="button" data-key="0">Trial 0</button><button type="button" data-key="1">Trial 1</button><button type="button" data-key="2">Trial 2</button></div></div>
+<div class="bPlot"><div>
+<svg id="bChart" role="img" aria-label="Height in centimeters through the first close request. Select a trial to read the exact times."></svg>
+<div class="bBar bStep"><label for="bRange">Inspect step <output id="bStep">40</output></label><button class="smallbtn" id="bReset" type="button">Back to step 40</button></div>
+<input id="bRange" aria-label="Simulator step" type="range" min="0" max="112" value="40">
+</div><div id="bKey" aria-live="polite"></div></div>
+<p class="fine">Drag the slider to compare the approaches. Each dot marks the first request to close the fingers. After the dot, the reading stays at the height recorded at that request. Watch the replay above to see the hand lift.</p>
+</div>
+<figure class="printonly"><img class="bFull" src="__CHART__" alt="Height paths for trials 0, 1 and 2 with first close steps labeled"></figure>
+<table class="st bNums"><thead><tr><th>Before the first close</th><th>Inkling</th><th>Earlier Versal</th><th>Latest Versal</th></tr></thead><tbody>
+<tr><th>First close by trial</th><td>40, 38, 36</td><td>66, 66, 54</td><td>103, 112, 104</td></tr>
+<tr><th>Average path length</th><td>43.64 cm</td><td>44.15 cm</td><td>57.69 cm</td></tr>
+<tr><th>Movement per step</th><td>1.18 cm</td><td>0.72 cm</td><td>0.55 cm</td></tr>
+<tr><th>Height just before closing</th><td>4.23 cm</td><td>4.83 cm</td><td>5.06 cm</td></tr>
+</tbody></table>
+<p class="bTake"><b>Separate reaching from gripping.</b> In trial 0, Inkling came within 8 cm of the center at step 38 and requested a close two steps later. Versal reached the same distance at 94 and asked to close at 103. Of the 63 extra steps, 56 passed before the hand got close.</p>
+<p class="ref">The 8 cm marker helps compare paths. It is separate from the simulator’s placement rule. Height is measured vertically from the bowl center to the hand’s grip point. Movement per step uses total distance across all three paths divided by total steps before closing. <a href="__LAB__/benchmark/APPROACH.md">Timing analysis</a> · <a href="__LAB__/results/approach/audit.json">Measurements</a></p>
+<div class="readnext screenonly"><a href="#bowl-tests">Next · What if we close earlier? ↓</a><a href="#bowl">Return to the replay ↑</a></div>
+</section>
+
+<section id="bowl-tests" class="piece bLab">
+<div class="chap"><div><div class="eyebrow">Bowl lab &nbsp; / &nbsp; 3 of 4 &nbsp; · &nbsp; Two tests</div>
+<h2>Can we just tell it to close?</h2></div>
+<p><b>Closing early caught air.</b> We tried two different ways to help. In the first, the arm followed a recording. In the second, the model saw what happened and could change its next move.</p></div>
+<div class="bPart"><span class="label">Test A &nbsp; / &nbsp; Replay · Only the fingers changed</span>
+<h3>Copy Inkling’s timing</h3>
+<p>At each step, six numbers move and turn the hand. A seventh opens or closes the fingers. We kept Versal’s six arm commands and changed the seventh. Once closed, the fingers stayed closed.</p>
+<table class="st bNums"><thead><tr><th>When to close</th><th>Lift in trial 0</th><th>Lift in trial 1</th><th>Lift in trial 2</th><th>Placed</th></tr></thead><tbody>
+<tr><th>At Inkling’s steps</th><td>0.54 cm</td><td>0.35 cm</td><td>0.01 cm</td><td>0 / 3</td></tr>
+<tr><th>At Versal’s steps</th><td>4.86 cm</td><td>1.29 cm</td><td>0.02 cm</td><td>0 / 3</td></tr>
+</tbody></table><p class="fine">Lift means the greatest rise above the bowl’s starting height. A live policy could respond differently to the new views.</p></div>
+<div class="bPart"><span class="label">Test B &nbsp; / &nbsp; Live simulation · Same trained adapter</span>
+<h3>Let Astra review the scene</h3>
+<p>The simulator paused for five reviews. Astra saw scene and wrist images, finger opening and the last grip command. It could select a phase such as “carry” or “retry” and a grip rule. Its first review came at step 48. Both versions of Versal gave the same commands through their first close.</p>
+<div class="bReview screenonly">
+<div class="choice" id="bReviews" role="group" aria-label="Inspect Astra’s decision after a step"><button type="button" data-key="48">48</button><button type="button" data-key="88">88</button><button type="button" data-key="128">128</button><button type="button" data-key="168">168</button><button type="button" data-key="208">208</button></div>
+<div aria-live="polite" id="bDecision"></div></div>
+<p class="printonly">After steps 48 and 88, Astra chose to hold once closed. At 128 it kept the first two grips closed and asked for a retry in trial 2. At 168 and 208 it asked the first two arms to carry the bowl. In trial 2 it requested another grasp and then another retry.</p>
+<table class="st bNums"><thead><tr><th>Across three starts</th><th>Solo</th><th>With Astra</th></tr></thead><tbody>
+<tr><th>Open / close command switches</th><td>55</td><td>6</td></tr>
+<tr><th>Average final horizontal gap between centers</th><td>13.75 cm</td><td>10.43 cm</td></tr>
+<tr><th>Wall time for three trials</th><td>6 min 32 s</td><td>8 min 03 s</td></tr>
+<tr><th>Placements</th><td>0 / 3</td><td>0 / 3</td></tr>
+</tbody></table></div>
+<p class="bTake"><b>Watch trial 0 at the end.</b> With Astra, the bowl rose 11.29 cm but was still 11.52 cm away horizontally. Holding on helped with the lift. The arm still needed to carry the bowl sideways and lower it.</p>
+<p class="ref">Supervision combined instructions with grip rules. We cannot separate their effects here. A simple rule matched Astra in the <a href="__LAB__/benchmark/SUPERVISION.md">earlier fixed-arm replay</a>. The <a href="__LAB__/benchmark/LIVE.md">live job</a> used $1.71 in credit for training and six trials. The local timing investigation cost $0 in extra GPU fees.</p>
+<div class="readnext screenonly"><a href="#bowl-plan">Next · What should we change? ↓</a><a href="#bowl" id="bEndLink">Watch the end of trial 0 ↑</a></div>
+</section>
+
+<section id="bowl-plan" class="piece bLab">
+<div class="chap"><div><div class="eyebrow">Bowl lab &nbsp; / &nbsp; 4 of 4 &nbsp; · &nbsp; What to test next</div><h2>Are we interrupting the reach?</h2></div>
+<p>Versal predicts 50 hand positions at once. Our latest setup follows four, asks for a new plan, then discards the other 46. If each plan starts gently, the arm may keep slowing down just as it starts making progress.</p></div>
+<div class="bPart">
+<h3>What Kratik did differently</h3>
+<table class="st"><thead><tr><th>Decision</th><th>Inkling, run 3</th><th>Our latest Versal-9B</th></tr></thead><tbody>
+<tr><th>Training</th><td>1,604 demonstrations across 40 tasks, including the 41 bowl examples.</td><td>Only the same 41 bowl demonstrations. A small adapter changed the movements while the base stayed fixed.</td></tr>
+<tr><th>Next movement</th><td>Generate eight proposals every two steps. Each covers eight moves. Combine suggestions for the same step and vote on the fingers.</td><td>Generate a single plan every four steps. Use one predicted finger opening to decide when to close.</td></tr>
+<tr><th>Choose a trained version</th><td>Check task completion on separate development scenes.</td><td>Check prediction error on four demonstrations set aside for validation.</td></tr>
+</tbody></table>
+<p>Kratik’s <a href="https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md">run 2</a> also used four steps per update, without combining successive plans. It closed at 40, 37 and 35. Both Inkling versions scored 49/50 on this task. The update interval alone cannot explain the difference.</p>
+</div>
+<div class="bPart">
+<h3>What we measured at each restart</h3>
+<div class="bStrength"><div class="bBars" id="bBars" role="img" aria-label="Average normalized movement request by position in the four-step plan. Versal increases from 0.36 to 0.85. Inkling stays near 1.05."></div>
+<div><p><b>20 of 21 times</b> the next movement request was smaller just after Versal replanned. Its average size fell from 0.80 to 0.34. We counted the seven restarts before step 32 in each trial.</p>
+<p class="fine">The bars show average command size during steps 9–32, grouped in fours for both models. The units describe the request sent to the controller. The previous chart measured actual travel.</p></div></div>
+</div>
+<p class="bTake"><b>What we ruled out.</b> The 41 training demonstrations asked to close around step 38. All 155,225 grip labels in overlapping training sequences matched the source after conversion. A reversed label cannot explain this delay.</p>
+<div class="bPart"><h3>The next fair comparison</h3>
+<p>Our earlier version used eight moves per update. We also changed the training views and tripled the weight of grip errors. To separate those changes, keep the latest adapter fixed, leave Astra off and try four versus eight moves. Save all 50 targets and compare descent, contact, lift and placement.</p>
+<p class="fine"><b>Still untested on the full model.</b> The new logging code can now record unused targets. A separate option lets us constrain predictions for the missing second arm. Test it independently.</p>
+</div>
+<div class="screenonly bCheck"><div class="label">Check your understanding</div><h3>Versal closes at step 38, but still misses. What should we inspect first?</h3>
+<div class="choice" id="bQuiz" role="group" aria-label="Choose what to inspect"><button type="button" data-key="clock">GPU speed</button><button type="button" data-key="hand">Hand position and contact</button><button type="button" data-key="score">Training error</button></div>
+<p id="bAnswer" aria-live="polite">Choose an answer to see what each measurement tells you.</p></div>
+<p class="ref"><a href="__LAB__/benchmark/APPROACH.md">Method and next test</a> · <a href="__LAB__/results/approach/reference.json">Label checks</a> · <a href="https://huggingface.co/datasets/kratikl/Inkling-MuJoCo/tree/26348aa682bbb4405d0c9ea7b0a214d162774ceb/evaluation/official">Kratik’s recordings</a></p>
+<div class="readnext screenonly"><a href="#teams">Continue · PI and LatentVerse ↓</a><a href="#stack" data-lesson="3">Layer 4 · Control</a><a href="#stack" data-lesson="6">Layer 7 · Models</a><a href="#stack" data-lesson="10">Layer 11 · Evaluation</a></div>
+</section>
