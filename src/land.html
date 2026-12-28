@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean transfers · Phase 4</title>
+<style>_STYLE_</style></head><body>
+<header><div class="wrap line"><a href="index.html#land" class="home">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#replay">Replay</a><a href="#benchmark">Scores</a><a href="#mechanics">What changed</a><a href="#sources">Data</a></nav></div></header>
+<main class="wrap">
+<section id="replay">
+<div class="intro"><div><div class="kicker">Moving tabletop &nbsp; / &nbsp; Phase 4</div><h1>Can the hand let go?</h1></div>
+<p>_LEAD_</p></div>
+<div class="filters">
+<label>Robot policy<select id="model"><option value="A" hidden disabled>No VLA</option><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label>Control setup<select id="config"><option value="0">VLA · original timing</option><option value="1">VLA · corrected timing</option><option value="2">VLA + local controller</option><option value="3">VLA + controller + Astra</option><option value="4" selected>Direct Astra + controller</option></select></label>
+<label>Moving start<select id="scene"><option value="B0">Short amber bottle</option><option value="B1">Tall blue bottle</option><option value="B2">Wide plum bottle</option><option value="C0">Coral cup</option><option value="C1" selected>Jade cup</option><option value="C2">Wide ivory cup</option></select></label></div>
+<div class="panels">_CARDS_</div>
+<div class="line player"><button id="play">Play</button><input id="seek" type="range" aria-label="Replay time in seconds" min="0" max="20" step=".25" value="12"><output id="time">12.00 s</output><button id="start">Restart</button></div>
+<div class="line hint"><span id="role"></span><span>4 frames/s · 20 control steps/s · End frames held</span></div>
+<div class="line bar"><label>Inspect events<select id="law"><option value="1">Fixed grip</option><option value="2" selected>Adaptive grip</option></select></label><div id="moments" class="line"></div></div>
+<p id="decision" class="note"></p>
+<p class="note">Each view starts from matching camera images. The hand moves at 20 control steps per second. The replay shows a frame every quarter second. Select an event to jump to the nearest frame. The label underneath each view gives the final outcome.</p>
+</section>
+<section id="benchmark">
+<div class="intro"><div><div class="kicker">Phase 3 and Phase 4 &nbsp; / &nbsp; 78 and 120 attempts</div><h2>Which runs finished cleanly?</h2></div><p>Compare each row across columns. The first two setups have no local grip controller. We reran each of them once per start. Both Phase 4 views share those same controls.</p></div>
+<div class="line bar"><div id="metrics"><button data-col="s12_clean" aria-pressed="true">Clean at 12 s</button><button data-col="s20_clean">Clean at 20 s</button><button data-col="controlled20">Verified clean at 20 s</button><button data-col="s20_placed">Placed</button><button data-col="s20_lifted">Lifted</button><button data-col="level_2s">Held level for 2 s</button><button data-col="s20_lost">Beads lost</button></div>
+<label>Trials<select id="subset"><option value="">All objects</option><option value="B">Bottles</option><option value="C">Cups</option></select></label></div>
+<p id="definition"></p>
+<div class="table"><table><thead><tr><th>Policy</th><th>Setup · select to replay</th><th>Phase 3</th><th>4 · Fixed</th><th>4 · Adaptive</th><th>Adaptive − fixed</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">A shared score spans the fixed and adaptive columns. A dash means the comparison does not apply. Each row has three bottle starts and three cup starts. The direct Astra row has no VLA and appears once.</p>
+</section>
+<section id="mechanics">
+<div class="intro"><div><div class="kicker">42 matched starts &nbsp; / &nbsp; Each grip setting</div><h2>Where did transfers break down?</h2></div><p>_FINDING_</p></div>
+<div class="table"><table><thead><tr><th>By 20 seconds</th><th>Phase 3</th><th>4 · Fixed</th><th>4 · Adaptive</th></tr></thead><tbody>_STAGES_</tbody></table></div>
+<p class="note">These are counts of attempts reaching each milestone. A retry stays part of the original attempt. The simulator checks clean placement independently of the controller’s finger sensors. Phase 3 did not log entry into the new landing zone.</p>
+<div class="columns">
+<article><h3>Where to land</h3><p>The starting table moves. The blue table stays still. After the model requests travel, a local controller checks the blue surface in the camera ten times per second. It steers the hand to a point safely inside the edges.</p></article>
+<article><h3>How hard to hold</h3><p>After a verified lift, the fixed controller requests 4.5 newtons for a tall object or 3.3 for a short one. The adaptive version adjusts its request using pressure, finger spacing and signs of slip. Actual contact forces vary in both.</p></article>
+<article><h3>When to open</h3><p>The controller can remember an open request for eight more ticks, or 400 ms. It needs two eligible ticks within 18 mm of its target. After lowering, it drives the fingers outward for up to eight ticks and checks for clearance.</p></article>
+</div>
+<p>_MEMORY_</p><p><b>During withdrawal.</b> _WITHDRAWAL_</p>
+<div class="columns two"><article><h3>What the test can tell us</h3><p>_MATCH_</p></article><article><h3>What to test next</h3><p>_NEXT_</p></article></div>
+<p class="note">_LIVE_ This is a six-start MuJoCo simulation. Coffee is represented by 28 loose beads. A real liquid and a real gripper can behave differently. _COST_</p>
+</section>
+<section id="sources"><div class="kicker">Check the evidence</div>
+<nav class="refs"><a href="_HF_/blob/main/land/README.md">Method</a><a href="_HF_/resolve/main/land/results/ivory-cup.mp4">Ivory cup film</a><a href="_HF_/resolve/main/land/results/scoreboard.csv">Scores</a><a href="_HF_/resolve/main/land/results/trials.csv">120 attempts</a><a href="_HF_/resolve/main/land/results/pairs.csv">42 matches</a><a href="_HF_/resolve/main/land/results/decisions.csv">Astra decisions</a><a href="_HF_/tree/main/land/results">Videos and raw logs</a><a href="_HF_/tree/main/force/results">Phase 3</a></nav></section></main>
+<script type="application/json" id="data">_DATA_</script><script>_JS_</script></body></html>
