@@ -1,0 +1,50 @@
+[
+  {
+    "row": 0,
+    "first_arm_change_command": 33,
+    "common_steps": 128,
+    "different_gripper_direction": 29,
+    "pi_versus_versal_mean_abs_rgb": 0.0,
+    "pi_versus_direct_mean_abs_rgb": 0.17299
+  },
+  {
+    "row": 1,
+    "first_arm_change_command": 33,
+    "common_steps": 240,
+    "different_gripper_direction": 29,
+    "pi_versus_versal_mean_abs_rgb": 0.0,
+    "pi_versus_direct_mean_abs_rgb": 0.17335
+  },
+  {
+    "row": 2,
+    "first_arm_change_command": 33,
+    "common_steps": 72,
+    "different_gripper_direction": 0,
+    "pi_versus_versal_mean_abs_rgb": 0.0,
+    "pi_versus_direct_mean_abs_rgb": 0.17294
+  },
+  {
+    "row": 3,
+    "first_arm_change_command": 33,
+    "common_steps": 240,
+    "different_gripper_direction": 55,
+    "pi_versus_versal_mean_abs_rgb": 0.05256,
+    "pi_versus_direct_mean_abs_rgb": 0.19202
+  },
+  {
+    "row": 4,
+    "first_arm_change_command": null,
+    "common_steps": 186,
+    "different_gripper_direction": 0,
+    "pi_versus_versal_mean_abs_rgb": 0.04718,
+    "pi_versus_direct_mean_abs_rgb": 0.18466
+  },
+  {
+    "row": 5,
+    "first_arm_change_command": 33,
+    "common_steps": 240,
+    "different_gripper_direction": 21,
+    "pi_versus_versal_mean_abs_rgb": 0.02832,
+    "pi_versus_direct_mean_abs_rgb": 0.19144
+  }
+]

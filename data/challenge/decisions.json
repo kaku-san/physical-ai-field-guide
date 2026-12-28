@@ -1,0 +1,1261 @@
+{
+  "B": [
+    {
+      "review": 0,
+      "choices": {
+        "0": [
+          [
+            36,
+            -113,
+            -229.5,
+            175,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            21,
+            -113,
+            -229.5,
+            91,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "1": [
+          [
+            30,
+            34,
+            -134.6,
+            245,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            18,
+            34,
+            -134.6,
+            174,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "2": [
+          [
+            26,
+            -89,
+            -104.5,
+            200,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            19,
+            -89,
+            -104.5,
+            124,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "3": [
+          [
+            38,
+            53.4,
+            -224.9,
+            154,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            22,
+            53.4,
+            -224.9,
+            97,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "4": [
+          [
+            30,
+            -128.6,
+            -148.5,
+            162,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            21,
+            -128.6,
+            -148.5,
+            105,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "5": [
+          [
+            41,
+            22.8,
+            -264.9,
+            155,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            22,
+            22.8,
+            -264.9,
+            94,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ]
+      },
+      "observation": "162010f0ccc36ad1ce19fa0bad9c4d6dd7cd1d7ef4c55eeed47d405842b40332",
+      "elapsed_s": 50.586
+    },
+    {
+      "review": 1,
+      "choices": {
+        "0": [
+          [
+            8,
+            -113,
+            -230.5,
+            101,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            17,
+            -113,
+            -230.5,
+            101,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "1": [
+          [
+            10,
+            35,
+            -135.5,
+            175,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            18,
+            35,
+            -135.5,
+            175,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "2": [
+          [
+            8,
+            -89,
+            -105.5,
+            136,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            16,
+            -89,
+            -105.5,
+            136,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "3": [
+          [
+            15,
+            54,
+            -226,
+            62,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            12,
+            54,
+            -226,
+            62,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "4": [
+          [
+            16,
+            -129,
+            -149.5,
+            69,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            12,
+            -129,
+            -149.5,
+            69,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "5": [
+          [
+            16,
+            23,
+            -266,
+            59,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            11,
+            23,
+            -266,
+            59,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ]
+      },
+      "observation": "b55a7954d8ea7018cd490642ff50b2125514b1d7271dc356a08f1ae30532e61e",
+      "elapsed_s": 15.397
+    },
+    {
+      "review": 2,
+      "choices": {
+        "0": [
+          [
+            16,
+            -113,
+            -230,
+            146,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            9,
+            -108,
+            -211,
+            158,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            64,
+            -9,
+            149,
+            158,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            -3,
+            172,
+            151,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "1": [
+          [
+            19,
+            35,
+            -135,
+            224,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            33,
+            -115,
+            231,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            61,
+            7,
+            151,
+            231,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            11,
+            5,
+            174,
+            225,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "2": [
+          [
+            17,
+            -89,
+            -105,
+            183,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            11,
+            -83,
+            -86,
+            191,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            54,
+            -11,
+            154,
+            191,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            -5,
+            175,
+            184,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "3": [
+          [
+            16,
+            54,
+            -226,
+            110,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            9,
+            51,
+            -203,
+            117,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            67,
+            8,
+            149,
+            117,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            5,
+            173,
+            111,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "4": [
+          [
+            17,
+            -129,
+            -150,
+            116,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            -121,
+            -130,
+            125,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            61,
+            -14,
+            152,
+            125,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            11,
+            -6,
+            174,
+            119,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ],
+        "5": [
+          [
+            15,
+            23,
+            -267,
+            106,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            9,
+            22,
+            -242,
+            115,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            68,
+            4,
+            142,
+            115,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            3,
+            167,
+            109,
+            0,
+            0,
+            0,
+            "close"
+          ]
+        ]
+      },
+      "observation": "d927643ab84a2339d67df97a62dc0f0d2f62759c121d7c9c8ec7e246c248f473",
+      "elapsed_s": 15.556
+    },
+    {
+      "review": 3,
+      "choices": {
+        "0": [
+          [
+            19,
+            -3,
+            172,
+            108,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            -3,
+            172,
+            102,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            13,
+            -3,
+            172,
+            102,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            17,
+            -3,
+            172,
+            174,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "1": [
+          [
+            22,
+            5,
+            174,
+            185,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            12,
+            5,
+            174,
+            180,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            14,
+            5,
+            174,
+            180,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            15,
+            5,
+            174,
+            245,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "2": [
+          [
+            26,
+            -5,
+            175,
+            144,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            14,
+            -5,
+            175,
+            138,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            15,
+            -5,
+            175,
+            138,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            24,
+            -5,
+            175,
+            228,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "3": [
+          [
+            17,
+            5,
+            173,
+            77,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            9,
+            5,
+            173,
+            72,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            5,
+            173,
+            72,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            15,
+            5,
+            173,
+            133,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "4": [
+          [
+            21,
+            -6,
+            174,
+            83,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            11,
+            -6,
+            174,
+            77,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            12,
+            -6,
+            174,
+            77,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            18,
+            -6,
+            174,
+            148,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ],
+        "5": [
+          [
+            16,
+            3,
+            167,
+            75,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            9,
+            3,
+            167,
+            69,
+            0,
+            0,
+            0,
+            "close"
+          ],
+          [
+            10,
+            3,
+            167,
+            69,
+            0,
+            0,
+            0,
+            "open"
+          ],
+          [
+            13,
+            3,
+            167,
+            127,
+            0,
+            0,
+            0,
+            "open"
+          ]
+        ]
+      },
+      "observation": "8efe49c57579a4865f22f3811d3ea373e0b4261e76ea218968a98fe5b47d08d0",
+      "elapsed_s": 17.963
+    }
+  ],
+  "D": [
+    {
+      "review": 0,
+      "duration": 24,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.9
+        },
+        "1": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.9
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.9
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.9
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.9
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.9
+        }
+      },
+      "observation": "162010f0ccc36ad1ce19fa0bad9c4d6dd7cd1d7ef4c55eeed47d405842b40332",
+      "elapsed_s": 22.041
+    },
+    {
+      "review": 1,
+      "duration": 16,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.85
+        },
+        "1": {
+          "instruction": "Move the open gripper up and to the left over the blue bottle cap.",
+          "grip": "OPEN",
+          "pace": 0.55
+        },
+        "2": {
+          "instruction": "Move left to center the open gripper above the purple bottle cap.",
+          "grip": "OPEN",
+          "pace": 0.55
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.85
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.85
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.85
+        }
+      },
+      "observation": "d89bd179fa42d057b662f0bd87c11deac15709b8fe09b39d9b4b18a86d1c653b",
+      "elapsed_s": 9.356
+    },
+    {
+      "review": 2,
+      "duration": 12,
+      "choices": {
+        "0": {
+          "instruction": "Lift the gripper straight up away from the bottle.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "1": {
+          "instruction": "Lift the gripper straight up away from the bottle.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "2": {
+          "instruction": "Lift the gripper straight up away from the bottle.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "3": {
+          "instruction": "Lift the gripper straight up away from the cup.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "4": {
+          "instruction": "Lift the gripper straight up away from the cup.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "5": {
+          "instruction": "Move the gripper left above the cup of coffee.",
+          "grip": "OPEN",
+          "pace": 0.65
+        }
+      },
+      "observation": "4dbac558c3224c48193b19a829e33d25da5cd74f3937fab3ba1d290c29c00d1f",
+      "elapsed_s": 9.363
+    },
+    {
+      "review": 3,
+      "duration": 12,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        },
+        "1": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.85
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        }
+      },
+      "observation": "cd30de4bd8bbc442c2d71acecc7f9d742dd9a8cd6d2e9d039682ddc73a18a89d",
+      "elapsed_s": 7.397
+    },
+    {
+      "review": 4,
+      "duration": 20,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.8
+        },
+        "1": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.8
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.8
+        }
+      },
+      "observation": "4d19a47143b83a3440273206fc0f334cede15c8e7abcdf944635b41d56417a59",
+      "elapsed_s": 7.847
+    },
+    {
+      "review": 5,
+      "duration": 20,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "1": {
+          "instruction": "Pick up the blue bottle lying on the table and stand it upright.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "4": {
+          "instruction": "Grasp the green cup of coffee.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.8
+        }
+      },
+      "observation": "11658789ee236283971b6e8901dd6fc73272a141cfa9afcd797b8bd13bc6de3d",
+      "elapsed_s": 6.794
+    },
+    {
+      "review": 6,
+      "duration": 16,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.7
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.7
+        }
+      },
+      "observation": "667d333b88d4249f355d82263bdeeaafd9f29a144e4d3ce3fd7da0d6a8440b45",
+      "elapsed_s": 6.186
+    },
+    {
+      "review": 7,
+      "duration": 28,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 1
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.8
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 0.8
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.5
+        }
+      },
+      "observation": "ea5f921552e9a22c0957099cd23e96e414dd69c7e47b3061ae42db34d353180c",
+      "elapsed_s": 7.247
+    },
+    {
+      "review": 8,
+      "duration": 24,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "3": {
+          "instruction": "Keep the red cup upright and place it on the blue table to the right.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.7
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 0.85
+        }
+      },
+      "observation": "6bffe089dbadfdf5e7092305577e62294884222f7388aa7563fa7d6bc24066cb",
+      "elapsed_s": 7.7
+    },
+    {
+      "review": 9,
+      "duration": 16,
+      "choices": {
+        "0": {
+          "instruction": "Place the bottle upright in the middle of the blue table.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 1.0
+        },
+        "3": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 1.0
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 1.0
+        }
+      },
+      "observation": "3fb9499851629323159965a4a6a0d11151b93da4dc7f8bdb16b236cc8c8fd38b",
+      "elapsed_s": 8.156
+    },
+    {
+      "review": 10,
+      "duration": 24,
+      "choices": {
+        "0": {
+          "instruction": "Lower the bottle down onto the blue table.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "FOLLOW",
+          "pace": 1.0
+        },
+        "3": {
+          "instruction": "Stay still.",
+          "grip": "OPEN",
+          "pace": 0.05
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "FOLLOW",
+          "pace": 1.0
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "FOLLOW",
+          "pace": 1.0
+        }
+      },
+      "observation": "df0bbf6e4b164975c3daa944bab121033ebb31ec1805895278bdbb4b40b3dcf5",
+      "elapsed_s": 8.3
+    },
+    {
+      "review": 11,
+      "duration": 12,
+      "choices": {
+        "0": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        },
+        "3": {
+          "instruction": "Stay still.",
+          "grip": "OPEN",
+          "pace": 0.05
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 1.0
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        }
+      },
+      "observation": "4ad8231400b269e4e923c55645f1682d784a4c785cb317a7b1bce39d1d54afe2",
+      "elapsed_s": 6.49
+    },
+    {
+      "review": 12,
+      "duration": 16,
+      "choices": {
+        "0": {
+          "instruction": "Put the bottle down upright on the blue surface to the right.",
+          "grip": "FOLLOW",
+          "pace": 1.0
+        },
+        "2": {
+          "instruction": "Pick up the capped bottle and place it upright on the blue table on the right.",
+          "grip": "OPEN",
+          "pace": 1.0
+        },
+        "3": {
+          "instruction": "Stay still.",
+          "grip": "OPEN",
+          "pace": 0.05
+        },
+        "4": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "OPEN",
+          "pace": 1.0
+        },
+        "5": {
+          "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+          "grip": "CLOSE",
+          "pace": 1.0
+        }
+      },
+      "observation": "d11f322074aab63452560a620a54e809eae365429f8d337a3a6a9fce6cd20b3a",
+      "elapsed_s": 7.544
+    }
+  ]
+}

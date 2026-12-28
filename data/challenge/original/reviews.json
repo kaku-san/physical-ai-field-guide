@@ -1,0 +1,1520 @@
+[
+  {
+    "step": 0,
+    "direct": {
+      "0": [
+        [
+          28,
+          -59,
+          -168,
+          204,
+          0,
+          "open"
+        ],
+        [
+          4,
+          -59,
+          -168,
+          194,
+          0,
+          "open"
+        ]
+      ],
+      "1": [
+        [
+          28,
+          -23,
+          -186,
+          204,
+          0,
+          "open"
+        ],
+        [
+          4,
+          -23,
+          -186,
+          194,
+          0,
+          "open"
+        ]
+      ],
+      "2": [
+        [
+          28,
+          -41,
+          -204,
+          204,
+          0,
+          "open"
+        ],
+        [
+          4,
+          -41,
+          -204,
+          194,
+          0,
+          "open"
+        ]
+      ],
+      "3": [
+        [
+          26,
+          -58,
+          -167,
+          176,
+          0,
+          "open"
+        ],
+        [
+          6,
+          -58,
+          -167,
+          139,
+          0,
+          "open"
+        ]
+      ],
+      "4": [
+        [
+          26,
+          -21,
+          -186,
+          176,
+          0,
+          "open"
+        ],
+        [
+          6,
+          -21,
+          -186,
+          139,
+          0,
+          "open"
+        ]
+      ],
+      "5": [
+        [
+          26,
+          -39,
+          -203,
+          176,
+          0,
+          "open"
+        ],
+        [
+          6,
+          -39,
+          -203,
+          139,
+          0,
+          "open"
+        ]
+      ]
+    },
+    "pi": {
+      "0": {
+        "step": 0,
+        "row": 0,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "pace": "NORMAL"
+      },
+      "1": {
+        "step": 0,
+        "row": 1,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "pace": "NORMAL"
+      },
+      "2": {
+        "step": 0,
+        "row": 2,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "pace": "NORMAL"
+      },
+      "3": {
+        "step": 0,
+        "row": 3,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "4": {
+        "step": 0,
+        "row": 4,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 0,
+        "row": 5,
+        "until": 32,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 0,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      },
+      "1": {
+        "step": 0,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      },
+      "2": {
+        "step": 0,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      },
+      "3": {
+        "step": 0,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      },
+      "4": {
+        "step": 0,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      },
+      "5": {
+        "step": 0,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 32
+      }
+    }
+  },
+  {
+    "step": 32,
+    "direct": {
+      "0": [
+        [
+          24,
+          -59,
+          -168,
+          135,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -59,
+          -168,
+          135,
+          0,
+          "open"
+        ]
+      ],
+      "1": [
+        [
+          24,
+          -23,
+          -186,
+          135,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -23,
+          -186,
+          135,
+          0,
+          "open"
+        ]
+      ],
+      "2": [
+        [
+          24,
+          -41,
+          -204,
+          135,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -41,
+          -204,
+          135,
+          0,
+          "open"
+        ]
+      ],
+      "3": [
+        [
+          24,
+          -58,
+          -167,
+          50,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -58,
+          -167,
+          50,
+          0,
+          "open"
+        ]
+      ],
+      "4": [
+        [
+          24,
+          -21,
+          -186,
+          50,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -21,
+          -186,
+          50,
+          0,
+          "open"
+        ]
+      ],
+      "5": [
+        [
+          24,
+          -39,
+          -203,
+          50,
+          0,
+          "open"
+        ],
+        [
+          12,
+          -39,
+          -203,
+          50,
+          0,
+          "open"
+        ]
+      ]
+    },
+    "pi": {
+      "0": {
+        "step": 32,
+        "row": 0,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Regrasp the green bottle by its neck and lift it straight up.",
+        "pace": "GENTLE"
+      },
+      "1": {
+        "step": 32,
+        "row": 1,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Grasp the neck of the green bottle under the yellow cap and lift it upright.",
+        "pace": "GENTLE"
+      },
+      "2": {
+        "step": 32,
+        "row": 2,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Grasp the neck of the green bottle under the yellow cap and lift it upright.",
+        "pace": "GENTLE"
+      },
+      "3": {
+        "step": 32,
+        "row": 3,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "GENTLE"
+      },
+      "4": {
+        "step": 32,
+        "row": 4,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 32,
+        "row": 5,
+        "until": 68,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee by the sides and lift it straight up.",
+        "pace": "GENTLE"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 32,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      },
+      "1": {
+        "step": 32,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      },
+      "2": {
+        "step": 32,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      },
+      "3": {
+        "step": 32,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      },
+      "4": {
+        "step": 32,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      },
+      "5": {
+        "step": 32,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 68
+      }
+    }
+  },
+  {
+    "step": 68,
+    "direct": {
+      "0": [
+        [
+          10,
+          -59,
+          -168,
+          135,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -59,
+          -168,
+          213,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -59,
+          -168,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "1": [
+        [
+          10,
+          -23,
+          -186,
+          135,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -23,
+          -186,
+          213,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -23,
+          -186,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "2": [
+        [
+          10,
+          -41,
+          -204,
+          135,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -41,
+          -204,
+          213,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -41,
+          -204,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "3": [
+        [
+          10,
+          -58,
+          -167,
+          50,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -58,
+          -167,
+          128,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -58,
+          -167,
+          128,
+          0,
+          "close"
+        ]
+      ],
+      "4": [
+        [
+          10,
+          -21,
+          -186,
+          50,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -21,
+          -186,
+          128,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -21,
+          -186,
+          128,
+          0,
+          "close"
+        ]
+      ],
+      "5": [
+        [
+          10,
+          -39,
+          -203,
+          50,
+          0,
+          "close"
+        ],
+        [
+          26,
+          -39,
+          -203,
+          128,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -39,
+          -203,
+          128,
+          0,
+          "close"
+        ]
+      ]
+    },
+    "pi": {
+      "0": {
+        "step": 68,
+        "row": 0,
+        "until": 108,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the green bottle by the yellow cap and put it on the blue table.",
+        "pace": "NORMAL"
+      },
+      "1": {
+        "step": 68,
+        "row": 1,
+        "until": 108,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "pace": "NORMAL"
+      },
+      "2": {
+        "step": 68,
+        "row": 2,
+        "until": 107,
+        "overrides": 35,
+        "grip": "OPEN",
+        "instruction": "Raise the gripper above the green bottle and center it over the cap.",
+        "pace": "GENTLE"
+      },
+      "3": {
+        "step": 68,
+        "row": 3,
+        "until": 108,
+        "overrides": 30,
+        "grip": "CLOSE",
+        "instruction": "Move the cup of coffee upright to the blue table on the right.",
+        "pace": "GENTLE"
+      },
+      "4": {
+        "step": 68,
+        "row": 4,
+        "until": 108,
+        "overrides": 37,
+        "grip": "LATCH",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 68,
+        "row": 5,
+        "until": 108,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 68,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      },
+      "1": {
+        "step": 68,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      },
+      "2": {
+        "step": 68,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      },
+      "3": {
+        "step": 68,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      },
+      "4": {
+        "step": 68,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      },
+      "5": {
+        "step": 68,
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 108
+      }
+    }
+  },
+  {
+    "step": 108,
+    "direct": {
+      "0": [
+        [
+          9,
+          -59,
+          -146,
+          213,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -59,
+          49,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "1": [
+        [
+          9,
+          -23,
+          -164,
+          213,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -23,
+          42,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "2": [
+        [
+          9,
+          -41,
+          -182,
+          213,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -41,
+          35,
+          213,
+          0,
+          "close"
+        ]
+      ],
+      "3": [
+        [
+          9,
+          -58,
+          -145,
+          128,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -58,
+          49,
+          128,
+          0,
+          "close"
+        ]
+      ],
+      "4": [
+        [
+          9,
+          -21,
+          -164,
+          128,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -21,
+          42,
+          128,
+          0,
+          "close"
+        ]
+      ],
+      "5": [
+        [
+          9,
+          -39,
+          -181,
+          128,
+          0,
+          "close"
+        ],
+        [
+          35,
+          -39,
+          36,
+          128,
+          0,
+          "close"
+        ]
+      ]
+    },
+    "pi": {
+      "0": {
+        "step": 108,
+        "row": 0,
+        "until": 128,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the green bottle lying on its side.",
+        "pace": "NORMAL"
+      },
+      "1": {
+        "step": 108,
+        "row": 1,
+        "until": 152,
+        "overrides": 19,
+        "grip": "CLOSE",
+        "instruction": "Move the green bottle to the blue table on the right. Keep the bottle upright.",
+        "pace": "GENTLE"
+      },
+      "3": {
+        "step": 108,
+        "row": 3,
+        "until": 152,
+        "overrides": 44,
+        "grip": "CLOSE",
+        "instruction": "Move the cup of coffee upright to the blue table on the right.",
+        "pace": "GENTLE"
+      },
+      "4": {
+        "step": 108,
+        "row": 4,
+        "until": 152,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 108,
+        "row": 5,
+        "until": 152,
+        "overrides": 32,
+        "grip": "OPEN",
+        "instruction": "Lift the open gripper just above the cup of coffee.",
+        "pace": "GENTLE"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 108,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      },
+      "1": {
+        "step": 108,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      },
+      "2": {
+        "step": 108,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      },
+      "3": {
+        "step": 108,
+        "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      },
+      "4": {
+        "step": 108,
+        "instruction": "Move right to center over the coffee cup and lower the gripper. Pick up the cup and place it upright on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      },
+      "5": {
+        "step": 108,
+        "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 152
+      }
+    }
+  },
+  {
+    "step": 152,
+    "direct": {
+      "0": [
+        [
+          19,
+          -59,
+          164,
+          213,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -59,
+          182,
+          213,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -59,
+          182,
+          160,
+          0,
+          "close"
+        ]
+      ],
+      "1": [
+        [
+          19,
+          -23,
+          164,
+          213,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -23,
+          182,
+          213,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -23,
+          182,
+          160,
+          0,
+          "close"
+        ]
+      ],
+      "2": [
+        [
+          19,
+          -41,
+          164,
+          213,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -41,
+          182,
+          213,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -41,
+          182,
+          160,
+          0,
+          "close"
+        ]
+      ],
+      "3": [
+        [
+          19,
+          -58,
+          164,
+          128,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -58,
+          182,
+          128,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -58,
+          182,
+          75,
+          0,
+          "close"
+        ]
+      ],
+      "4": [
+        [
+          19,
+          -21,
+          164,
+          128,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -21,
+          182,
+          128,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -21,
+          182,
+          75,
+          0,
+          "close"
+        ]
+      ],
+      "5": [
+        [
+          19,
+          -39,
+          164,
+          128,
+          0,
+          "close"
+        ],
+        [
+          7,
+          -39,
+          182,
+          128,
+          0,
+          "close"
+        ],
+        [
+          18,
+          -39,
+          182,
+          75,
+          0,
+          "close"
+        ]
+      ]
+    },
+    "pi": {
+      "1": {
+        "step": 152,
+        "row": 1,
+        "until": 196,
+        "overrides": 36,
+        "grip": "CLOSE",
+        "instruction": "Place the green bottle upright on the blue table on the right.",
+        "pace": "GENTLE"
+      },
+      "3": {
+        "step": 152,
+        "row": 3,
+        "until": 196,
+        "overrides": 36,
+        "grip": "CLOSE",
+        "instruction": "Lower the cup of coffee onto the blue table and keep it upright.",
+        "pace": "GENTLE"
+      },
+      "4": {
+        "step": 152,
+        "row": 4,
+        "until": 186,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the cup of coffee. Keep it upright and place it on the blue table on the right without spilling.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 152,
+        "row": 5,
+        "until": 196,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Pick up the coffee cup by its rim and place it on the blue table on the right.",
+        "pace": "NORMAL"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 152,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 196
+      },
+      "1": {
+        "step": 152,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 196
+      },
+      "2": {
+        "step": 152,
+        "instruction": "Pick up the capped green bottle and place it upright on the blue table on the right.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 196
+      },
+      "3": {
+        "step": 152,
+        "instruction": "Lower the open gripper straight down around the coffee cup. Grasp its sides, lift it upright and place it on the blue table on the right.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 196
+      },
+      "4": {
+        "step": 152,
+        "instruction": "Reach down and right to grasp the cup.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 5,
+        "until": 196
+      },
+      "5": {
+        "step": 152,
+        "instruction": "Move down to the coffee cup.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 5,
+        "until": 196
+      }
+    }
+  },
+  {
+    "step": 196,
+    "direct": {
+      "0": [
+        [
+          9,
+          -59,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -59,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -59,
+          182,
+          136,
+          0,
+          "open"
+        ]
+      ],
+      "1": [
+        [
+          9,
+          -23,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -23,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -23,
+          182,
+          136,
+          0,
+          "open"
+        ]
+      ],
+      "2": [
+        [
+          9,
+          -41,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -41,
+          182,
+          136,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -41,
+          182,
+          136,
+          0,
+          "open"
+        ]
+      ],
+      "3": [
+        [
+          9,
+          -58,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -58,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -58,
+          182,
+          51,
+          0,
+          "open"
+        ]
+      ],
+      "4": [
+        [
+          9,
+          -21,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -21,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -21,
+          182,
+          51,
+          0,
+          "open"
+        ]
+      ],
+      "5": [
+        [
+          9,
+          -39,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          4,
+          -39,
+          182,
+          51,
+          0,
+          "close"
+        ],
+        [
+          15,
+          -39,
+          182,
+          51,
+          0,
+          "open"
+        ]
+      ]
+    },
+    "pi": {
+      "1": {
+        "step": 196,
+        "row": 1,
+        "until": 224,
+        "overrides": 18,
+        "grip": "CLOSE",
+        "instruction": "Lower the green bottle straight down onto the blue table.",
+        "pace": "NORMAL"
+      },
+      "3": {
+        "step": 196,
+        "row": 3,
+        "until": 224,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Put the cup of coffee down upright on the blue table.",
+        "pace": "NORMAL"
+      },
+      "5": {
+        "step": 196,
+        "row": 5,
+        "until": 224,
+        "overrides": 20,
+        "grip": "CLOSE",
+        "instruction": "Pick up the cup and move it to the blue table on the right.",
+        "pace": "NORMAL"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 196,
+        "instruction": "Reach down and grasp the green bottle. Lift it upright onto the blue table on the right.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 224
+      },
+      "1": {
+        "step": 196,
+        "instruction": "Lift the green bottle and move it right to the blue table. Keep it upright.",
+        "grip": "CLOSE",
+        "pace": "NORMAL",
+        "grip_overrides": 20,
+        "until": 224
+      },
+      "2": {
+        "step": 196,
+        "instruction": "Reach down and grasp the green bottle. Lift it upright onto the blue table on the right.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 224
+      },
+      "3": {
+        "step": 196,
+        "instruction": "Reach down and grasp the cup.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 1,
+        "until": 224
+      },
+      "4": {
+        "step": 196,
+        "instruction": "Reach down and right to grasp the cup.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 224
+      },
+      "5": {
+        "step": 196,
+        "instruction": "Move down to the coffee cup.",
+        "grip": "LATCH",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 224
+      }
+    }
+  },
+  {
+    "step": 224,
+    "direct": {
+      "3": [
+        [
+          16,
+          -58,
+          182,
+          150,
+          0,
+          "open"
+        ]
+      ],
+      "4": [
+        [
+          16,
+          -21,
+          182,
+          150,
+          0,
+          "open"
+        ]
+      ],
+      "5": [
+        [
+          16,
+          -39,
+          182,
+          150,
+          0,
+          "open"
+        ]
+      ]
+    },
+    "pi": {
+      "1": {
+        "step": 224,
+        "row": 1,
+        "until": 240,
+        "overrides": 0,
+        "grip": "FOLLOW",
+        "instruction": "Put the green bottle down on the table.",
+        "pace": "NORMAL"
+      },
+      "3": {
+        "step": 224,
+        "row": 3,
+        "until": 240,
+        "overrides": 10,
+        "grip": "OPEN",
+        "instruction": "Place the cup on the blue table and release it.",
+        "pace": "GENTLE"
+      },
+      "5": {
+        "step": 224,
+        "row": 5,
+        "until": 240,
+        "overrides": 8,
+        "grip": "CLOSE",
+        "instruction": "Move the cup of coffee to the blue table on the right.",
+        "pace": "NORMAL"
+      }
+    },
+    "versal": {
+      "0": {
+        "step": 224,
+        "instruction": "Move down to the bottle cap and grasp it.",
+        "grip": "FOLLOW",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 240
+      },
+      "1": {
+        "step": 224,
+        "instruction": "Move right with the bottle to the blue table.",
+        "grip": "CLOSE",
+        "pace": "NORMAL",
+        "grip_overrides": 4,
+        "until": 240
+      },
+      "2": {
+        "step": 224,
+        "instruction": "Move straight down to the green bottle.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 0,
+        "until": 240
+      },
+      "3": {
+        "step": 224,
+        "instruction": "Reach down and grasp the cup.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 16,
+        "until": 240
+      },
+      "4": {
+        "step": 224,
+        "instruction": "Reach down and right to grasp the cup.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 5,
+        "until": 240
+      },
+      "5": {
+        "step": 224,
+        "instruction": "Move down to the coffee cup.",
+        "grip": "OPEN",
+        "pace": "NORMAL",
+        "grip_overrides": 12,
+        "until": 240
+      }
+    }
+  }
+]

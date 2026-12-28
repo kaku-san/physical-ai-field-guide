@@ -1,0 +1,31 @@
+{
+  "date_utc": "2026-12-28",
+  "old_targets_matched": 93,
+  "raw_camera_pairs_identical_by_scene": 6,
+  "simulator_replays_matching": 24,
+  "frames_matching": 2760,
+  "commands_matching": 5466,
+  "direct_command_traces_rebuilt_from_waypoints": 6,
+  "direct_commands": 1367,
+  "decisions": {
+    "B": {
+      "review_rounds": 4,
+      "row_decisions": 24,
+      "aggregate_batch_wait_s": 99.502
+    },
+    "D": {
+      "review_rounds": 13,
+      "row_decisions": 71,
+      "aggregate_batch_wait_s": 114.421
+    }
+  },
+  "openpi_revision": "215abfb217dbac7d5f1273282331b9b1866c0479",
+  "policy_batches_requested": 120,
+  "unique_gpu_batches": 119,
+  "unique_gpu_examples": 670,
+  "identical_starting_policy_chunks": 6,
+  "resource": "HF Jobs L40S x1",
+  "rate_usd_hour": 1.8,
+  "job_running_seconds": 381,
+  "estimated_usd": 0.1905
+}

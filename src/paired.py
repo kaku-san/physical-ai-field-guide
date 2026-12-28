@@ -114,3 +114,28 @@ def build(embed):
            '_CAFE_PLAYER_':player('cafe',('Bottle','Cup'),embed,data)}.items():
         template=template.replace(key,value)
     return template
+
+
+def challenge(embed):
+    import csv
+    d = ROOT / 'data' / 'challenge'
+    with (d/'summary.csv').open(encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    with (d/'grips.csv').open(encoding='utf-8') as f:
+        controls = list(csv.DictReader(f))
+    assert [x['mode'] for x in rows]==list('ABCD')
+    assert [int(x['clean']) for x in rows]==[4,6,1,0]
+    labels = ['A · Fixed geometry','B · Astra direct','C · π0.5 solo','D · π0.5 + Astra']
+    table = tab(['Controller','Grasps','Lifts','Bottles','Cups','Clean','Beads lost'],[
+        [k,x['grasp']+'/6',x['lift']+'/6',x['bottles']+'/3',x['cups']+'/3',x['clean']+'/6',x['beads_lost_all']+'/84']
+        for k,x in zip(labels,rows)])
+    agent = [dict(b,fixedZ=a['target_z_mm'],fixedPass=a['clean']=='True')
+             for a,b in zip(controls[:6],controls[6:]) if a['case']==b['case'] and a['mode']=='A' and b['mode']=='B']
+    assert len(agent)==6
+    items = ['Short amber bottle','Tall blue bottle','Wide plum bottle','Coral cup','Jade cup','Ivory cup']
+    menu = ''.join(f'<option value="{i}">{x["case"]} · {items[i]}</option>' for i,x in enumerate(agent))
+    return ((ROOT/'src'/'challenge.html').read_text()
+            .replace('_FOUR_MENU_', menu).replace('_FOUR_TABLE_',table)
+            .replace('_FOUR_DATA_',json.dumps(agent)).replace('_HF_',HF)
+            .replace('_FOUR_STILL_',embed('challenge.jpg','image/jpeg'))
+            .replace('_FOUR_FILM_',embed('challenge.mp4','video/mp4')))

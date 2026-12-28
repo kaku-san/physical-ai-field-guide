@@ -55,11 +55,11 @@ def build():
     def before(token, content):
         change(token, content + token)
 
-    change("26 December 2026</div>\n<h1>", "27 December 2026</div>\n<h1>")
-    change("Research snapshot · 26 Dec 2026", "Research · 26 Dec 2026 &nbsp; / &nbsp; Bowl lab · 27 Dec 2026")
+    change("26 December 2026</div>\n<h1>", "28 December 2026</div>\n<h1>")
+    change("Research snapshot · 26 Dec 2026", "Research · 26 Dec 2026 &nbsp; / &nbsp; Café test · 28 Dec 2026")
     change("Measurements are the research teams’ reports, reviewed on 26 December 2026. I did not rerun physical trials.", 'The <a href="#bowl">bowl lab</a> uses our simulation results and Kratik’s recorded actions. Other measurements come from the teams’ reports, reviewed on 26 December 2026. We ran no physical trials.')
     before('<a href="#teams">Planning</a>', '<a href="#bowl">Bowl lab</a><a href="#rl">RL lab</a>')
-    change('<a class="cta" href="#inkling">Explore Kratik’s experiment ↓</a>', '<a class="cta" href="#scoreboard">All benchmarks ↓</a><a href="#paired">Compare VLA and RUA</a><a href="#rl">Learn by practice</a><a href="#bowl">Bowl lab</a><a href="#render">Compare renders</a><a href="#superdex">SuperDex Lab</a><a href="#inkling">Kratik’s experiment</a>')
+    change('<a class="cta" href="#inkling">Explore Kratik’s experiment ↓</a>', '<a class="cta" href="#scoreboard">All benchmarks ↓</a><a href="#challenge">Four-way café test</a><a href="#paired">Compare VLA and RUA</a><a href="#rl">Learn by practice</a><a href="#bowl">Bowl lab</a><a href="#render">Compare renders</a><a href="#superdex">SuperDex Lab</a><a href="#inkling">Kratik’s experiment</a>')
     change("then see how Kratik Lodha taught a general AI model to move a virtual arm by writing numbers.", "then compare Kratik’s Inkling with our Versal-9B on the same simulated bowl task.")
     before('<div class="printonly" id="stackbook">', '<p class="readnext screenonly"><a href="#bowl">See layers 4, 7 and 11 in the bowl lab ↓</a></p>')
     before('<button type="button" data-key="29">Bottle on rack</button>', '<button type="button" data-key="0">Black bowl</button>')
@@ -68,10 +68,10 @@ def build():
     before('<a href="#voyager">GPT-Ada vs. 6.3</a>', '<a href="#bowl-tests">Our bowl trials</a>')
     before('<div id="yamtime"></div>', '<p class="screenonly fine">Compare this real desk demo with <a href="#bowl-tests">our simulated bowl test</a>.</p>')
     change("I checked the scores against the published logs.", 'See <a href="#bowl">our bowl comparison</a> and its <a href="' + LAB + '/data/audit.json">measurements</a>.')
-    # Four bowl pages, eight practice pages, and two paired benchmark pages.
+    # Four bowl pages, eight practice pages, and four benchmark pages.
     guide = re.sub(r'<li><b>([0-9]{2})</b><a href="#',
-                   lambda m: m[0].replace(m[1], str(int(m[1])+15)) if int(m[1])>=15 else m[0], guide)
-    before('<li><b>30</b><a href="#teams">', '<li><b>15</b><a href="#bowl">Bowl lab · replay</a></li><li><b>16</b><a href="#bowl-height">Timing the grasp</a></li><li><b>17</b><a href="#bowl-tests">Astra and the fingers</a></li><li><b>19</b><a href="#rl">Reinforcement learning</a></li><li><b>21</b><a href="#rl-practice">Practice resets</a></li><li><b>22</b><a href="#rpilot">Bowl experiment</a></li><li><b>24</b><a href="#newton">Newton and contact</a></li><li><b>25</b><a href="#render">Recreate the view</a></li><li><b>26</b><a href="#superdex">SuperDex Lab</a></li><li><b>27</b><a href="#scoreboard">All benchmarks</a></li><li><b>28</b><a href="#paired">VLA and RUA</a></li><li><b>29</b><a href="#cafe">Café transfers</a></li>')
+                   lambda m: m[0].replace(m[1], str(int(m[1])+16)) if int(m[1])>=15 else m[0], guide)
+    before('<li><b>31</b><a href="#teams">', '<li><b>15</b><a href="#bowl">Bowl lab · replay</a></li><li><b>16</b><a href="#bowl-height">Timing the grasp</a></li><li><b>17</b><a href="#bowl-tests">Astra and the fingers</a></li><li><b>19</b><a href="#rl">Reinforcement learning</a></li><li><b>21</b><a href="#rl-practice">Practice resets</a></li><li><b>22</b><a href="#rpilot">Bowl experiment</a></li><li><b>24</b><a href="#newton">Newton and contact</a></li><li><b>25</b><a href="#render">Recreate the view</a></li><li><b>26</b><a href="#superdex">SuperDex Lab</a></li><li><b>27</b><a href="#scoreboard">All benchmarks</a></li><li><b>28</b><a href="#paired">VLA and RUA</a></li><li><b>29</b><a href="#cafe">Café transfers</a></li><li><b>30</b><a href="#challenge">Four-way café test</a></li>')
     audit = json.loads((ROOT / "data/audit.json").read_text())
     if len(audit["trials"]) != 3:
         raise ValueError("Expected three matched starting scenes")
@@ -84,14 +84,14 @@ def build():
     change('<a href="#teams">Continue · PI and LatentVerse ↓</a>', '<a href="#rl">Next · Learn with rewards ↓</a>')
     before('<section id="teams" class="piece">', practice_chapter())
     change('<a href="#teams">Continue · Physical Intelligence and LatentVerse ↓</a>', '<a href="#scoreboard">Next · All benchmarks ↓</a>')
-    before('<section id="teams" class="piece">', paired.build(embed))
-    before('document.querySelectorAll("table").forEach', read("paired.js"))
+    before('<section id="teams" class="piece">', paired.build(embed) + paired.challenge(embed))
+    before('document.querySelectorAll("table").forEach', read("paired.js") + "\n" + read("challenge.js"))
     before('<a href="#bowl-tests">Our bowl trials</a>', '<a href="#scoreboard">Benchmarks</a>')
     change('The <a href="#bowl">bowl lab</a> uses our simulation results and Kratik’s recorded actions.', 'The <a href="#bowl">bowl lab</a> and <a href="#paired">paired tests</a> use our simulation results and Kratik’s recorded actions.')
     before('document.querySelectorAll("table").forEach', read("bowl.js").replace(
         "__AUDIT__", json.dumps(audit, separators=(",", ":"), allow_nan=False)))
     before('document.querySelectorAll("table").forEach', read("rl.js").replace("__PRACTICE__", read("practice.js")))
-    before('</style></body></html>', read('bowl.css') + read('rl.css') + read('paired.css'))
+    before('</style></body></html>', read('bowl.css') + read('rl.css') + read('paired.css') + read('challenge.css'))
     guide = guide.replace('__STILL__', embed('step40.jpg', 'image/jpeg'))
     change('__CHART__', embed('height.png', 'image/png'))
     change('__VIDEO__', embed('comparison.mp4', 'video/mp4'))

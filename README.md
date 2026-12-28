@@ -1,14 +1,37 @@
 # Physical AI field guide
 
-[Interactive guide](index.html) · [60-page PDF](robot-models.pdf) · [All 73 records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer)
+## Can Astra decide where to grip?
 
-**Watch the same scenes side by side** · [LIBERO with five columns](media/libero-trials.mp4) · [Café with four columns](media/cafe-trials.mp4) · [Bowl with three columns](media/comparison.mp4)
+**Yes, in six simulated transfers with a depth camera and time to pause.** A fresh GPT‑6.3 Astra agent chose every target, when to close, how to carry and when to release. A standard robot controller followed its commands. We supplied no grasp points, motion script or example transfers to that agent.
 
-![Wine bottle placement across three starts, with Inkling labeled as a recorded replay](media/lineup.jpg)
+[Watch the 27-second comparison](media/challenge.mp4) · [Follow the short bottle](lessons/cafe-challenge.md) · [All 24 attempts](data/challenge/scores.csv) · [Actual grip heights](data/challenge/grips.csv) · [Agent decisions](data/challenge/decisions.json)
 
-## Every controller side by side
+| New scenes · one attempt per item | Bottle | Coffee cup | Lifts | Clean transfers | Beads lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A · Fixed depth routine | 1/3 | 3/3 | 4/6 | **4/6** | 0/84 |
+| B · Astra chooses hand positions | 3/3 | 3/3 | 6/6 | **6/6** | 0/84 |
+| C · π0.5-LIBERO alone | 0/3 | 1/3 | 5/6 | **1/6** | 18/84 |
+| D · π0.5-LIBERO with Astra supervising | 0/3 | 0/3 | 4/6 | **0/6** | 17/84 |
 
-**Adding GPT-6.3 Astra changed no completion outcomes in the latest 18 paired starts.** It changed the motions. On the wine bottle task, π0.5 finished all three starts either way. With Astra it took 24, 17 and 33 extra commands.
+[![Short and tall bottles after 7.1 simulated seconds in all four setups](media/challenge.jpg)](media/challenge.mp4)
+
+**Read across the top row.** The short bottle is 119 mm tall. A always aimed at 135 mm. B chose 101 mm and closed on step 66. For the tall bottle B chose 175 mm and closed on step 59. [Replaying just B’s submitted targets](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/four/REPLAY.md) reproduced all 1,367 movement commands.
+
+**Why did supervision score lower?** In D, a different fresh Astra agent controlled instructions, speed and finger overrides. π0.5 still chose arm movement. It lifted the jade cup at step 201, compared with 89 when acting alone. Only the solo run finished that transfer. The two setups changed several things together, so we cannot attribute the loss to a single override.
+
+**Scope.** These custom tests used six stationary starts with different objects. We paused simulation for decisions. B could measure 3D points. π0.5 used color images and robot state. The cups held 28 beads each. Six trials do not establish real-time reliability, liquid handling or an overall model ranking.
+
+**About the previous 6/6.** We could reproduce all 93 of the earlier Astra waypoints from measured centers and a shared schedule. The agent had seen successful code. We count that as an informed plan. The learned café routine was another separate control. [Earlier seven-column video](media/original-seven.mp4) · [42 earlier attempts](data/challenge/original/trials.csv) · [Reconstruction](data/challenge/original/reconstruction.json)
+
+## Earlier benchmarks
+
+[Interactive guide](index.html) · [61-page PDF](robot-models.pdf) · [All 115 records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer)
+
+**Watch the same scenes side by side** · [LIBERO with five columns](media/libero-trials.mp4) · [Original Versal café trials](media/cafe-trials.mp4) · [Bowl with three columns](media/comparison.mp4)
+
+### Five tasks, including the original café scenes
+
+**Adding GPT-6.3 Astra changed no completion outcomes in the first 18 paired starts.** It changed the motions. On the wine bottle task, π0.5 finished all three starts either way. With Astra it took 24, 17 and 33 extra commands.
 
 Each cell counts successful attempts from three starting positions. **0/3** means three attempts failed. **—** means we did not run that combination. Read down one task column. The bowl is from LIBERO Spatial. The drawer and wine bottle are from LIBERO Goal. The capped bottle and open cup are separate custom café tasks.
 
@@ -16,8 +39,8 @@ Each cell counts successful attempts from three starting positions. **0/3** mean
 | --- | --- | --- | --- | --- | --- | --- |
 | Versal-9B | Solo | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
 | Versal-9B | Astra | — | 0/3 | 0/3 | — | — |
-| π0.5-LIBERO | Solo | — | 3/3 | 3/3 | — | — |
-| π0.5-LIBERO | Astra | — | 3/3 | 3/3 | — | — |
+| π0.5-LIBERO | Solo | — | 3/3 | 3/3 | 0/3 | 1/3 |
+| π0.5-LIBERO | Astra | — | 3/3 | 3/3 | 0/3 | 1/3 |
 | Versal-9B · café | Solo | — | — | — | 0/3 | 0/3 |
 | Versal-9B · café | Astra | — | — | — | 0/3 | 0/3 |
 | Versal-9B · bowl v1 | Solo | 0/3 | — | — | — | — |
@@ -25,11 +48,11 @@ Each cell counts successful attempts from three starting positions. **0/3** mean
 | Versal-9B · bowl v2 | Astra | 0/3 | — | — | — | — |
 | Inkling C1 | Replay | 3/3 | 3/3 | 3/3 | — | — |
 | Café routine | Routine | — | — | — | 3/3 | 3/3 |
+| Astra + depth | Fixed plan | — | — | — | 3/3 | 3/3 |
 | π1 | Untested | — | — | — | — | — |
 | Versal-16B | Untested | — | — | — | — | — |
-| GPT-6.3 Astra alone | Untested | — | — | — | — | — |
 
-**Solo** means the robot model acted on its own. **Astra** means the same model received live instructions and gripper guidance from a separate planner. The café and bowl rows use different fine-tuned adapters. The unqualified Versal-9B rows use stock weights. π0.5-LIBERO had already trained on this benchmark. We only tested six of the 500 LIBERO Goal starts per live setup.
+**Solo** means the robot model acted on its own. **Astra** means the same model received live instructions and gripper guidance from a separate planner. The café and bowl rows use different fine-tuned adapters. The unqualified Versal-9B rows use stock weights. π0.5-LIBERO had already trained on LIBERO and received no café training. We only tested six of the 500 LIBERO Goal starts per live setup.
 
 **Replay** means we reran Kratik Lodha’s [published Inkling C1 commands](https://huggingface.co/datasets/kratikl/Inkling-MuJoCo/tree/26348aa682bbb4405d0c9ea7b0a214d162774ceb/evaluation/official). The nine action sequences reproduced the recorded successes and step counts. Inkling made no fresh decisions during these replays. The routine is a local control experiment.
 
@@ -44,11 +67,13 @@ Imagine moving a cup a little farther left before the trial. The routine sees th
 
 ## How the counts fit together
 
-- **42 new live model trials** cover 24 LIBERO Goal runs and 18 café runs. Of these, 36 form 18 solo-versus-Astra pairs. The remaining six tested stock Versal in the café.
+- **42 initial live model trials** cover 24 LIBERO Goal runs and 18 café runs. Of these, 36 form 18 solo-versus-Astra pairs. The remaining six tested stock Versal in the café.
 - **6 local routine runs** and **6 Goal replays** are additional references. A replay has no live planner.
 - **15 earlier bowl trials** include 12 live runs and 3 C1 replays. The stock model and bowl v1 took eight commands per update. Bowl v2 took four. Compare Astra with the same v2 adapter.
 - **4 earlier café pilot trials** used one centered start per item. Stock Versal with and without Astra both scored 0/2 there. These starts appear separately in the CSV and are excluded from the table.
-- Across all batches, **23 matched live pairs** produced six shared successes and 17 shared misses. The pairs reuse some scenes. They are not 23 independent tasks.
+- The preceding **73 records** contain 23 matched live pairs with six shared successes and 17 shared misses.
+- **18 follow-up runs** on the original café starts add six each for π0.5, supervised π0.5 and Astra with the familiar depth plan.
+- **24 new challenge runs** add the four columns at the top. These have their own batch in the CSV. Each row records one attempt. No verification replay counts twice.
 
 [See the routine code](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/skill.py) · [Read the trial breakdown](lessons/paired.md) · [Inspect bottle contacts](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/contact.json)
 
@@ -72,7 +97,7 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 
 ## How to use the guide
 
-- **In GitHub**, open the [paired trials](lessons/paired.md) or start on page 27 of the [PDF](robot-models.pdf).
+- **In GitHub**, open the [new café comparison](lessons/cafe-challenge.md) or start on page 30 of the [PDF](robot-models.pdf). The earlier paired trials start on page 27.
 - **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. The video, charts and lesson data are embedded. Only external references require internet access.
 - **For a first pass**, click **Bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
 
@@ -86,11 +111,12 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 | **22–23** | **How could we test RL on this bowl? What do OmniReset, SGS and AlphaNIST teach us?** |
 | **24–26** | **How do Newton, contact physics, rendering and SuperDex Lab fit together?** |
 | **27–29** | **What changed when Astra supervised Versal-9B or π0.5? Did training help in the café?** |
-| 30–39 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
-| 40–45 | How do world models and world action models differ? What do Figure and other teams use? |
-| 46–53 | Which results can we compare across the Astra, Voyager and robot experiments? |
-| 54–58 | What does TypeSafe’s Jev check, and when might that help? |
-| 59–60 | What should we test next? Where can we check the evidence? |
+| **30** | **[Can Astra decide where and when to grip?](lessons/cafe-challenge.md)** |
+| 31–40 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
+| 41–46 | How do world models and world action models differ? What do Figure and other teams use? |
+| 47–54 | Which results can we compare across the Astra, Voyager and robot experiments? |
+| 55–59 | What does TypeSafe’s Jev check, and when might that help? |
+| 60–61 | What should we test next? Where can we check the evidence? |
 
 ## Evidence and sources
 
@@ -103,7 +129,7 @@ The illustrated desk is a teaching example. The bowl lab uses recorded measureme
 
 ## Edit and rebuild
 
-The earlier chapters live in [the base guide](src/guide-base.html). Edit the bowl trials in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). The practice chapter uses [rl.html](src/rl.html), [rl.css](src/rl.css), [rl.js](src/rl.js) and the [small Q-learning simulator](src/practice.js). Run `node tools/test-practice.cjs` to check the printed results. The comparison pages use [paired.json](data/paired.json) and the files starting with `paired` in [src](src). Keep the GitHub lessons in sync when measurements change.
+The earlier chapters live in [the base guide](src/guide-base.html). Edit the bowl trials in [bowl.html](src/bowl.html), [bowl.css](src/bowl.css) and [bowl.js](src/bowl.js). The practice chapter uses [rl.html](src/rl.html), [rl.css](src/rl.css), [rl.js](src/rl.js) and the [small Q-learning simulator](src/practice.js). Run `node tools/test-practice.cjs` to check the printed results. The comparison pages use [paired.json](data/paired.json) and the files starting with `paired` in [src](src). The four-way comparison uses [the challenge data](data/challenge) and the files starting with `challenge` in [src](src). Verify the traces offline with `python3 tools/check-challenge.py` and NumPy.
 
 Run `python3 build.py` from this folder to rebuild `index.html` using only the Python standard library. Open the result, check the three trials, then use **Print / PDF** with A4 paper, background graphics enabled and browser headers and footers disabled. With Chrome and the Node package `playwright` installed, `node tools/print.cjs` also regenerates `robot-models.pdf`.
 

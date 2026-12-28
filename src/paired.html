@@ -1,18 +1,18 @@
 <section id="scoreboard" class="piece bLab paired">
 <div class="chap"><div><div class="eyebrow">Benchmark index &nbsp; / &nbsp; Five tasks</div>
 <h2>Which models took the same test?</h2></div><p>Read down one task column. Each score counts successes from three starting positions. <b>0/3</b> means all three failed. A dash means the setup never ran on that test.</p></div>
-<p class="bTake"><b>Did GPT-6.3 Astra help?</b> In the latest 18 matched trials, the robot finished six tasks both ways and missed twelve both ways. On the three successful π0.5 wine bottle runs, supervision added 24, 17 and 33 commands.</p>
-<p class="fine">The bowl comes from LIBERO Spatial. The drawer and wine bottle come from LIBERO Goal. We built the capped bottle and cup tasks in a separate café scene.</p>
+<p class="bTake"><b>Did GPT-6.3 Astra help?</b> In our first 18 matched pairs, the robot finished six tasks both ways and missed twelve both ways. On the three successful π0.5 wine bottle runs, supervision added 24, 17 and 33 commands.</p>
+<p class="fine">The bowl comes from LIBERO Spatial. The drawer and wine bottle come from LIBERO Goal. The last two columns cover the original café. The new shapes and the direct control test appear on <a href="#challenge">the next benchmark page</a>.</p>
 <p class="fine swipeNote">Swipe the table sideways to compare all five tasks →</p>
 _COVERAGE_
 <p><b>Solo and Astra.</b> Compare adjacent rows for the same model. Astra reviewed the cameras and could change the instructions, gripper timing and speed. The robot model still generated the arm movements.</p>
-<p><b>What makes this comparison uneven?</b> It had already trained on LIBERO. Stock Versal used its original weights. The rows labeled café and bowl used separate fine-tuned versions. Six starts cannot determine which architecture is better.</p>
-<p><b>Two useful checks.</b> Inkling C1 replayed saved actions. The café routine learned one route per item and adjusted for its starting position. Neither result tells us how a new general-purpose model would respond.</p>
-<p class="ref"><a href="_HF_/blob/main/benchmarks.csv">All 73 records</a> include four earlier café pilot runs excluded from this table. The latest 18 pairs include six per model on LIBERO Goal and six for tuned Versal in the café.</p>
+<p><b>What makes this comparison uneven?</b> π0.5 had already trained on LIBERO. Stock Versal used its original weights. The rows labeled café and bowl used separate fine-tuned versions. Six starts cannot determine which architecture is better.</p>
+<p><b>Three useful checks.</b> Inkling C1 replayed saved actions. The café routine learned one route per item and adjusted for its starting position. Astra + depth used a familiar grip schedule with measured positions.</p>
+<p class="ref"><a href="_HF_/blob/main/benchmarks.csv">All 115 records</a> include four café pilots and 24 new challenge trials outside this table.</p>
 <div class="readnext screenonly"><a href="#paired">Watch five LIBERO runs side by side ↓</a><a href="#cafe">Café transfers ↓</a><a href="#bowl">Bowl lab ↑</a></div>
 </section>
 <section id="paired" class="piece bLab paired">
-<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 1 of 2 &nbsp; · &nbsp; LIBERO Goal</div>
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 1 of 3 &nbsp; · &nbsp; LIBERO Goal</div>
 <h2>Does Astra help the same robot?</h2></div><p>Open the middle drawer. Then, in a separate scene, put a wine bottle on the cabinet. Each task has three official starting scenes. Keep the arm, cameras and time limit fixed.</p></div>
 <div class="bThree">
 <div><span class="label">01 &nbsp; / &nbsp; VLA alone</span><h3>The policy moves</h3><p>Versal or π0.5 sees the instruction and two camera views. It produces movement commands. The arm takes ten steps, then looks again.</p></div>
@@ -28,7 +28,7 @@ _LIB_PLAYER_
 <div class="readnext screenonly"><a href="#cafe">Next · Train for the café ↓</a><a href="#bowl-tests">Compare the bowl trials</a></div>
 </section>
 <section id="cafe" class="piece bLab paired">
-<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 2 of 2 &nbsp; · &nbsp; Custom café test</div>
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 2 of 3 &nbsp; · &nbsp; Custom café test</div>
 <h2>Can it carry an open cup?</h2></div><p>Move a capped bottle or cup across the gap between two tables. The cup holds 28 movable beads. They show when contents escape, but they cannot reproduce splashing coffee.</p></div>
 <div class="bThree">
 <div><span class="label">01 &nbsp; / &nbsp; Teach</span><h3>24 demonstrations</h3><p>A script knew the starting coordinates. We recorded successful movements and trained a small add-on for Versal to imitate them.</p></div>
@@ -41,5 +41,5 @@ _CAFE_PLAYER_
 <p><b>How did the café routine get 6/6?</b> We told it which item to move. A color rule found the item in the first picture. From 12 examples per item, it learned to shift the hand’s path to match that starting position. It closed on step 68 and released on 211. It never looked again to check for a slip. If the cup started farther left, the hand aimed farther left. If the cup moved after the first picture, the hand would still reach for the old spot.</p>
 <p class="fine">An untouched cup can lose zero beads. Count spills during actual carries. Test weight adaptation by repeating the same starting position at different hidden weights. In this small sample, weight and position varied together.</p>
 <p class="ref"><a href="_HF_/tree/main/series">Café scores and trained adapter</a> · <a href="_HF_/tree/main/skill-check">Specialist checks</a> · <a href="https://ruabench.github.io/docs/fill-cup.html">Related test · RUABench Fill Cup</a></p>
-<div class="readnext screenonly"><a href="#teams">Continue · Physical Intelligence and LatentVerse ↓</a><a href="#paired">Back to VLA and RUA</a></div>
+<div class="readnext screenonly"><a href="#challenge">Next · Can Astra choose the grip itself? ↓</a><a href="#paired">Back to VLA and RUA</a></div>
 </section>

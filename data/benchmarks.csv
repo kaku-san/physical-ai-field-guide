@@ -72,3 +72,45 @@ LIBERO Spatial,Bowl,Versal-9B · bowl v2,Astra,Live VLA,2,0,220,4
 LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,0,1,76,
 LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,1,1,74,
 LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,2,1,78,
+Café,Capped bottle,π0.5-LIBERO,Solo,Live VLA,0,0,240,4
+Café,Capped bottle,π0.5-LIBERO,Solo,Live VLA,1,0,240,4
+Café,Capped bottle,π0.5-LIBERO,Solo,Live VLA,2,0,72,4
+Café,Cup,π0.5-LIBERO,Solo,Live VLA,0,0,240,4
+Café,Cup,π0.5-LIBERO,Solo,Live VLA,1,1,186,4
+Café,Cup,π0.5-LIBERO,Solo,Live VLA,2,0,240,4
+Café,Capped bottle,π0.5-LIBERO,Astra,Live VLA,0,0,128,4
+Café,Capped bottle,π0.5-LIBERO,Astra,Live VLA,1,0,240,4
+Café,Capped bottle,π0.5-LIBERO,Astra,Live VLA,2,0,107,4
+Café,Cup,π0.5-LIBERO,Astra,Live VLA,0,0,240,4
+Café,Cup,π0.5-LIBERO,Astra,Live VLA,1,1,186,4
+Café,Cup,π0.5-LIBERO,Astra,Live VLA,2,0,240,4
+Café,Capped bottle,Astra + depth,Fixed plan,Informed waypoints,0,1,224,
+Café,Capped bottle,Astra + depth,Fixed plan,Informed waypoints,1,1,223,
+Café,Capped bottle,Astra + depth,Fixed plan,Informed waypoints,2,1,223,
+Café,Cup,Astra + depth,Fixed plan,Informed waypoints,0,1,226,
+Café,Cup,Astra + depth,Fixed plan,Informed waypoints,1,1,226,
+Café,Cup,Astra + depth,Fixed plan,Informed waypoints,2,1,226,
+Café challenge,Capped bottle,Fixed geometry,A,Programmed control,B0,0,240,
+Café challenge,Capped bottle,Fixed geometry,A,Programmed control,B1,0,240,
+Café challenge,Capped bottle,Fixed geometry,A,Programmed control,B2,1,224,
+Café challenge,Cup,Fixed geometry,A,Programmed control,C0,1,235,
+Café challenge,Cup,Fixed geometry,A,Programmed control,C1,1,236,
+Café challenge,Cup,Fixed geometry,A,Programmed control,C2,1,226,
+Café challenge,Capped bottle,GPT-6.3 Astra,B,Live direct waypoints,B0,1,226,
+Café challenge,Capped bottle,GPT-6.3 Astra,B,Live direct waypoints,B1,1,226,
+Café challenge,Capped bottle,GPT-6.3 Astra,B,Live direct waypoints,B2,1,217,
+Café challenge,Cup,GPT-6.3 Astra,B,Live direct waypoints,C0,1,233,
+Café challenge,Cup,GPT-6.3 Astra,B,Live direct waypoints,C1,1,229,
+Café challenge,Cup,GPT-6.3 Astra,B,Live direct waypoints,C2,1,236,
+Café challenge,Capped bottle,π0.5-LIBERO,C,Live VLA,B0,0,240,4
+Café challenge,Capped bottle,π0.5-LIBERO,C,Live VLA,B1,0,215,4
+Café challenge,Capped bottle,π0.5-LIBERO,C,Live VLA,B2,0,240,4
+Café challenge,Cup,π0.5-LIBERO,C,Live VLA,C0,0,240,4
+Café challenge,Cup,π0.5-LIBERO,C,Live VLA,C1,1,229,4
+Café challenge,Cup,π0.5-LIBERO,C,Live VLA,C2,0,240,4
+Café challenge,Capped bottle,π0.5-LIBERO,D,Live VLA + Astra,B0,0,240,4
+Café challenge,Capped bottle,π0.5-LIBERO,D,Live VLA + Astra,B1,0,94,4
+Café challenge,Capped bottle,π0.5-LIBERO,D,Live VLA + Astra,B2,0,240,4
+Café challenge,Cup,π0.5-LIBERO,D,Live VLA + Astra,C0,0,240,4
+Café challenge,Cup,π0.5-LIBERO,D,Live VLA + Astra,C1,0,240,4
+Café challenge,Cup,π0.5-LIBERO,D,Live VLA + Astra,C2,0,240,4

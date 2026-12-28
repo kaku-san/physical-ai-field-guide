@@ -1,0 +1,8 @@
+﻿Controller,Clean bottles / 3,Clean cups / 3,Grasps / 6,Lifts / 6,Stable placements / 6,Clean transfers / 6,Lost beads (lifted cups only),Beads in lifted cups
+Versal-9B,0,0,0,0,0,0,0,0
+Tuned Versal-9B,0,0,0,0,0,0,0,0
+Tuned Versal + Astra,0,0,1,0,0,0,0,0
+π0.5-LIBERO,0,1,5,5,1,1,15,84
+π0.5 + Astra,0,1,4,4,1,1,0,84
+Astra + waypoints,3,3,6,6,6,6,0,84
+Specialist routine,3,3,6,6,6,6,0,84

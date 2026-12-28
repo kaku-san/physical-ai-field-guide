@@ -1,0 +1,15 @@
+#challenge .fourStage{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(17rem,1fr);gap:24px;align-items:start;padding:18px;background:white;border:1px solid var(--rule);border-radius:14px;margin:22px 0}
+#challenge video{display:block;width:100%;height:auto;aspect-ratio:1510/1276;border-radius:8px;background:#102927}
+#challenge .fourSide h3{margin:4px 0 14px;font-size:23px}
+#challenge .fourSide label{display:block;font-weight:620;font-size:14px}
+#challenge select{width:100%;margin:5px 0;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:white;font:inherit;color:var(--ink)}
+#challenge .fourSide p{font-size:15px;line-height:1.42;margin:10px 0}
+#challenge dl{display:grid;grid-template-columns:auto auto;gap:6px;font-size:14px;border-block:1px solid var(--rule);margin:8px 0;padding:12px 0}
+#challenge dd{text-align:right;font-weight:670;margin:0;font-variant-numeric:tabular-nums}
+#challenge .fourStage .fine{font-size:13px;line-height:1.5;color:#456157;margin:9px 0 0}
+#challenge .reviewSteps button{padding:8px 9px}
+#challenge figure img{width:100%;max-height:304px;object-fit:contain}
+@media screen and (max-width:900px){#challenge .fourStage{grid-template-columns:1fr;padding:11px;gap:16px}}
+@media print{#challenge .fourStage{display:none!important}#challenge figure{margin:9px 0}#challenge>p{margin:9px 0}#challenge table.st{font-size:9.2pt}#challenge .st thead th{font-size:7.5pt}#challenge figure img{max-height:295px}}
+
+@media print{#guideindex{margin-top:8px;padding-top:6px}#guideindex ul{gap:1px 9px;margin-top:5px}#guideindex li{line-height:1.18}#challenge figure img{max-height:321px}}

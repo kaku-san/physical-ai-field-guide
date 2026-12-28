@@ -1,5 +1,7 @@
 # When does a planner help?
 
+This chapter covers the first paired runs. For the follow-up with a direct agent, jump to [Who chose the grip?](cafe-challenge.md)
+
 [Interactive guide](../index.html) · [PDF, pages 27–29](../robot-models.pdf) · [Verified measurements](../data/paired.json)
 
 **Did GPT-6.3 Astra help a robot finish the same job?** Each pair starts from the same scene. First the vision-language-action model (VLA) acts alone. Then the same VLA acts with a planner. In our robot-use agent (RUA), Astra reviews the two camera views at checkpoints and can change the next instruction, finger control and movement scale. The VLA still generates the arm movement.
