@@ -1,0 +1,81 @@
+#moving .mStage{background:white;border:1px solid var(--rule);border-radius:16px;padding:20px;margin-block:22px}
+#moving :is(.mHeader,.mPresets,.mJumps,.mTransport,.mScores){display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#moving .mHeader,#moving .mScores{justify-content:space-between;gap:16px}
+#moving .mScores{margin:26px 0 8px}
+#moving .mScores h3{font-size:24px;margin:0}
+#moving button,#moving select{font:600 14px/1.35 var(--sans);color:var(--ink);background:white;border:1px solid #c3d1c8;border-radius:8px;padding:9px 12px}
+#moving button{cursor:pointer}
+#moving button:disabled{opacity:.5;cursor:default}
+#moving button[aria-pressed=true],#moving #mPlay{background:var(--ink);color:white;border-color:var(--ink)}
+#moving .mHeader label{font-weight:650;font-size:15px}
+#moving .mPanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+#moving .mPane{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+#moving .mPane select{width:100%;font-size:17px;border:0;border-radius:0;padding:12px 14px}
+#moving .mLens{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--mint)}
+#moving .mLens video{position:absolute;display:block;width:300%;max-width:none;height:200%;object-fit:fill;pointer-events:none;border-radius:0}
+#moving .mLabel{position:absolute;bottom:10px;left:10px;color:white;background:rgba(12,40,33,.94);border-radius:6px;padding:5px 10px;font:600 13px/1.4 var(--mono)}
+#moving .mState{margin:13px 14px 4px;font-weight:650;font-size:17px}
+#moving .mDetail{margin:0 14px 14px;font-size:14px;color:var(--copy);line-height:1.5}
+#moving .mTransport{padding:12px;border-radius:10px;background:var(--mint);flex-wrap:nowrap;gap:14px}
+#moving .mTransport input{flex:1;accent-color:var(--teal);height:16px}
+#moving .mTransport output{font:600 15px var(--mono);min-width:7ch;text-align:right}
+#moving .mJumps{margin:12px 0}
+#moving .mScroll{overflow-x:auto}
+#moving table.mTable{font-variant-numeric:tabular-nums;width:100%;margin:10px 0 14px;white-space:nowrap}
+#moving .mTable :is(th,td){text-align:right;padding:10px 12px;font-size:15px}
+#moving .mTable th:first-child{text-align:left}
+#moving .mTable tbody th b{display:inline-block;width:1.6rem;color:var(--teal);font-family:var(--mono)}
+#moving .mTable thead th{font-size:11px}
+#moving .mTable td:nth-child(5){background:var(--mint);font-weight:700;color:#10503f}
+#moving .mTable tr[data-code=D],#moving .mTable tr[data-code=F],#moving .mTable tr[data-code=H],#moving .mTable tr[data-code=J],#moving .mTable tr[data-code=M]{background:#f3f0f8}
+#moving .mTable td:nth-child(7){border-left:1px solid var(--rule)}
+#moving .mTable tr[data-code=B] th{color:var(--teal)}
+@media screen and (max-width:760px){
+#moving .mStage{padding:9px;margin:14px -5px}
+#moving .mPanes{gap:6px}
+#moving .mHeader{gap:8px}
+#moving .mHeader select{margin-top:5px}
+#moving button,#moving select,#moving .mPane select{padding:7px 5px;font-size:12px}
+#moving .mLabel{font-size:10px;padding:3px 5px;left:4px;bottom:4px}
+#moving .mState{margin:7px 6px 4px;font-size:14px}
+#moving .mDetail{margin:0 6px 7px;overflow-wrap:anywhere;font-size:12px}
+#moving .mTable :is(th,td){font-size:13px;padding:7px 6px}
+#moving .mTable thead th{font-size:11px}
+#moving .mTable th:first-child{position:sticky;left:0;background:white;z-index:1}
+}
+@media print{
+#moving .mStage{display:none!important}
+#moving .mScroll{overflow:visible}
+#moving .mScores{margin:10px 0 4px}
+#moving .mScores h3{font-size:14pt}
+#moving table.mTable{min-width:0;table-layout:auto;margin:5px 0}
+#moving .mTable :is(th,td){font-size:8.8pt;line-height:1.18;padding:4px 5px}
+#moving .mTable tbody th b{width:14px}
+#moving .mTable thead th{font-size:7pt;letter-spacing:0}
+#moving .mTable th:first-child{width:25%}
+#moving .bTake{padding:9px 12px;font-size:10pt}
+#moving>p{font-size:9.4pt;margin:8px 0;line-height:1.35}
+#moving p.ref{font-size:8.5pt}
+#moving .chap{margin-bottom:8px}
+}
+#moving .mSwipe{display:none}
+@media screen and (max-width:760px){
+#moving .mSwipe{display:block;color:var(--teal);font-size:13px;margin-top:6px}
+#moving .mScroll{width:100%;overscroll-behavior-x:contain}
+#moving table.mTable{display:table;min-width:570px;table-layout:auto}
+#moving .mTable thead{display:table-header-group}
+#moving .mTable tbody{display:table-row-group}
+#moving .mTable tr{display:table-row;width:auto;padding:0}
+#moving .mTable :is(th,td){display:table-cell;width:auto;vertical-align:middle;border-bottom:1px solid var(--rule)}
+#moving .mTable :is(th,td):nth-child(7){display:none}
+#moving .mTable td::before{content:none;display:none}
+#moving .mTable th:first-child{width:141px;white-space:normal;box-shadow:2px 0 #e3e8e4}
+#moving .mTable tr[data-code=D] th,#moving .mTable tr[data-code=F] th,#moving .mTable tr[data-code=H] th,#moving .mTable tr[data-code=J] th,#moving .mTable tr[data-code=M] th{background:#f3f0f8}
+#moving .mTable th b{width:15px!important}
+}
+
+#moving .mLag{background:#eef3ef;color:#1c5142;font-size:13px;font-weight:650;padding:10px 14px;margin-top:auto}
+#moving .mLag:empty{display:none}
+#moving #mExample{background:var(--sky);color:var(--blue);border-color:#b8cedf}
+#moving .mLens video{min-height:200%;min-width:300%}
+@media screen and (max-width:760px){#moving .mLag{font-size:11px;padding:7px}}

@@ -1,5 +1,5 @@
 <section id="scoreboard" class="piece bLab paired">
-<div class="chap"><div><div class="eyebrow">Benchmark index &nbsp; / &nbsp; Five tasks</div>
+<div class="chap"><div><div class="eyebrow">Benchmark index &nbsp; / &nbsp; Earlier tasks</div>
 <h2>Which models took the same test?</h2></div><p>Read down one task column. Each score counts successes from three starting positions. <b>0/3</b> means all three failed. A dash means the setup never ran on that test.</p></div>
 <p class="bTake"><b>Did GPT-6.3 Astra help?</b> In our first 18 matched pairs, the robot finished six tasks both ways and missed twelve both ways. On the three successful π0.5 wine bottle runs, supervision added 24, 17 and 33 commands.</p>
 <p class="fine">The bowl comes from LIBERO Spatial. The drawer and wine bottle come from LIBERO Goal. The last two columns cover the original café. The new shapes and the direct control test appear on <a href="#challenge">the next benchmark page</a>.</p>
@@ -8,11 +8,11 @@ _COVERAGE_
 <p><b>Solo and Astra.</b> Compare adjacent rows for the same model. Astra reviewed the cameras and could change the instructions, gripper timing and speed. The robot model still generated the arm movements.</p>
 <p><b>What makes this comparison uneven?</b> π0.5 had already trained on LIBERO. Stock Versal used its original weights. The rows labeled café and bowl used separate fine-tuned versions. Six starts cannot determine which architecture is better.</p>
 <p><b>Three useful checks.</b> Inkling C1 replayed saved actions. The café routine learned one route per item and adjusted for its starting position. Astra + depth used a familiar grip schedule with measured positions.</p>
-<p class="ref"><a href="_HF_/blob/main/benchmarks.csv">All 115 records</a> include four café pilots and 24 new challenge trials outside this table.</p>
+<p class="ref"><a href="_HF_/blob/main/benchmarks.csv">The 115 earlier records</a> include four café pilots and 24 new challenge trials outside this table. See <a href="#moving">moving objects</a> separately.</p>
 <div class="readnext screenonly"><a href="#paired">Watch five LIBERO runs side by side ↓</a><a href="#cafe">Café transfers ↓</a><a href="#bowl">Bowl lab ↑</a></div>
 </section>
 <section id="paired" class="piece bLab paired">
-<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 1 of 3 &nbsp; · &nbsp; LIBERO Goal</div>
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 1 of 4 &nbsp; · &nbsp; LIBERO Goal</div>
 <h2>Does Astra help the same robot?</h2></div><p>Open the middle drawer. Then, in a separate scene, put a wine bottle on the cabinet. Each task has three official starting scenes. Keep the arm, cameras and time limit fixed.</p></div>
 <div class="bThree">
 <div><span class="label">01 &nbsp; / &nbsp; VLA alone</span><h3>The policy moves</h3><p>Versal or π0.5 sees the instruction and two camera views. It produces movement commands. The arm takes ten steps, then looks again.</p></div>
@@ -28,7 +28,7 @@ _LIB_PLAYER_
 <div class="readnext screenonly"><a href="#cafe">Next · Train for the café ↓</a><a href="#bowl-tests">Compare the bowl trials</a></div>
 </section>
 <section id="cafe" class="piece bLab paired">
-<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 2 of 3 &nbsp; · &nbsp; Custom café test</div>
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 2 of 4 &nbsp; · &nbsp; Custom café test</div>
 <h2>Can it carry an open cup?</h2></div><p>Move a capped bottle or cup across the gap between two tables. The cup holds 28 movable beads. They show when contents escape, but they cannot reproduce splashing coffee.</p></div>
 <div class="bThree">
 <div><span class="label">01 &nbsp; / &nbsp; Teach</span><h3>24 demonstrations</h3><p>A script knew the starting coordinates. We recorded successful movements and trained a small add-on for Versal to imitate them.</p></div>

@@ -1,6 +1,44 @@
-# Physical AI field guide
+# Robot manipulation benchmark · Field guide
 
-## Can Astra decide where to grip?
+A visual introduction to physical AI, from the controller that closes a gripper to the planner that decides when to lift. Follow one robot through matched simulations with GPT‑6.3 Astra, π0.5‑LIBERO, Versal and specialized routines.
+
+[Experiments and data on Hugging Face](https://huggingface.co/kakusanjain/robot-manipulation-bench) · [Download the offline guide](https://github.com/kaku-san/robot-manipulation-bench-guide/raw/main/index.html) · [Read the PDF](robot-models.pdf)
+
+## Moving objects · 12 seconds to make a clean transfer
+
+**Direct GPT‑6.3 Astra placed two cups by 12 seconds and all three by 20 seconds. Only the ivory cup passed the clean test.** The coral cup tipped too far. The jade cup lost one bead. None of the bottles reached the blue table under direct control.
+
+**Did supervision help?** The five VLA setups scored 0/30 clean transfers alone and 0/30 with Astra assigned. The robot received live guidance in 27 of those 30 attempts. No instruction reached the arm on the three Versal‑4B bottle trials. We kept those attempts in the score because the clock never stopped. The 20-second measurements appear beside the first score. Each controller faced the same six starts, with no pauses for decisions.
+
+[Watch all five solo vs supervised pairs](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/pairs.mp4) · [Original four + specialized routine](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/four.mp4) · [Five VLAs alone](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/solo.mp4) · [Same VLAs with Astra](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/supervised.mp4)
+
+[![Five attempts in each row, with the three cups at nine seconds](media/moving/cover.jpg)](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/four.mp4)
+
+Read each row as six attempts. The first five numbers are measured at 12 seconds. **Lost** counts beads out of 84 across the three cups. An untouched cup can lose zero beads and still fail. Only a clean transfer meets every requirement.
+
+| Controller | Grasp | Lift | Place | Clean | Lost | Place at 20 s | Clean at 20 s | Lost at 20 s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A · Fixed depth routine | 3 | 0 | 0 | **0** | 0 | 0 | **0** | 0 |
+| B · Astra direct | 3 | 2 | 2 | **1** | 0 | 3 | **1** | 1 |
+| K · Specialized routine | 0 | 0 | 0 | **0** | 0 | 0 | **0** | 0 |
+| C · π0.5-LIBERO | 2 | 2 | 0 | **0** | 80 | 0 | **0** | 83 |
+| D · π0.5 + Astra | 2 | 2 | 0 | **0** | 75 | 0 | **0** | 78 |
+| E · Versal-9B | 1 | 1 | 0 | **0** | 20 | 0 | **0** | 48 |
+| F · Versal-9B + Astra | 1 | 0 | 0 | **0** | 0 | 0 | **0** | 14 |
+| G · Tuned Versal-9B | 0 | 0 | 0 | **0** | 0 | 0 | **0** | 44 |
+| H · Tuned 9B + Astra | 2 | 2 | 0 | **0** | 27 | 0 | **0** | 35 |
+| I · Versal-16B | 0 | 0 | 0 | **0** | 1 | 0 | **0** | 48 |
+| J · Versal-16B + Astra | 1 | 0 | 0 | **0** | 24 | 0 | **0** | 78 |
+| L · Versal-4B | 3 | 3 | 0 | **0** | 27 | 0 | **0** | 38 |
+| M · Versal-4B + Astra | 1 | 1 | 0 | **0** | 17 | 0 | **0** | 46 |
+
+**Who chose the grip?** A used a fixed schedule. B chose its targets live and wrote a reusable motion helper. K used the specialized routine from the earlier café experiment. It failed to locate five of the six objects with its original color detector. The remaining controllers are five pairs. In each pair the VLA chooses arm movements both times. Astra can change the instruction, scale motion and override the fingers on the supervised run.
+
+This is a custom simulation with one attempt per controller per object. The old stationary tests paused for decisions and used different contact settings. π0.5 already had LIBERO training. We could not verify a runnable public [π1 checkpoint](https://github.com/Physical-Intelligence/openpi#checkpoints), so it has no score.
+
+[Read the moving tabletop report](lessons/moving.md) · [Every attempt](data/moving/scores.csv) · [Replay any two controllers offline](https://github.com/kaku-san/robot-manipulation-bench-guide/raw/main/index.html)
+
+## Stationary objects · Can Astra decide where to grip?
 
 **Yes, in six simulated transfers with a depth camera and time to pause.** A fresh GPT‑6.3 Astra agent chose every target, when to close, how to carry and when to release. A standard robot controller followed its commands. We supplied no grasp points, motion script or example transfers to that agent.
 
@@ -15,7 +53,7 @@
 
 [![Short and tall bottles after 7.1 simulated seconds in all four setups](media/challenge.jpg)](media/challenge.mp4)
 
-**Read across the top row.** The short bottle is 119 mm tall. A always aimed at 135 mm. B chose 101 mm and closed on step 66. For the tall bottle B chose 175 mm and closed on step 59. [Replaying just B’s submitted targets](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/four/REPLAY.md) reproduced all 1,367 movement commands.
+**Read across the top row.** The short bottle is 119 mm tall. A always aimed at 135 mm. B chose 101 mm and closed on step 66. For the tall bottle B chose 175 mm and closed on step 59. [Replaying just B’s submitted targets](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/four/REPLAY.md) reproduced all 1,367 movement commands.
 
 **Why did supervision score lower?** In D, a different fresh Astra agent controlled instructions, speed and finger overrides. π0.5 still chose arm movement. It lifted the jade cup at step 201, compared with 89 when acting alone. Only the solo run finished that transfer. The two setups changed several things together, so we cannot attribute the loss to a single override.
 
@@ -25,7 +63,7 @@
 
 ## Earlier benchmarks
 
-[Interactive guide](index.html) · [61-page PDF](robot-models.pdf) · [All 115 records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer)
+[Interactive guide](index.html) · [62-page PDF](robot-models.pdf) · [115 earlier records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/robot-manipulation-bench)
 
 **Watch the same scenes side by side** · [LIBERO with five columns](media/libero-trials.mp4) · [Original Versal café trials](media/cafe-trials.mp4) · [Bowl with three columns](media/comparison.mp4)
 
@@ -67,15 +105,17 @@ Imagine moving a cup a little farther left before the trial. The routine sees th
 
 ## How the counts fit together
 
+The [moving benchmark](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/scores.csv) adds 78 attempts to the 115 earlier records below. The twelve local on/off checks form a separate diagnostic. Each attempt appears just once in its batch.
+
 - **42 initial live model trials** cover 24 LIBERO Goal runs and 18 café runs. Of these, 36 form 18 solo-versus-Astra pairs. The remaining six tested stock Versal in the café.
 - **6 local routine runs** and **6 Goal replays** are additional references. A replay has no live planner.
 - **15 earlier bowl trials** include 12 live runs and 3 C1 replays. The stock model and bowl v1 took eight commands per update. Bowl v2 took four. Compare Astra with the same v2 adapter.
 - **4 earlier café pilot trials** used one centered start per item. Stock Versal with and without Astra both scored 0/2 there. These starts appear separately in the CSV and are excluded from the table.
 - The preceding **73 records** contain 23 matched live pairs with six shared successes and 17 shared misses.
 - **18 follow-up runs** on the original café starts add six each for π0.5, supervised π0.5 and Astra with the familiar depth plan.
-- **24 new challenge runs** add the four columns at the top. These have their own batch in the CSV. Each row records one attempt. No verification replay counts twice.
+- **24 stationary challenge runs** cover the four earlier controllers. These have their own batch in the CSV. Each row records one attempt. No verification replay counts twice.
 
-[See the routine code](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/skill.py) · [Read the trial breakdown](lessons/paired.md) · [Inspect bottle contacts](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/contact.json)
+[See the routine code](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/skill.py) · [Read the trial breakdown](lessons/paired.md) · [Inspect bottle contacts](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/libero-results/contact.json)
 
 ## Can the robot learn from the score?
 
@@ -97,8 +137,8 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 
 ## How to use the guide
 
-- **In GitHub**, open the [new café comparison](lessons/cafe-challenge.md) or start on page 30 of the [PDF](robot-models.pdf). The earlier paired trials start on page 27.
-- **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. The video, charts and lesson data are embedded. Only external references require internet access.
+- **In GitHub**, open the [moving tabletop results](lessons/moving.md) on page 31. For the earlier experiment, open the [stationary café comparison](lessons/cafe-challenge.md) or start on page 30 of the [PDF](robot-models.pdf). The earlier paired trials start on page 27.
+- **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. With a local checkout, open [replays.html](replays.html) for the lightweight viewer. Keep the media folder beside it. The video, charts and lesson data are embedded. Only external references require internet access.
 - **For a first pass**, click **Bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
 
 | PDF pages | Question |
@@ -112,11 +152,12 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 | **24–26** | **How do Newton, contact physics, rendering and SuperDex Lab fit together?** |
 | **27–29** | **What changed when Astra supervised Versal-9B or π0.5? Did training help in the café?** |
 | **30** | **[Can Astra decide where and when to grip?](lessons/cafe-challenge.md)** |
-| 31–40 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
-| 41–46 | How do world models and world action models differ? What do Figure and other teams use? |
-| 47–54 | Which results can we compare across the Astra, Voyager and robot experiments? |
-| 55–59 | What does TypeSafe’s Jev check, and when might that help? |
-| 60–61 | What should we test next? Where can we check the evidence? |
+| **31** | **[Can the hand catch up with a moving object?](lessons/moving.md)** |
+| 32–41 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
+| 42–47 | How do world models and world action models differ? What do Figure and other teams use? |
+| 48–55 | Which results can we compare across the Astra, Voyager and robot experiments? |
+| 56–60 | What does TypeSafe’s Jev check, and when might that help? |
+| 61–62 | What should we test next? Where can we check the evidence? |
 
 ## Evidence and sources
 

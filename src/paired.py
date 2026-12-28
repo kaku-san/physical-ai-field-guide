@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape
 
 ROOT=Path(__file__).resolve().parent.parent
-HF='https://huggingface.co/kakusanjain/versal-9b-cafe-transfer'
+HF='https://huggingface.co/kakusanjain/robot-manipulation-bench'
 def tab(headers,rows):
     head=''.join('<th>'+escape(k)+'</th>' for k in headers)
     body=''.join('<tr>'+''.join('<td>'+escape(str(v))+'</td>' for v in r)+'</tr>' for r in rows)

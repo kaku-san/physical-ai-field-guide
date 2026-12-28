@@ -22,7 +22,7 @@ Astra changed none of the six outcomes for either model. All three π0.5 bottle 
 
 The last row replays Kratik’s recorded commands. We ran four live configurations on the same six starts. [π0.5-LIBERO](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md) was already trained on LIBERO. Versal used its stock weights. The two models use different command formats. We gave both ten commands between camera updates. [OpenPI’s example](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/examples/libero/main.py) uses five. Six starts out of the suite’s 500 are too few for a general ranking.
 
-[Watch all five columns](../media/libero-trials.mp4) · [Scores and camera choices](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/README.md)
+[Watch all five columns](../media/libero-trials.mp4) · [Scores and camera choices](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/libero-results/README.md)
 
 On the first drawer start, Versal with Astra reached 5.27 cm of opening compared with 1.95 cm alone. Both missed the required opening of more than 14 cm. In the bottle replays, neither Versal configuration got both fingers on the bottle at once.
 
@@ -42,13 +42,13 @@ We taught a small add-on for Versal from **24 scripted demonstrations**. We kept
 In local replay, training alone reduced the median distance at closest approach to the example bottle grip from 12.7 cm to 2.9 cm. For the cups, the gap stayed near 22 cm until Astra intervened.
 
 A clean transfer requires a grasp, lift and stable release on the other table. These runs cannot tell us if Astra prevents spills. A drop, a tilt over 45 degrees or any escaped bead fails the attempt. The open cup holds 28 moving beads. This is a spill proxy.
-**What was the specialist routine?** We told a small program which item to move. A color rule found it in the first picture. From 12 demonstrations per item, the program learned how to adjust each hand position for the starting location. It copied the most common finger command at each step, closing at step 68 and releasing at 211. It kept checking the hand’s own position. If someone moved the object after that first picture, the hand would still aim for the old spot. [Read the controller](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/skill.py).
+**What was the specialist routine?** We told a small program which item to move. A color rule found it in the first picture. From 12 demonstrations per item, the program learned how to adjust each hand position for the starting location. It copied the most common finger command at each step, closing at step 68 and releasing at 211. It kept checking the hand’s own position. If someone moved the object after that first picture, the hand would still aim for the old spot. [Read the controller](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/skill.py).
 
-[Watch the café](../media/cafe-trials.mp4) · [Training and scores](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/series/README.md)
+[Watch the café](../media/cafe-trials.mp4) · [Training and scores](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/series/README.md)
 
 ## Follow one decision
 
-Open [the interactive guide](https://github.com/kaku-san/physical-ai-field-guide/blob/main/index.html) locally and choose **Compare VLA and RUA**. Play **Bottle**, choose **π0.5 + Astra**, select **Start 0** and jump to **Step 50**. The solo robot had already commanded the fingers to close. The supervised robot could only start closing after that review. The extra 24 commands on this start add 1.2 simulated seconds.
+Open [the interactive guide](https://github.com/kaku-san/robot-manipulation-bench-guide/blob/main/index.html) locally and choose **Compare VLA and RUA**. Play **Bottle**, choose **π0.5 + Astra**, select **Start 0** and jump to **Step 50**. The solo robot had already commanded the fingers to close. The supervised robot could only start closing after that review. The extra 24 commands on this start add 1.2 simulated seconds.
 
 In the café replay, choose **Cup** and **Step 152**. The hands were still 24.9–33.0 cm above the table. The teacher grips the cup about 5.2 cm above its base. Astra could suggest a lower approach, but the next arm position still came from Versal.
 
@@ -90,4 +90,4 @@ Each cell shows whether the trial finished the task and how many controller step
 
 ## Check the evidence
 
-[Open the public experiment](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer) to inspect the camera sheets, applied instructions, adapter weights and replay checks. The estimated cost of these jobs was **$4.34**, including an eight-minute allowance for a stopped pilot. That pilot contributed no scores. The [bowl trials](bowl-lab.md) used a different task.
+[Open the public experiment](https://huggingface.co/kakusanjain/robot-manipulation-bench) to inspect the camera sheets, applied instructions, adapter weights and replay checks. The estimated cost of these jobs was **$4.34**, including an eight-minute allowance for a stopped pilot. That pilot contributed no scores. The [bowl trials](bowl-lab.md) used a different task.

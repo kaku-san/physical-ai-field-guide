@@ -9,7 +9,7 @@ The original export requires Blender 5.2, Python 3.12 and a separately prepared 
 From the directory containing these two scripts, set LAB to the absolute path of that prepared checkout. Write the generated assets in a temporary directory.
 
 ```sh
-LAB=/path/to/versal-sim-lab
+LAB=/path/to/robot-manipulation-bench
 SCRIPTS="$PWD"
 OUT="$(mktemp -d)"
 cd "$OUT"

@@ -105,7 +105,7 @@ In the original cup trial 0, supervision reduced lost beads from 15 to zero. The
 
 ## Inspect the evidence
 
-[Summary](../data/challenge/summary.csv) · [Scores](../data/challenge/scores.csv) · [Fixed waypoints](../data/challenge/fixed.json) · [Agent submissions](../data/challenge/decisions.json) · [Policy and overrides](../data/challenge/policy.json) · [Commands and measurements](../data/challenge/commands.npz) · [Audit](../data/challenge/audit.json) · [Raw camera archive](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/resolve/main/four/results/observations.zip) · [Source and replay instructions](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/four/REPLAY.md)
+[Summary](../data/challenge/summary.csv) · [Scores](../data/challenge/scores.csv) · [Fixed waypoints](../data/challenge/fixed.json) · [Agent submissions](../data/challenge/decisions.json) · [Policy and overrides](../data/challenge/policy.json) · [Commands and measurements](../data/challenge/commands.npz) · [Audit](../data/challenge/audit.json) · [Raw camera archive](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/four/results/observations.zip) · [Source and replay instructions](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/four/REPLAY.md)
 
 
 Run `python3 tools/check-challenge.py` in this GitHub repository with NumPy installed to verify the trace package offline. The full raw observation archive and simulator scripts are on Hugging Face.

@@ -1,6 +1,6 @@
 """Export MuJoCo geometry and camera views of the recorded trial 0 lift for Blender.
 
-Run from any empty output directory with versal-sim-lab on PYTHONPATH,
+Run from any empty output directory with robot-manipulation-bench on PYTHONPATH,
 its benchmark Python, installed assets, and cached Inkling controls.
 """
 from pathlib import Path
