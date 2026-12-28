@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holding, carrying and detecting slips · Robot manipulation benchmark</title>
+<style>_STYLE_</style></head><body>
+<header><div class="wrap bar"><a href="index.html#hold" class="home">Physical AI <span> / </span> Field guide</a><nav><a href="#replay">Replay</a><a href="#holding">Hold test</a><a href="#results">Scores</a><a href="#method">How it works</a></nav></div></header>
+<main class="wrap">
+<section id="replay">
+<div class="lead"><div><p class="kicker">Moving tabletop &nbsp; / &nbsp; Phase 2</p>
+<h1>Did it slip <em>before</em> moving?</h1></div>
+<p>_LEAD_</p></div>
+<div class="box">
+<div class="filters line">
+<div id="models" role="group" aria-label="Motion model"></div>
+<label>Object <select id="case" aria-label="Moving scene"></select></label>
+<label>Controller <select id="variant" aria-label="Controller"></select></label>
+</div>
+<div class="view">
+<div class="frames"><article><div class="line"><b>Phase 1</b><span id="oldResult"></span></div>
+<canvas id="oldImage" width="256" height="256" aria-label="Phase 1 trial"></canvas><div id="oldData" class="reading"></div></article>
+<article><div class="line"><b>Phase 2</b><span id="newResult"></span></div>
+<canvas id="newImage" width="256" height="256" aria-label="Phase 2 trial"></canvas><div id="newData" class="reading"></div></article></div>
+<aside><div class="line"><h3 id="eventsTitle">Phase 2 events</h3><span class="small" id="ref"></span></div>
+<p id="explain"></p><div id="jumps" aria-label="Jump to a recorded event"></div></aside>
+</div>
+<div class="rail"><button type="button" id="play">Play</button><output id="time" for="clock"></output><input id="clock" type="range" min="0" max="400" step="1" aria-label="Trial time in control ticks">
+<select aria-label="Playback speed" id="rate"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="restart">Restart</button></div>
+<div class="scope"><div class="line"><div class="navModes"><button data-axis="speed" aria-pressed="true">Hand speed</button><button data-axis="height" aria-pressed="false">Object height</button><button data-axis="tilt" aria-pressed="false">Tilt</button></div><div id="traceKey" aria-live="off"></div></div>
+<div class="chart" id="chart"><svg id="lines" role="img" aria-label="Measurements over the first 20 seconds"></svg><div id="needle"></div></div>
+<div class="line plotFoot"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20 s</span></div>
+<div class="line annotation"><span id="readingNow"></span><span id="range"></span><span>Orange lines mark Phase 2 warnings</span></div></div>
+<div id="messages" role="status" hidden></div>
+</div>
+<div class="line shortcuts"><span class="kicker">Jump to a case</span>
+<button data-jump="A-B1">A bottle tips at release</button><button data-jump="A-B2">A 100 ms warning</button><button data-jump="A-C0">A cup slips at rest</button><button data-jump="X3-C2">A grip that changed</button>
+<a id="film" href="_HF_/blob/main/hold/results/P.mp4">Watch all five together ↗</a></div>
+<p class="fine" id="context"></p>
+<p class="fine">Each side shows a separate run from the same start. Base is height above the table, and Fingers counts fingers touching the object. The video updates four times a second. Readings update 20 times a second. After an early stop the last frame stays visible. Each cup carries 28 simulated beads. The graph shows sideways hand speed, item height or tilt. A horizontal line at 15° marks the level limit in the tilt view.</p>
+<details id="wide"><summary>See all five configurations at this time</summary>
+<p class="fine" id="wideTitle"></p>
+<p class="kicker">Phase 1</p><div class="wideFrame"><canvas id="oldWide" width="1360" height="432" aria-label="All five Phase 1 controllers"></canvas></div>
+<p class="kicker">Phase 2</p><div class="wideFrame"><canvas id="newWide" width="1360" height="432" aria-label="All five Phase 2 controllers"></canvas></div>
+<div class="line wideRail"><button id="widePlay">Play both</button><input type="range" id="wideTime" min="0" max="400" step="1" value="0" aria-label="Compare all five controllers over time"><output id="wideSec" for="wideTime"></output></div>
+</details>
+<details id="plans"><summary>Inspect Astra’s actual inputs</summary>
+<p class="fine">Times on the buttons show when commands reached the control loop, in elapsed seconds. Select one to jump to its simulation step. An instruction can only affect a later VLA prediction. Finger and pace requests can act sooner. The local controller may alter a request.</p>
+<div class="planPair"><div><h3>Phase 1</h3><div id="oldPlans"></div></div><div><h3>Phase 2</h3><div id="newPlans"></div></div></div></details>
+<video id="oldFilm" preload="auto" playsinline muted hidden></video><video id="newFilm" preload="auto" playsinline muted hidden></video>
+</section>
+<section id="holding">
+<div class="lead"><div><p class="kicker">After the test lift &nbsp; / &nbsp; 42 trials</p><h2>What stayed still?</h2></div><p>We measured the hand and the object separately. A steady hand can still lose the cup between its fingers. _FIRST_</p></div>
+<div class="scroll box"><table><thead><tr><th>Motion model</th><th>Setup</th><th>Lift verified</th><th>Level for 2 s</th><th>Still item</th><th>Hold passed</th><th>Warning</th><th>Top limit</th></tr></thead>
+<tbody>_HOLDROWS_</tbody></table></div>
+<p class="fine">Each row covers six trials. Arrows compare Phase 1 with Phase 2 in the first two seconds after any verified lift. “Level” requires continuous two-finger contact, base above 25 mm and tilt below 15°. “Still item” also requires both hand and object to stay within 5 mm of their starting positions. Phase 1 could start moving immediately. The last three columns show only Phase 2, over the full attempt. In the supervised Versal‑16B ivory cup run, contact broke 0.30 s after proof. The cup later stayed level for 3.90 s, but the finger spacing changed and the brake stayed active.</p>
+<div class="findings"><div><p class="kicker">Detection</p><h3>_WARNING_</h3><p>_ALERTTEXT_</p></div>
+<div><p class="kicker">Speed &nbsp; / &nbsp; Actual hand motion</p><h3>What the hand achieved</h3><div class="scroll"><table><thead><tr><th>Limit</th><th>Trials</th><th>Ticks</th><th>Median speed</th></tr></thead><tbody>_RATES_</tbody></table></div><p class="fine">Each tick is 50 ms. These are measured sideways speeds with two fingers on the item at both ends of a tick. The limits describe commands. Actual motion depends on the arm and the path.</p></div></div>
+</section><section id="results">
+<div class="lead"><div><p class="kicker">Matched results &nbsp; / &nbsp; 78 pairs</p><h2>From contact to delivery</h2></div><p>Choose a deadline to see how many attempts reached each stage. Select a row to replay it for the current object. Each pair reads <b>Phase 1 → Phase 2</b>.</p></div>
+<div class="line metric"><div id="deadlines"><button data-sec="12">12 seconds</button><button data-sec="20">20 seconds</button></div><span class="small">Each row covers three bottles and three cups.</span></div>
+<div class="scroll box"><table id="board"><thead><tr><th>Motion model</th><th>Setup</th><th>Contact</th><th>Lift</th><th>Level for ¼ s</th><th>Placed</th><th>Clean</th><th>Beads lost ↓</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">The first two setups repeat the timing controls. Direct Astra uses the same six attempts across VLA views. The arrows include any differences in timing and decisions between runs. Beads count individual losses across three cups, up to 84 per row. A robot that leaves the cup untouched can score zero losses.</p>
+<details><summary>How long did a movement batch take?</summary>
+<div class="scroll box"><table><thead><tr><th>VLA</th><th>Steps per batch</th><th>Original</th><th>Revised</th><th>Tracker</th><th>Tracker + Astra</th></tr></thead><tbody>_LATENCY_</tbody></table></div>
+<p class="fine">Median wait for a prediction used by the controller. This includes worker communication. While a new batch is computing, the hand can still follow previous commands. Longer batches give more steps to work with. Delivered speed also depends on the route and whether the grip holds.</p></details>
+<details id="pairMap" open>
+<summary>Which starts improved or got worse?</summary>
+<div class="line metric"><label>Outcome <select id="outcome"><option value="stable_lift">Level lift for ¼ second</option><option value="lifted">Lift</option><option value="placed">Placement</option><option value="clean">Clean delivery</option></select></label>
+<span class="small" id="pairDeadline"></span></div>
+<p class="fine">Gained means the new attempt reached the selected outcome and the previous one missed it. Lost means the reverse. Select a cell to compare the actual attempts.</p>
+<div class="scroll box"><table id="pairs"><thead><tr><th>Motion model</th><th>Setup</th><th>Amber bottle</th><th>Blue bottle</th><th>Plum bottle</th><th>Coral cup</th><th>Jade cup</th><th>Ivory cup</th></tr></thead><tbody></tbody></table></div>
+</details>
+<div class="findings"><div><p class="kicker">What changed in 42 attempts</p><h3>_FINDING_</h3><p>_FINDTEXT_</p></div>
+<div><p class="kicker">Phase 2 &nbsp; / &nbsp; 20 seconds</p><h3>How far did each grip get?</h3>
+<div id="funnel">_FUNNEL_</div><p class="fine">Each row counts attempts that reached that stage at least once, including any that later failed.</p></div></div>
+</section>
+<section id="method">
+<div class="lead"><div><p class="kicker">Controller design</p><h2>What changed?</h2></div><p>We added three rules to the local controller. The robot models kept their existing weights. The simulator continued while Astra was deciding.</p></div>
+<div class="method"><div><span>01</span><h3>Hold for two seconds</h3><p>After a short vertical lift, the controller remembers the hand position. It keeps both fingers closed and corrects small drift for 40 ticks. Losing contact or moving more than 5 mm restarts the timer.</p></div>
+<div><span>02</span><h3>Build up speed</h3><p>The planner chooses the sideways route. The controller caps its movement command at 20%, 50%, then 100% of the old maximum. It needs 15 requested movement ticks at each lower setting. It smooths changes between commands.</p></div>
+<div><span>03</span><h3>Watch for slip</h3><p>The hand brakes if either contact vanishes. A contact patch sliding down by 3 mm or finger spacing changing by 2 mm also triggers a warning after two readings. It keeps the fingers closed. Four clear readings allow a gentle restart.</p></div></div>
+<details open><summary>What counts as success?</summary><p>Contact requires both fingers on the target. A lift requires earlier contact, a finger still touching and a base more than 25 mm up. A level lift requires five consecutive samples that high with both fingers touching and tilt under 15°. The robot must let go on the blue table and leave the object stable and upright for half a second. A clean delivery also requires no drop, no tilt above 45° and no bead loss. The primary deadline is 12 seconds. The same attempt continues to 20 seconds unless it ends early.</p></details>
+<details><summary>Who chooses the motion?</summary><p>A vision-language-action model (VLA) chooses arm movement and finger commands. The supervisor can change its instruction, pace and grip choice. In direct trials Astra supplies the waypoints and finger requests. Both approaches share the local tracking rules in the three changed configurations. That controller can block early opening and lower the object after an open request over the blue surface. The planner’s clock still runs during the hold, so an open request can arrive before the hand reaches the planned position.</p></details>
+<details><summary>What can a warning tell us?</summary><p>Finger spacing and contact height are simulated sensor readings. An alert can reflect rolling, shifting or a contact gap. To check how early it came, we use a separate log of actual finger contact with the target. Braking can prevent new sideways motion. It cannot increase pinch force. A lost grip can trigger up to two more searches and pickup attempts.</p></details>
+<details><summary>How fair is the comparison?</summary><p>The same six starting camera views, robot, moving surface and time limits were used in both phases. Each setup gets one attempt per start. Fresh decisions and timing can change the trajectory. We cannot isolate the controller’s effect from this comparison alone. The liquid is modeled with beads and the hand uses simulated contact signals.</p><p>_DIAGNOSTIC_</p></details>
+<div class="links"><a href="_HF_/blob/main/hold/README.md">Experiment notes</a><a href="_HF_/resolve/main/hold/results/matched.csv">78 pairs</a><a href="_HF_/resolve/main/hold/results/retention.csv">Two-second holds</a><a href="_HF_/resolve/main/hold/results/warnings.csv">Warnings</a><a href="_HF_/resolve/main/hold/results/speeds.csv">Speeds</a><a href="_HF_/blob/main/hold/guard.py">Controller code</a><a href="_HF_/resolve/main/hold/results/runs.zip">Raw trials</a></div>
+</section>
+</main>
+<script type="application/json" id="study">_DATA_</script>
+<script>_JS_</script></body></html>

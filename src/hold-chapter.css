@@ -1,0 +1,26 @@
+#hold .grOverview{max-width:90ch;margin-bottom:20px}
+#hold figure{margin:18px auto;max-width:850px}
+#hold img{width:100%;height:auto;display:block;border-radius:12px}
+#hold figcaption,#hold .grNote{font-size:13px;color:var(--quiet);line-height:1.48;margin:9px 0}
+#hold .grTable{overflow:auto;border-radius:12px;border:1px solid var(--rule);margin:12px 0 8px}
+#hold table{margin:0;width:100%;border:none;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#hold :is(td,th){font-size:14px;background:white;text-align:center;padding:10px;white-space:nowrap}
+#hold th{background:#eef4ee;color:var(--ink)}
+#hold :is(td,th):first-child{text-align:left}
+#hold td:last-child{background:var(--mint);font-weight:640}
+#hold .grNotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f1f5ef;border-radius:12px;padding:16px;margin-top:18px}
+#hold .grNotes p{font-size:15px;margin:0}
+@media(max-width:690px){#hold .grNotes{grid-template-columns:1fr}#hold :is(td,th){font-size:12px}}
+@media print{
+#hold .chap{margin-bottom:8px}
+#hold .chap p,#hold p.grOverview{font-size:9.6pt;line-height:1.36;margin:0 0 7px}
+#hold figure{margin:9px auto;max-width:160mm;break-inside:avoid}
+#hold img{border-radius:4px}
+#hold h3{font-size:12pt}
+#hold .grTable{margin:7px 0;overflow:visible;border-radius:0}
+#hold table{min-width:0}
+#hold :is(td,th){font-size:8.3pt;line-height:1.27;padding:4px 3px}
+#hold figcaption,#hold .grNote,#hold .ref{font-size:8.4pt;line-height:1.35;margin:6px 0}
+#hold .grNotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px;margin:9px 0}
+#hold .grNotes p{font-size:9pt;line-height:1.37}
+}
