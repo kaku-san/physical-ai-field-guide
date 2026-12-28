@@ -1,0 +1,74 @@
+batch,task,model,condition,source,start,success,steps,commands_per_update
+LIBERO Goal,Drawer,Versal-9B,Solo,Live VLA,0,0,300,10
+LIBERO Goal,Drawer,Versal-9B,Solo,Live VLA,1,0,300,10
+LIBERO Goal,Drawer,Versal-9B,Solo,Live VLA,2,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Solo,Live VLA,0,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Solo,Live VLA,1,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Solo,Live VLA,2,0,300,10
+LIBERO Goal,Drawer,Versal-9B,Astra,Live VLA,0,0,300,10
+LIBERO Goal,Drawer,Versal-9B,Astra,Live VLA,1,0,300,10
+LIBERO Goal,Drawer,Versal-9B,Astra,Live VLA,2,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Astra,Live VLA,0,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Astra,Live VLA,1,0,300,10
+LIBERO Goal,Wine bottle,Versal-9B,Astra,Live VLA,2,0,300,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Solo,Live VLA,0,1,79,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Solo,Live VLA,1,1,86,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Solo,Live VLA,2,1,84,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Solo,Live VLA,0,1,125,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Solo,Live VLA,1,1,132,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Solo,Live VLA,2,1,120,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Astra,Live VLA,0,1,125,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Astra,Live VLA,1,1,132,10
+LIBERO Goal,Drawer,π0.5-LIBERO,Astra,Live VLA,2,1,120,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Astra,Live VLA,0,1,103,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Astra,Live VLA,1,1,103,10
+LIBERO Goal,Wine bottle,π0.5-LIBERO,Astra,Live VLA,2,1,117,10
+LIBERO Goal,Drawer,Inkling C1,Replay,Published commands,0,1,124,
+LIBERO Goal,Drawer,Inkling C1,Replay,Published commands,1,1,109,
+LIBERO Goal,Drawer,Inkling C1,Replay,Published commands,2,1,120,
+LIBERO Goal,Wine bottle,Inkling C1,Replay,Published commands,0,1,79,
+LIBERO Goal,Wine bottle,Inkling C1,Replay,Published commands,1,1,91,
+LIBERO Goal,Wine bottle,Inkling C1,Replay,Published commands,2,1,94,
+Café,Capped bottle,Versal-9B,Solo,Live VLA,0,0,240,4
+Café,Capped bottle,Versal-9B,Solo,Live VLA,1,0,240,4
+Café,Capped bottle,Versal-9B,Solo,Live VLA,2,0,240,4
+Café,Cup,Versal-9B,Solo,Live VLA,0,0,240,4
+Café,Cup,Versal-9B,Solo,Live VLA,1,0,240,4
+Café,Cup,Versal-9B,Solo,Live VLA,2,0,240,4
+Café,Capped bottle,Versal-9B · café,Solo,Live VLA,0,0,240,4
+Café,Capped bottle,Versal-9B · café,Solo,Live VLA,1,0,240,4
+Café,Capped bottle,Versal-9B · café,Solo,Live VLA,2,0,240,4
+Café,Cup,Versal-9B · café,Solo,Live VLA,0,0,240,4
+Café,Cup,Versal-9B · café,Solo,Live VLA,1,0,240,4
+Café,Cup,Versal-9B · café,Solo,Live VLA,2,0,240,4
+Café,Capped bottle,Versal-9B · café,Astra,Live VLA,0,0,240,4
+Café,Capped bottle,Versal-9B · café,Astra,Live VLA,1,0,240,4
+Café,Capped bottle,Versal-9B · café,Astra,Live VLA,2,0,240,4
+Café,Cup,Versal-9B · café,Astra,Live VLA,0,0,240,4
+Café,Cup,Versal-9B · café,Astra,Live VLA,1,0,240,4
+Café,Cup,Versal-9B · café,Astra,Live VLA,2,0,240,4
+Café,Capped bottle,Café routine,Routine,Local control,0,1,236,
+Café,Cup,Café routine,Routine,Local control,0,1,235,
+Café,Capped bottle,Café routine,Routine,Local control,1,1,236,
+Café,Cup,Café routine,Routine,Local control,1,1,235,
+Café,Capped bottle,Café routine,Routine,Local control,2,1,236,
+Café,Cup,Café routine,Routine,Local control,2,1,235,
+Café pilot,Capped bottle,Versal-9B,Solo,Live VLA,center,0,240,4
+Café pilot,Cup,Versal-9B,Solo,Live VLA,center,0,240,4
+Café pilot,Capped bottle,Versal-9B,Astra,Live VLA,center,0,240,4
+Café pilot,Cup,Versal-9B,Astra,Live VLA,center,0,240,4
+LIBERO Spatial,Bowl,Versal-9B,Solo,Live VLA,0,0,220,8
+LIBERO Spatial,Bowl,Versal-9B,Solo,Live VLA,1,0,220,8
+LIBERO Spatial,Bowl,Versal-9B,Solo,Live VLA,2,0,220,8
+LIBERO Spatial,Bowl,Versal-9B · bowl v1,Solo,Live VLA,0,0,220,8
+LIBERO Spatial,Bowl,Versal-9B · bowl v1,Solo,Live VLA,1,0,220,8
+LIBERO Spatial,Bowl,Versal-9B · bowl v1,Solo,Live VLA,2,0,220,8
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Solo,Live VLA,0,0,220,4
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Solo,Live VLA,1,0,220,4
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Solo,Live VLA,2,0,220,4
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Astra,Live VLA,0,0,220,4
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Astra,Live VLA,1,0,220,4
+LIBERO Spatial,Bowl,Versal-9B · bowl v2,Astra,Live VLA,2,0,220,4
+LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,0,1,76,
+LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,1,1,74,
+LIBERO Spatial,Bowl,Inkling C1,Replay,Published commands,2,1,78,

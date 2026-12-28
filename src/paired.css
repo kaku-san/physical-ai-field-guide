@@ -24,3 +24,30 @@
 .reviewDetail .auditWords{font-family:var(--serif);font-size:22px;margin:5px 0;color:#112e28;line-height:1.36}
 @media screen and (max-width:640px){.reviewDesk .bBar{display:block}.reviewOpts{margin-top:16px}.reviewDetail{padding:14px}.reviewDetail .auditWords{font-size:19px}}
 .reviewDesk .auditMetric{font-size:15px;line-height:1.5;margin:5px 0;color:var(--ink)}
+
+#scoreboard .gridScroll{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);border-radius:12px;background:white}
+.coverage{border-collapse:collapse;width:100%;min-width:690px;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.coverage th,.coverage td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--rule);white-space:nowrap}
+.coverage thead th{background:#19392f;color:white;font-weight:600}
+.coverage tr>:first-child,.coverage tr>:nth-child(2){text-align:left}
+.coverage tbody th{background:#fff;font-weight:650}
+.coverage td.pass{background:#dff2e9;color:#07573b;font-weight:700}
+.coverage td.miss{background:#fcf1e6;color:#783815;font-weight:650}
+.coverage td.empty{color:#798c85}
+.coverage tbody tr:last-child>*{border-bottom:0}
+@media screen and (max-width:760px){.coverage{font-size:13px}.coverage th,.coverage td{padding:8px 6px}.coverage tr>:first-child{position:sticky;left:0;box-shadow:1px 0 var(--rule)}}
+@media print{
+ #scoreboard .gridScroll{margin:12px 0;overflow:visible;border-radius:0}
+ .coverage{font-size:9pt;min-width:0}
+ .coverage td,.coverage th{padding:5.7px 5px}
+ #scoreboard>p{margin:10px 0}
+}
+
+.coverage .mobileMode,#scoreboard .swipeNote{display:none}
+@media screen and (max-width:760px){
+ .coverage .mobileMode,#scoreboard .swipeNote{display:block;color:#326453;font-weight:500}
+ .coverage .mobileMode{font-size:12px}
+ .coverage tr>:nth-child(2){display:none}
+ #scoreboard .gridScroll{margin-top:6px}
+ .coverage{min-width:600px}
+}

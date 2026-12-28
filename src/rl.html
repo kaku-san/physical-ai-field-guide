@@ -14,7 +14,7 @@
 </tbody></table>
 <p class="bTake"><b>Scoring a robot is only the first step.</b> Both Versal runs scored 0/3. We used the score to evaluate them. RL would feed outcomes into training to change later decisions.</p>
 <p class="fine">A <b>policy</b> chooses an action from an observation. A VLA uses vision and language to produce actions. It can learn by imitation, RL or both. A small policy can also learn without language.</p>
-<p class="ref"><a href="https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md">Kratik’s method</a> · <a href="__LAB__/benchmark/TUNING.md">Our training</a> · <a href="__LAB__/benchmark/LIVE.md">Live test</a> · <a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro.html">RL basics</a></p>
+<p class="ref"><a href="https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md">Kratik’s method</a> · <a href="__LAB__/lessons/bowl-lab.md">Our training</a> · <a href="__LAB__/lessons/bowl-lab.md">Live test</a> · <a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro.html">RL basics</a></p>
 <div class="readnext screenonly"><a href="#credit">Next · How credit moves back ↓</a><a href="#rl-practice">Try the learning experiment</a><a href="#render">See the two renderings</a></div>
 </section>
 
@@ -78,7 +78,7 @@
 <p class="bTake"><b>Keep two scorecards.</b> A carry test starts with a grasp and measures finishing. A full test starts with empty fingers and measures everything. A gain on the first alone means we still need to work on reaching or gripping.</p>
 <p class="fine">Use trials 0–2 for familiar checks only. Reserve official trials 3–49 for the final comparison and keep all official states out of training. Measure contact, lift and sideways gap to locate failures. If neither learner gets any reward, check the goal and reset quality before interpreting the outcome.</p>
 <p class="fine"><b>Still a proposal.</b> Exact object positions give the learner an advantage over camera-based policies. Test with matching observations before comparing it to Inkling or Versal. The existing four-versus-eight movement test remains a separate question.</p>
-<p class="ref"><a href="__LAB__/benchmark/bowl.py">Our simulator and scoring loop</a> · <a href="__LAB__/benchmark/APPROACH.md">Earlier diagnosis</a> · <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">PPO explained</a></p>
+<p class="ref"><a href="__LAB__/lessons/bowl-lab.md">Our scoring method</a> · <a href="__LAB__/lessons/bowl-lab.md">Earlier diagnosis</a> · <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">PPO explained</a></p>
 <div class="readnext screenonly"><a href="#rreading">Next · Where the idea came from ↓</a><a href="#bowl-plan">The original timing hypothesis</a></div>
 </section>
 
@@ -135,7 +135,7 @@
 <li><b>Light the scene.</b> Reuse the bowl texture. Add wood grain, ceramic reflections, four soft lights, a dark backdrop and a slight background blur. Render in Blender Cycles at 32 samples with denoising.</li></ol></div></div>
 <div class="rPair"><div><h3>To make a video</h3><p>Record every pose and contact at 20 steps per second. Animate those poses with the camera fixed. Add a small close-up during gripping. Check the first contact frame against the log before exporting.</p></div><div><h3>To improve the physics</h3><p>Check whether the rim is hollow, fingertips slip plausibly and the bowl releases cleanly. Change one contact setting at a time. Rerun the trial and compare touch, lift and placement.</p></div></div>
 <p class="bTake"><b>What changed here?</b> We made a new still from recorded geometry. The original video and score remain intact. Feeding the new lighting into the policy, changing friction or switching engines would each be a new experiment.</p>
-<p class="ref"><a href="https://github.com/kaku-san/physical-ai-field-guide/tree/main/tools/studio">Rebuild both views and export contacts</a> · <a href="__LAB__/benchmark/replay.py">Original replay code</a> · <a href="https://github.com/newton-physics/newton/blob/main/docs/guide/visualization.rst">Newton’s RTX and USD alternatives</a></p>
+<p class="ref"><a href="https://github.com/kaku-san/physical-ai-field-guide/tree/main/tools/studio">Rebuild both views and export contacts</a> · <a href="__LAB__/lessons/bowl-lab.md">Bowl replay method</a> · <a href="https://github.com/newton-physics/newton/blob/main/docs/guide/visualization.rst">Newton’s RTX and USD alternatives</a></p>
 <div class="readnext screenonly"><a href="#superdex">Next · Try SuperDex Lab ↓</a><a href="#newton">See the contact points ↑</a></div>
 </section>
 

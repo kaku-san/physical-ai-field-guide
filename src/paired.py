@@ -47,7 +47,7 @@ def player(which,labels,embed,data):
     <div class="choice" role="group" aria-label="Play a task">
     <button type="button" data-time="0">{labels[0]}</button>
     <button type="button" data-time="{second}">{labels[1]}</button></div></div>
-    <video aria-label="{which} paired trials" width="1440" height="1190" preload="none" playsinline controls poster="{poster}" src="{url}"></video>
+    <video aria-label="{which} paired trials" width="{1774 if which=='libero' else 1440}" height="1190" preload="none" playsinline controls poster="{poster}" src="{url}"></video>
     <p class="fine">Each row uses one starting position. The columns share a clock. Playback skips the pauses for planning and inference.</p>
     <div class="reviewDesk" data-audit="{raw}">
       <div class="bBar"><h3>What did Astra tell the robot?</h3>
@@ -58,7 +58,7 @@ def player(which,labels,embed,data):
       <div class="reviewDetail"><span class="auditWhen label"></span><p class="auditWords"></p><p class="auditAct"></p></div>
       <p class="fine">Select a step to pause the replay at that review. <a class="auditFrame" data-root="{HF}/blob/main/{folder}/" target="_blank" rel="noopener">Open the original camera sheet ↗</a></p>
     </div></div>
-    <figure class="printonly"><img class="bFull" src="{poster}" alt="{which} trials, one starting scene across all four columns"></figure>'''
+    <figure class="printonly"><img class="bFull" src="{poster}" alt="{which} trials, one starting scene across all columns"></figure>'''
 
 def wins(a,b):
     assert a.keys()==b.keys() and len(a)==6
@@ -68,13 +68,27 @@ def change_text(a,b):
     better,worse=wins(a,b)
     return f"{better} gain{'s' if better!=1 else ''}, {worse} loss{'es' if worse!=1 else ''}"
 
+def overview():
+    grid=json.loads((ROOT/'data/coverage.json').read_text())
+    head=''.join('<th scope="col">'+escape(x)+'</th>' for x in ['Controller','Mode',*grid['columns']])
+    body=[]
+    for label,mode,*scores in grid['lines']:
+        assert len(scores)==len(grid['columns'])
+        cells=[]
+        for score in scores:
+            color={'—':'empty','0/3':'miss','3/3':'pass'}.get(score,'partial')
+            value='<span aria-label="Untested">—</span>' if score=='—' else escape(score)
+            cells.append(f'<td class="{color}">{value}</td>')
+        body.append(f'<tr><th scope="row">{escape(label)}<small class="mobileMode">{escape(mode)}</small></th><td>{escape(mode)}</td>{"".join(cells)}</tr>')
+    return f'<div class="gridScroll" tabindex="0" role="region" aria-label="Results by model and task"><table class="coverage"><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
 def build(embed):
     data=json.loads((ROOT/'data/paired.json').read_text())
     lib=data['libero']
     cafe=data['cafe']
     assert len(lib)==len(cafe)==24
     groups={'versal':'Versal-9B','versal_astra':'Versal + Astra','pi05':'π0.5-LIBERO','pi05_astra':'π0.5 + Astra'}
-    cgroups={'base':'Stock Versal-9B','tuned':'Tuned Versal-9B','astra':'Tuned + Astra','skill':'Specialist routine'}
+    cgroups={'base':'Stock Versal-9B','tuned':'Tuned Versal-9B','astra':'Tuned + Astra','skill':'Café routine'}
     def collect(rows,keys,measure):
         d={k:{r['row']:r[measure] for r in rows if r['arm']==k} for k in keys}
         assert all(set(v)==set(range(6)) for v in d.values())
@@ -83,15 +97,17 @@ def build(embed):
     c=collect(cafe,cgroups,'clean')
     def sums(d):
         return [f"{sum(d[i] for i in sel)} / {len(sel)}" for sel in [range(3),range(3,6),range(6)]]
-    comparison=tab(['Policy','Drawer','Bottle','Total','Astra effect'],[
-        [name,*sums(l[k]),change_text(l[k[:-6]],l[k]) if k.endswith('_astra') else 'Solo baseline'] for k,name in groups.items()])
+    ink,=[r for r in json.loads((ROOT/'data/coverage.json').read_text())['lines'] if r[0]=='Inkling C1']
+    assert ink[3:5]==['3/3','3/3']
+    comparison=tab(['Policy','Drawer','Bottle','Total','Comparison'],[
+        [name,*sums(l[k]),change_text(l[k[:-6]],l[k]) if k.endswith('_astra') else 'Solo baseline'] for k,name in groups.items()]+[['Inkling C1 · replay','3 / 3','3 / 3','6 / 6','Recorded actions']])
     learned=[]
     for k,label in cgroups.items():
         rows=[r for r in cafe if r['arm']==k]
         learned.append([label,*sums(c[k]),f"{sum(r['grasped'] for r in rows)} / 6",f"{sum(r['lifted'] for r in rows)} / 6"])
     results=tab(['Policy','Bottle','Cup','Clean','Grasps','Lifts'],learned)
     template=(ROOT/'src/paired.html').read_text()
-    for key,value in {'_LIB_TABLE_':comparison,'_CAFE_TABLE_':results,'_HF_':HF,
+    for key,value in {'_COVERAGE_':overview(),'_LIB_TABLE_':comparison,'_CAFE_TABLE_':results,'_HF_':HF,
            '_LIB_TAKE_':escape(data['libero_note']),'_CAFE_TAKE_':escape(data['cafe_note']),
            '_CAFE_DELTA_':change_text(c['tuned'],c['astra']),
            '_LIB_PLAYER_':player('libero',('Drawer','Bottle'),embed,data),

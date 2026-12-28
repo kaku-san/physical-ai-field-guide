@@ -4,7 +4,7 @@ This example replays Kratik Lodha’s [published Inkling C1 controls](https://hu
 
 ## Reproduce the images
 
-Use Blender 5.2, Python 3.12, and a checkout of the [private simulation lab at the tested revision](https://github.com/kaku-san/versal-sim-lab/tree/4547c9c7775d27e2e5056f3fef09f4ae0b7df533). The lab's [free setup](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/README.md#repeat-the-free-checks) installs the pinned benchmark environment, scene assets, LIBERO configuration and reference actions. The tested versions are MuJoCo 3.3.2, robosuite 1.4.0 and hf-libero 0.1.5. Use a working local OpenGL context for the MuJoCo renderer.
+The original export requires Blender 5.2, Python 3.12 and a separately prepared simulation lab with the bowl environment and reference actions. That lab remains private. This repository includes the export scripts, rendered frames and contact measurements. The tested versions are MuJoCo 3.3.2, robosuite 1.4.0 and hf-libero 0.1.5. Use a working local OpenGL context for the MuJoCo renderer.
 
 From the directory containing these two scripts, set LAB to the absolute path of that prepared checkout. Write the generated assets in a temporary directory.
 

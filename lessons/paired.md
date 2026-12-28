@@ -1,6 +1,6 @@
 # When does a planner help?
 
-[Interactive guide](../index.html) · [PDF, pages 27–28](../robot-models.pdf) · [Verified measurements](../data/paired.json)
+[Interactive guide](../index.html) · [PDF, pages 27–29](../robot-models.pdf) · [Verified measurements](../data/paired.json)
 
 **Did GPT-6.3 Astra help a robot finish the same job?** Each pair starts from the same scene. First the vision-language-action model (VLA) acts alone. Then the same VLA acts with a planner. In our robot-use agent (RUA), Astra reviews the two camera views at checkpoints and can change the next instruction, finger control and movement scale. The VLA still generates the arm movement.
 
@@ -16,10 +16,11 @@ Astra changed none of the six outcomes for either model. All three π0.5 bottle 
 | Versal + Astra | 0/3 | 0/3 | 0/6 | — |
 | π0.5-LIBERO | 3/3 | 3/3 | 6/6 | 103 |
 | π0.5 + Astra | 3/3 | 3/3 | 6/6 | 118.5 |
+| Inkling C1 · replay | 3/3 | 3/3 | 6/6 | Recorded commands |
 
-We ran four configurations on the same six starts. [π0.5-LIBERO](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md) was already trained on LIBERO. Versal used its stock weights. The two models use different command formats. We gave both ten commands between camera updates. [OpenPI’s example](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/examples/libero/main.py) uses five. Six starts out of the suite’s 500 are too few for a general ranking.
+The last row replays Kratik’s recorded commands. We ran four live configurations on the same six starts. [π0.5-LIBERO](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md) was already trained on LIBERO. Versal used its stock weights. The two models use different command formats. We gave both ten commands between camera updates. [OpenPI’s example](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/examples/libero/main.py) uses five. Six starts out of the suite’s 500 are too few for a general ranking.
 
-[Watch LIBERO](../media/libero-trials.mp4) · [Scores and camera choices](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/README.md)
+[Watch all five columns](../media/libero-trials.mp4) · [Scores and camera choices](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/README.md)
 
 On the first drawer start, Versal with Astra reached 5.27 cm of opening compared with 1.95 cm alone. Both missed the required opening of more than 14 cm. In the bottle replays, neither Versal configuration got both fingers on the bottle at once.
 
@@ -32,13 +33,14 @@ Astra got both fingers onto one bottle. It rose 0.6 cm, short of the 2.5 cm lift
 | Versal-9B · stock | 0/3 | 0/3 | 0/6 | — |
 | Versal-9B · tuned | 0/3 | 0/3 | 0/6 | — |
 | Tuned Versal + Astra | 0/3 | 0/3 | 0/6 | — |
-| Specialist routine | 3/3 | 3/3 | 6/6 | 235.5 |
+| Café routine | 3/3 | 3/3 | 6/6 | 235.5 |
 
 We taught a small add-on for Versal from **24 scripted demonstrations**. We kept four more demonstrations for validation, chose pass 8 of 8 and then tested six new starts. The validation loss fell 57.6%. It measures prediction error on noisy versions of the recorded actions. It is a training check. Clean transfers are the test that matters.
 
 In local replay, training alone reduced the median distance at closest approach to the example bottle grip from 12.7 cm to 2.9 cm. For the cups, the gap stayed near 22 cm until Astra intervened.
 
-A clean transfer requires a grasp, lift and stable release on the other table. These runs cannot tell us if Astra prevents spills. A drop, a tilt over 45 degrees or any escaped bead fails the attempt. The open cup holds 28 moving beads. This is a spill proxy. The specialist locates the item by color and follows a timed path learned from the same 24 demonstrations. It only knows this routine.
+A clean transfer requires a grasp, lift and stable release on the other table. These runs cannot tell us if Astra prevents spills. A drop, a tilt over 45 degrees or any escaped bead fails the attempt. The open cup holds 28 moving beads. This is a spill proxy.
+**What was the specialist routine?** We told a small program which item to move. A color rule found it in the first picture. From 12 demonstrations per item, the program learned how to adjust each hand position for the starting location. It copied the most common finger command at each step, closing at step 68 and releasing at 211. It kept checking the hand’s own position. If someone moved the object after that first picture, the hand would still aim for the old spot. [Read the controller](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/skill.py).
 
 [Watch the café](../media/cafe-trials.mp4) · [Training and scores](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/series/README.md)
 
@@ -52,9 +54,11 @@ In the café replay, choose **Cup** and **Step 152**. The hands were still 24.9�
 
 No π1 run is included. We could verify a runnable π0.5-LIBERO checkpoint. We could not verify a public π1 checkpoint for these tasks.
 
-A command is one twentieth of a simulated second. Compare step counts only for the same task and start. A median uses successful runs only. A dash means no successes. The supervisors saw hand feedback in addition to images. Our comparison measures the effect of the entire supervision setup. It cannot isolate a single instruction or prove that the planner inferred hidden weights.
+A command is one twentieth of a simulated second. Compare step counts only for the same task and start. A median uses successful runs only. A dash in the median column means no successes. The supervisors saw hand feedback in addition to images. Our comparison measures the effect of the entire supervision setup. It cannot isolate a single instruction or prove that the planner inferred hidden weights.
 
 **Next test.** Keep the trained model fixed. Start at several small offsets from the demonstrated grip. Score reaching, two-finger contact and lifting separately. A successful lift from a nearby start would give us a reason to focus on the approach. Only after repeatable pickups should we compare spills across different weights and fill levels.
+
+[See the full model table](../README.md#every-controller-side-by-side) · [Download all attempts](../data/benchmarks.csv)
 
 ## Compare each starting position
 
@@ -73,7 +77,7 @@ Each cell shows whether the trial finished the task and how many controller step
 
 ### Two-table café
 
-| Task | Start | Versal-9B · stock | Versal-9B · tuned | Tuned Versal + Astra | Specialist routine |
+| Task | Start | Versal-9B · stock | Versal-9B · tuned | Tuned Versal + Astra | Café routine |
 | --- | --- | --- | --- | --- | --- |
 | Bottle | 0 | Miss · 240 | Miss · 240 | Miss · 240 | Pass · 236 |
 | Bottle | 1 | Miss · 240 | Miss · 240 | Miss · 240 | Pass · 236 |
@@ -84,4 +88,4 @@ Each cell shows whether the trial finished the task and how many controller step
 
 ## Check the evidence
 
-[Open the private experiment](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer) to inspect the camera sheets, applied instructions, adapter weights and replay checks. The estimated cost of these jobs was **$4.34**, including an eight-minute allowance for a stopped pilot. That pilot contributed no scores. The [bowl trials](bowl-lab.md) used a different task.
+[Open the public experiment](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer) to inspect the camera sheets, applied instructions, adapter weights and replay checks. The estimated cost of these jobs was **$4.34**, including an eight-minute allowance for a stopped pilot. That pilot contributed no scores. The [bowl trials](bowl-lab.md) used a different task.

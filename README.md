@@ -1,12 +1,56 @@
 # Physical AI field guide
 
-How does a robot go from “put the bowl on the plate” to moving its fingers? Follow the camera view, the model’s choice, the arm movement and the simulator’s verdict.
+[Interactive guide](index.html) · [60-page PDF](robot-models.pdf) · [All 73 records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer)
 
-**[Compare VLA and RUA](lessons/paired.md)** · **[Learn reinforcement learning with the bowl](lessons/reinforcement-learning.md)** · [Read the 59-page guide](robot-models.pdf) · [Get the interactive edition](index.html) · [See the 39-second replay](media/comparison.mp4)
+**Watch the same scenes side by side** · [LIBERO with five columns](media/libero-trials.mp4) · [Café with four columns](media/cafe-trials.mp4) · [Bowl with three columns](media/comparison.mp4)
 
-## Does a planner help the same robot?
+![Wine bottle placement across three starts, with Inkling labeled as a recorded replay](media/lineup.jpg)
 
-Start on **pages 27–28**. Compare a robot acting alone with the same robot taking advice from GPT-6.3 Astra. Read the [matched results](lessons/paired.md), watch the [drawer and bottle trials](media/libero-trials.mp4) or follow the [café transfers](media/cafe-trials.mp4). Each row in a video is one starting scene. Read across it to compare the decisions.
+## Every controller side by side
+
+**Adding GPT-6.3 Astra changed no completion outcomes in the latest 18 paired starts.** It changed the motions. On the wine bottle task, π0.5 finished all three starts either way. With Astra it took 24, 17 and 33 extra commands.
+
+Each cell counts successful attempts from three starting positions. **0/3** means three attempts failed. **—** means we did not run that combination. Read down one task column. The bowl is from LIBERO Spatial. The drawer and wine bottle are from LIBERO Goal. The capped bottle and open cup are separate custom café tasks.
+
+| Controller | Mode | Bowl | Drawer | Wine bottle | Capped bottle | Cup |
+| --- | --- | --- | --- | --- | --- | --- |
+| Versal-9B | Solo | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| Versal-9B | Astra | — | 0/3 | 0/3 | — | — |
+| π0.5-LIBERO | Solo | — | 3/3 | 3/3 | — | — |
+| π0.5-LIBERO | Astra | — | 3/3 | 3/3 | — | — |
+| Versal-9B · café | Solo | — | — | — | 0/3 | 0/3 |
+| Versal-9B · café | Astra | — | — | — | 0/3 | 0/3 |
+| Versal-9B · bowl v1 | Solo | 0/3 | — | — | — | — |
+| Versal-9B · bowl v2 | Solo | 0/3 | — | — | — | — |
+| Versal-9B · bowl v2 | Astra | 0/3 | — | — | — | — |
+| Inkling C1 | Replay | 3/3 | 3/3 | 3/3 | — | — |
+| Café routine | Routine | — | — | — | 3/3 | 3/3 |
+| π1 | Untested | — | — | — | — | — |
+| Versal-16B | Untested | — | — | — | — | — |
+| GPT-6.3 Astra alone | Untested | — | — | — | — | — |
+
+**Solo** means the robot model acted on its own. **Astra** means the same model received live instructions and gripper guidance from a separate planner. The café and bowl rows use different fine-tuned adapters. The unqualified Versal-9B rows use stock weights. π0.5-LIBERO had already trained on this benchmark. We only tested six of the 500 LIBERO Goal starts per live setup.
+
+**Replay** means we reran Kratik Lodha’s [published Inkling C1 commands](https://huggingface.co/datasets/kratikl/Inkling-MuJoCo/tree/26348aa682bbb4405d0c9ea7b0a214d162774ceb/evaluation/official). The nine action sequences reproduced the recorded successes and step counts. Inkling made no fresh decisions during these replays. The routine is a local control experiment.
+
+## What was the café routine?
+
+Imagine moving a cup a little farther left before the trial. The routine sees the shift in its first picture and adjusts the hand’s path. If someone moves the cup after that picture, it keeps reaching for the old spot.
+
+1. **We provided the task.** The program knew whether to move a cup or bottle and always aimed for the same blue table. A color rule found the item’s center in the first camera image.
+2. **It learned the reach.** A script demonstrated 12 successful moves per item. For each moment of the move, linear regression learned how the starting pixel position predicts the hand’s target position. Wrist angles were averaged across examples.
+3. **It copied the grip schedule.** At every step the more common finger command won. Both routines closed at step 68 and released at step 211. The controller checked its own hand pose throughout the move.
+4. **We tested six new starts.** It finished all six. This shows that the arm could perform the task in this layout. The routine had no language understanding, weight estimate, slip recovery or fresh look at the object. The cup held 28 beads as a spill proxy.
+
+## How the counts fit together
+
+- **42 new live model trials** cover 24 LIBERO Goal runs and 18 café runs. Of these, 36 form 18 solo-versus-Astra pairs. The remaining six tested stock Versal in the café.
+- **6 local routine runs** and **6 Goal replays** are additional references. A replay has no live planner.
+- **15 earlier bowl trials** include 12 live runs and 3 C1 replays. The stock model and bowl v1 took eight commands per update. Bowl v2 took four. Compare Astra with the same v2 adapter.
+- **4 earlier café pilot trials** used one centered start per item. Stock Versal with and without Astra both scored 0/2 there. These starts appear separately in the CSV and are excluded from the table.
+- Across all batches, **23 matched live pairs** produced six shared successes and 17 shared misses. The pairs reuse some scenes. They are not 23 independent tasks.
+
+[See the routine code](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/skill.py) · [Read the trial breakdown](lessons/paired.md) · [Inspect bottle contacts](https://huggingface.co/kakusanjain/versal-9b-cafe-transfer/blob/main/libero-results/contact.json)
 
 ## Can the robot learn from the score?
 
@@ -41,12 +85,12 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 | **19–21** | **How can a reward teach a grasp? What happens when practice starts halfway?** |
 | **22–23** | **How could we test RL on this bowl? What do OmniReset, SGS and AlphaNIST teach us?** |
 | **24–26** | **How do Newton, contact physics, rendering and SuperDex Lab fit together?** |
-| **27–28** | **What changed when Astra supervised Versal-9B or π0.5? Did training help in the café?** |
-| 29–38 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
-| 39–44 | How do world models and world action models differ? What do Figure and other teams use? |
-| 45–52 | Which results can we compare across the Astra, Voyager and robot experiments? |
-| 53–57 | What does TypeSafe’s Jev check, and when might that help? |
-| 58–59 | What should we test next? Where can we check the evidence? |
+| **27–29** | **What changed when Astra supervised Versal-9B or π0.5? Did training help in the café?** |
+| 30–39 | How do Qwen, π0.5, π1, Versal-9B, Versal-16B and Inkling fit together? |
+| 40–45 | How do world models and world action models differ? What do Figure and other teams use? |
+| 46–53 | Which results can we compare across the Astra, Voyager and robot experiments? |
+| 54–58 | What does TypeSafe’s Jev check, and when might that help? |
+| 59–60 | What should we test next? Where can we check the evidence? |
 
 ## Evidence and sources
 
@@ -54,7 +98,7 @@ The illustrated desk is a teaching example. The bowl lab uses recorded measureme
 
 - [Bowl measurements and height traces](data/audit.json) and [Inkling reference records](data/reference.json)
 - [Kratik’s training and evaluation method](https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md) and [published actions](https://huggingface.co/datasets/kratikl/Inkling-MuJoCo/tree/26348aa682bbb4405d0c9ea7b0a214d162774ceb/evaluation/official)
-- [Our six live trials](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/LIVE.md) and [timing investigation](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/APPROACH.md) in the separate private experiment repository
+- [Bowl timings and setup](lessons/bowl-lab.md) · [Trial scores](data/benchmarks.csv) · [Café and LIBERO audit](lessons/paired.md)
 - [π1 training diagram](diagrams/pi1-architecture.png), [editable SVG](diagrams/pi1-architecture.svg) and [π1 on the robot](diagrams/pi1-on-robot.png)
 
 ## Edit and rebuild

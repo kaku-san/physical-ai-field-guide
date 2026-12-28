@@ -14,7 +14,7 @@ In our first trial with Astra, the hand lifted the bowl **11.29 cm**. When time 
 | Live supervision | Astra sees a fresh view and can ask Versal to keep holding the bowl. | The next instruction or grip rule changes. The trained weights stay the same in our run. |
 | Reinforcement learning | The learner tries closing. The simulator calculates contact and the task scores the outcome. | Training favors choices that lead to more total reward across attempts. |
 
-[Kratik’s Inkling](https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md) learned from 1,604 demonstrations across 40 tasks. [Our Versal-9B adapter](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/TUNING.md) learned from 41 bowl demonstrations. Both used imitation for that training. A camera can change the next move without changing how the model learned.
+[Kratik’s Inkling](https://huggingface.co/kratikl/Inkling-MuJoCo/blob/main/METHODOLOGY.md) learned from 1,604 demonstrations across 40 tasks. Our Versal-9B adapter learned from 41 bowl demonstrations. Both used imitation for that training. A camera can change the next move without changing how the model learned.
 
 A **policy** chooses a move. A **simulation** calculates what happens. A **reward** is a number assigned to the result. A **learning algorithm** updates the policy using experience. A vision-language-action model can start with imitation and later improve through RL. No extra supervisor is required.
 
@@ -44,7 +44,7 @@ node -e 'const run = require("./src/practice.js"); for (const n of [25,100,250,1
 1. **Isolate carrying.** In fresh training layouts save a valid grasp with a small lift. Restore velocities, joints and controller state, or replay the commands leading there. Check for stability. A photo cannot restore these conditions.
 2. **Train a small policy.** Give it the relative positions of the hand, bowl and plate, velocities and gripper opening. Let it choose small hand movements and grip commands. [PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html) can use batches of practice to update its decisions. Reward placement once. Use lift and drift as diagnostic measures.
 3. **Compare how practice begins.** Train identical policies with either full starts only or half full starts and half near-rim, lifted or above-plate starts. Match the number of commands and random seeds. Track the time needed to generate valid starting poses.
-4. **Freeze and test.** Use [our LIBERO task](https://github.com/kaku-san/versal-sim-lab/blob/4547c9c7775d27e2e5056f3fef09f4ae0b7df533/benchmark/bowl.py) from full starts with the 220-step limit. Keep all official states out of training. Use 0–2 for familiar checks and reserve 3–49 for final evaluation. Score the carry-only test separately.
+4. **Freeze and test.** Use our LIBERO task from full starts with the 220-step limit. Keep all official states out of training. Use 0–2 for familiar checks and reserve 3–49 for final evaluation. Score the carry-only test separately.
 
 This is a proposed study. Exact simulator positions are extra information. For a fair comparison against camera-based VLAs, match the observations as well as the robot and the test. Testing our existing four-versus-eight movement plan is still a separate experiment.
 
