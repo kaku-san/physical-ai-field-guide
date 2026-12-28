@@ -4,7 +4,31 @@ A visual introduction to physical AI, from the controller that closes a gripper 
 
 [Experiments and data on Hugging Face](https://huggingface.co/kakusanjain/robot-manipulation-bench) · [Download the offline guide](https://github.com/kaku-san/robot-manipulation-bench-guide/raw/main/index.html) · [Read the PDF](robot-models.pdf)
 
-## Moving objects · 12 seconds to make a clean transfer
+## Live tracking on a moving table
+
+**With tracking, both fingers reached the object in 18/18 VLA trials, up from 4/18 with timing alone. Lifts rose from 4 to 10. Only tracked π0.5 and direct Astra with tracking finished a clean delivery. Each delivered one cup after the 12-second cutoff.** Astra reached 14/18 supervised trials by 12 seconds and 15/18 by 20 seconds. In 7 of those 15, both fingers had already touched the object.
+
+Inspect the five configurations in the [interactive field guide](https://github.com/kaku-san/robot-manipulation-bench-guide/raw/main/index.html#tracking). Download the HTML file and open it in a browser. For the recorded comparisons, choose a motion model below.
+
+[π0.5-LIBERO](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/tracking/results/P.mp4) · [Versal-9B](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/tracking/results/N.mp4) · [Versal-16B](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/tracking/results/X.mp4)
+
+[![Five simultaneous camera views of the ivory cup at 14.25 seconds](media/tracking/cover.jpg)](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/tracking/results/P.mp4)
+
+| Motion model | 1 · Original | 2 · Timing | 3 · + tracker | 4 · + tracker and Astra |
+|---|---:|---:|---:|---:|
+| Versal-9B | 0 lifts · 0 clean | 0 lifts · 0 clean | 3 lifts · 0 clean | 1 lift · 0 clean |
+| π0.5-LIBERO | 3 lifts · 0 clean | 3 lifts · 0 clean | 6 lifts · 1 clean | 6 lifts · 0 clean |
+| Versal-16B | 1 lift · 0 clean | 1 lift · 0 clean | 1 lift · 0 clean | 4 lifts · 0 clean |
+
+**A · Direct Astra with tracking** used no VLA. It recorded four lifts and one clean delivery by 20 seconds.
+
+Each cell counts six attempts by 20 seconds. **No attempt finished cleanly by the primary 12-second deadline.** The direct Astra comparison uses one shared group of six attempts. With the three VLA families, that makes 78 attempts in this experiment. The [complete results](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/tracking/README.md) include both deadlines, one line per configuration and a timing audit.
+
+[Every attempt](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/tracking/results/trials.csv) · [Supervision coverage](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/tracking/results/supervision.csv) · [Astra commands](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/tracking/results/decisions.csv) · [Which changes helped?](https://github.com/kaku-san/robot-manipulation-bench-guide/blob/main/lessons/tracking.md)
+
+[Read the tracking lesson](lessons/tracking.md) · [Viewer for a local checkout](tracking.html) · [Printable field guide](robot-models.pdf#page=32)
+
+## Earlier moving tabletop test · before local tracking
 
 **Direct GPT‑6.3 Astra placed two cups by 12 seconds and all three by 20 seconds. Only the ivory cup passed the clean test.** The coral cup tipped too far. The jade cup lost one bead. None of the bottles reached the blue table under direct control.
 
@@ -63,7 +87,7 @@ This is a custom simulation with one attempt per controller per object. The old 
 
 ## Earlier benchmarks
 
-[Interactive guide](index.html) · [62-page PDF](robot-models.pdf) · [115 earlier records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/robot-manipulation-bench)
+[Interactive guide](index.html) · [63-page PDF](robot-models.pdf) · [115 earlier records](data/benchmarks.csv) · [Simulation and trained adapter](https://huggingface.co/kakusanjain/robot-manipulation-bench)
 
 **Watch the same scenes side by side** · [LIBERO with five columns](media/libero-trials.mp4) · [Original Versal café trials](media/cafe-trials.mp4) · [Bowl with three columns](media/comparison.mp4)
 
@@ -105,7 +129,7 @@ Imagine moving a cup a little farther left before the trial. The routine sees th
 
 ## How the counts fit together
 
-The [moving benchmark](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/scores.csv) adds 78 attempts to the 115 earlier records below. The twelve local on/off checks form a separate diagnostic. Each attempt appears just once in its batch.
+The [new tracking benchmark](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/tracking/results/trials.csv) contributes 78 more attempts, making 271 records across these batches. The [earlier moving benchmark](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/moving/results/scores.csv) adds 78 attempts to the 115 earlier records below. The twelve local on/off checks form a separate diagnostic. Each attempt appears just once in its batch.
 
 - **42 initial live model trials** cover 24 LIBERO Goal runs and 18 café runs. Of these, 36 form 18 solo-versus-Astra pairs. The remaining six tested stock Versal in the café.
 - **6 local routine runs** and **6 Goal replays** are additional references. A replay has no live planner.
@@ -137,7 +161,7 @@ The left panel replays Kratik Lodha’s published actions. We ran the other two 
 
 ## How to use the guide
 
-- **In GitHub**, open the [moving tabletop results](lessons/moving.md) on page 31. For the earlier experiment, open the [stationary café comparison](lessons/cafe-challenge.md) or start on page 30 of the [PDF](robot-models.pdf). The earlier paired trials start on page 27.
+- **In GitHub**, start with the [tracking lesson](lessons/tracking.md) on page 32 or open the [moving tabletop results](lessons/moving.md) on page 31. For the earlier experiment, open the [stationary café comparison](lessons/cafe-challenge.md) or start on page 30 of the [PDF](robot-models.pdf). The earlier paired trials start on page 27.
 - **For the interactive version**, open [index.html](index.html), choose **Download raw file**, then open the saved file in a browser. GitHub’s file preview does not run the controls. With a local checkout, open [replays.html](replays.html) for the lightweight viewer. Keep the media folder beside it. The video, charts and lesson data are embedded. Only external references require internet access.
 - **For a first pass**, click **Bowl lab**. Start with trial 0. Compare **Step 40**, **Versal closes** and **Final position**. Scroll down to inspect the hand heights and Astra’s decisions. The final question asks what to measure in the next experiment.
 
@@ -175,3 +199,5 @@ The earlier chapters live in [the base guide](src/guide-base.html). Edit the bow
 Run `python3 build.py` from this folder to rebuild `index.html` using only the Python standard library. Open the result, check the three trials, then use **Print / PDF** with A4 paper, background graphics enabled and browser headers and footers disabled. With Chrome and the Node package `playwright` installed, `node tools/print.cjs` also regenerates `robot-models.pdf`.
 
 Reading and rebuilding the guide require no model downloads, GPU time or Hugging Face credits.
+
+The [tracking chapter](src/tracking.html) uses [the recorded results](data/tracking) and [synchronized video](media/tracking). The builder generates a self-contained index and a small tracking.html for a local checkout.

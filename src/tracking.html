@@ -1,0 +1,40 @@
+<section id="tracking" class="piece">
+<div class="chap"><div><div class="eyebrow">Benchmark lab &nbsp; / &nbsp; 5 of 5 &nbsp; · &nbsp; Moving tabletop</div>
+<h2>Can the hand keep its grip?</h2></div><p>We changed when the arm joins a new motion plan, then added a local controller that follows the object. The tan table keeps moving while Astra thinks. Each setup gets the same three bottles and three cups.</p></div>
+<div class="screenonly trTheater">
+<div class="trTools">
+<div class="trSwap" id="trModels" role="group" aria-label="Motion model"><button type="button" data-m="N" aria-pressed="true">Versal-9B</button><button type="button" data-m="P" aria-pressed="false">π0.5-LIBERO</button><button type="button" data-m="X" aria-pressed="false">Versal-16B</button></div>
+<label>Moving object <select id="trCase" aria-label="Replay scene"></select></label></div>
+<div id="trCols" aria-label="Five synchronized cameras"></div>
+<video hidden muted playsinline preload="metadata" aria-hidden="true" id="trVideo"></video>
+<div class="trRail">
+<button type="button" id="trPlay">Play</button>
+<span id="trTime">0.00 s</span>
+<div class="trScrub"><input type="range" id="trPos" min="0" max="400" value="0" step="1" aria-label="Replay time"><span>12 s</span></div>
+<span>20 s</span>
+<button type="button" id="trRewind" aria-label="Reset replay">Reset</button>
+<select id="trRate" aria-label="Playback rate"><option value="0.5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+</div>
+<div class="trNote" id="trNote" aria-live="polite"></div>
+<div id="trDetail"></div>
+<p class="trFine">Recorded camera frames at 4 per second. Measurements update 20 times per second. The horizontal gap measures how far the hand is from the object’s center when viewed from above. If a trial ends early, its last frame stays on screen.</p>
+</div>
+<div class="trTop"><h3>What reached the blue table?</h3><div class="trSwap screenonly" id="trLimits" role="group" aria-label="Score deadline"><button type="button" data-limit="12" aria-pressed="true">12 s · primary</button><button type="button" data-limit="20" aria-pressed="false">20 s · extended</button></div></div>
+<p class="trKey screenonly" id="trKey"></p>
+<p class="trKey printonly">Each count is out of six attempts. The last two columns show clean deliveries by each deadline. Other counts use 20 seconds. Row A is shared across models.</p>
+<div class="trScroll" tabindex="0" role="region" aria-label="Benchmark results for all five configurations and three models"><table class="trGrid">
+<thead><tr><th scope="col">Setup</th><th scope="col">Two fingers</th><th scope="col">Lift</th><th scope="col">Level lift</th><th scope="col">Placed</th><th scope="col">Beads lost</th><th scope="col">Clean 12 s</th><th scope="col">Clean 20 s</th></tr></thead>
+<tbody>_TRACK_ROWS_</tbody></table></div>
+<div class="trFinding"><b>What changed?</b> _TRACK_FINDING_</div>
+<div class="trLessons">
+<div><h4>01 &nbsp; Join the plan in motion</h4><p>A new plan arrives after the hand has already moved. Versal can resume at a nearby predicted pose. π0.5 gives relative moves, so we skip a few elapsed steps. Both start at step one if the hand barely moved.</p></div>
+<div><h4>02 &nbsp; Follow the object</h4><p>A depth camera estimates the center and height. Inside 12 cm, a hand-written controller steers the fingers above the object. It can delay a close request until aligned, steady the wrist and hold back sideways motion during a lift.</p></div>
+<div><h4>03 &nbsp; Decide where to go</h4><p>In row 4, GPT‑6.3 Astra can change the instruction, pace and fingers. The VLA still chooses the arm path. In row A, Astra supplies timed positions directly. Both use the same local tracker and low-level robot controller.</p></div>
+</div>
+<p class="trMethod"><b>How to read the score.</b> Two fingers means simultaneous contact. A lift needs the base more than 25 mm up with at least one finger touching after contact. A level lift requires two fingers, tilt under 15° and that height for five consecutive samples. A clean delivery requires a released, settled placement for half a second with no drop, tilt over 45° or lost bead. A level lift is an extra diagnostic.</p>
+<p class="trMethod"><b>Limits.</b> Each row uses one attempt per scene. The 20-second score extends the same attempt. The cups use 28 beads each to approximate spills. π0.5 already had LIBERO training. Both Versals use their released weights. We changed no weights. _TRACK_COVERAGE_</p>
+<p class="ref"><a href="_HF_/blob/main/tracking/README.md">Experiment notes</a> · <a href="_HF_/resolve/main/tracking/results/trials.csv">All 78 attempts</a> · <a href="_HF_/resolve/main/tracking/results/decisions.csv">Astra’s commands</a> · <a href="_HF_/blob/main/tracking/results/audit.json">Timing audit</a></p>
+<div class="readnext screenonly"><a href="#moving">Earlier moving test ↑</a><a href="#teams">How the models work ↓</a></div>
+<script type="application/json" id="trLog">_TRACK_DATA_</script>
+_TRACK_SOURCES_
+</section>

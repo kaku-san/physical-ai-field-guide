@@ -1,5 +1,7 @@
 # When the table moves
 
+**[Follow-up experiment · timing and local tracking](tracking.md)** compares the same moving starts under five configurations. This page preserves the earlier results. For the original 16B camera interface, use the [archived worker](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/979eb8e58c7b3f5efbbb2ae59145788e75b86d04/benchmark/worker.py).
+
 ## Moving objects · 12 seconds to make a clean transfer
 
 **Direct GPT‑6.3 Astra placed two cups by 12 seconds and all three by 20 seconds. Only the ivory cup passed the clean test.** The coral cup tipped too far. The jade cup lost one bead. None of the bottles reached the blue table under direct control.

@@ -30,8 +30,8 @@ def replays():
     css=template.split('<style>',1)[1].split('</style>',1)[0]
     css+=''.join((ROOT/'src'/f).read_text() for f in ('bowl.css','paired.css','moving.css'))
     section=build(lambda name,mime:'media/'+name)
-    section=section.replace('href="#challenge"','href="index.html#challenge"').replace('href="#teams"','href="index.html#teams"')
-    section=section.replace('Benchmark lab &nbsp; / &nbsp; 4 of 4','Robot manipulation benchmark')
+    section=section.replace('href="#challenge"','href="index.html#challenge"').replace('href="#tracking"','href="index.html#tracking"')
+    section=section.replace('Benchmark lab &nbsp; / &nbsp; 4 of 5','Robot manipulation benchmark')
     script=(ROOT/'src/moving.js').read_text()
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'

@@ -1,0 +1,114 @@
+#tracking .trTheater{background:#fff;border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-bottom:30px}
+#tracking .trTools,#tracking .trTop,#tracking .trRail,#tracking .trSwap{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#tracking .trTools,#tracking .trTop{justify-content:space-between}
+#tracking .trTools{padding:15px 16px}
+#tracking label{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--quiet);font-size:13px}
+#tracking .trSwap{gap:4px}
+#tracking button,#tracking select{font:650 14px/1.25 var(--sans);color:var(--ink);padding:10px 12px;border-radius:8px;border:1px solid var(--rule);background:white;cursor:pointer}
+#tracking button:hover,#tracking select:hover{border-color:var(--teal)}
+#tracking button[aria-pressed=true],#tracking #trPlay{background:var(--ink);border-color:var(--ink);color:white}
+#tracking #trCols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--rule)}
+#tracking .trCard{display:flex;flex-direction:column;padding:10px;gap:8px;border-right:1px solid var(--rule);overflow:hidden}
+#tracking .trCard:last-child{border:0}
+#tracking .trCard h4{font-size:14px;line-height:1.25;margin:0;letter-spacing:-.01em}
+#tracking .trCard small{font:600 11px/1.3 var(--mono);color:var(--teal);letter-spacing:.05em;display:block}
+#tracking .trCard:nth-child(4) small,#tracking .trCard:nth-child(5) small{color:var(--violet)}
+#tracking .trCard canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:#edf2ec;border-radius:7px;margin-top:3px}
+#tracking .trResult{font-size:13px;font-weight:700;line-height:1.35;color:var(--ink);min-height:2.65em}
+#tracking .trCard em{display:block;text-transform:uppercase;font:600 10px/1.5 var(--mono);letter-spacing:.06em;color:var(--quiet)}
+#tracking .trReading{font:12px/1.65 var(--mono);color:var(--copy);font-variant-numeric:tabular-nums}
+#tracking .trReading b{color:var(--ink)}
+#tracking .trCard button{font-size:12px;text-align:left;padding:6px 8px;align-self:stretch;margin-top:auto;background:#f5f7f4;border-color:#e0e9e3;color:var(--teal)}
+#tracking .trCard button:hover{background:var(--mint)}
+#tracking .trCard b.trGood{color:var(--teal)}
+#tracking .trRail{flex-wrap:nowrap;font:600 13px/1.2 var(--mono);color:var(--quiet);padding:14px 16px 18px;gap:12px}
+#tracking #trTime{min-width:7ch;color:var(--ink)}
+#tracking #trPlay{min-width:72px}
+#tracking .trScrub{flex:1;position:relative}
+#tracking .trScrub input{display:block;margin:0;width:100%;accent-color:var(--teal);cursor:pointer}
+#tracking .trScrub span{position:absolute;left:60%;transform:translateX(-50%);top:102%;font:11px var(--mono)}
+#tracking .trNote{background:var(--mint);color:#184f3e;padding:11px 16px;font-weight:600;font-size:14px}
+#tracking #trDetail{padding:0 16px 8px;background:var(--mint);color:#214636;font:14px/1.45 var(--sans)}
+#tracking #trDetail:empty{display:none}
+#tracking #trDetail button{padding:4px 6px;font-size:12px;margin:2px 4px 2px 0}
+#tracking .trLines{margin:10px 0 4px}
+#tracking .trLine{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:8px;font-size:12px}
+#tracking .trAxis{position:relative;height:10px;background:white}
+#tracking .trAxis :is(i,b,span){position:absolute;top:0;bottom:0;min-width:1px}
+#tracking .trAxis i{background:var(--blue)}
+#tracking .sent i{background:#233d59}
+#tracking .touch i{background:var(--teal)}
+#tracking .tilt i{background:var(--rust)}
+#tracking .trAxis span{right:0;background:#cee1d6}
+#tracking .trAxis span.trSignal{right:auto;top:-2px;bottom:-2px;background:#9662cd;width:3px}
+#tracking .trAxis b{width:2px;left:var(--elapsed,0);top:-4px;bottom:-4px;background:var(--ink);box-shadow:0 0 0 1px white}
+#tracking .trAxisNote{font-size:12px;margin-bottom:8px}
+#tracking #trDetail p{margin:5px 0;font-size:13px}
+#tracking .trFine{font-size:13px;line-height:1.45;padding:10px 16px;color:var(--quiet);margin:0}
+#tracking .trTop h3{font:normal clamp(24px,2.8vw,34px)/1.12 var(--serif);letter-spacing:-.02em}
+#tracking .trKey{font-size:14px;margin:10px 0;color:var(--quiet)}
+#tracking .trScroll{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+#tracking table.trGrid{display:table;width:100%;min-width:790px;table-layout:auto;margin:0;border:none;border-spacing:0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#tracking .trGrid thead{display:table-header-group}
+#tracking .trGrid tbody{display:table-row-group}
+#tracking .trGrid tr{display:table-row;border:0}
+#tracking .trGrid :is(th,td){display:table-cell;text-align:center;padding:9px 6px;white-space:nowrap;color:var(--copy);font-size:14px;border:0;border-bottom:1px solid #e5ebe6;line-height:1.3;vertical-align:middle;background:transparent}
+#tracking .trGrid td:before{display:none;content:none}
+#tracking .trGrid th{text-align:left;color:var(--ink);font-weight:570;padding-left:13px}
+#tracking .trGrid thead th{font-size:12px;color:var(--quiet);text-align:center;letter-spacing:0;padding:12px 6px;background:#eef2ef}
+#tracking .trGrid thead th:first-child{text-align:left;padding-left:13px}
+#tracking .trGrid tbody th span{display:inline-block;min-width:7.9em;color:var(--teal);font-size:.92em;font-weight:650}
+#tracking .trGrid .trBreak :is(td,th){border-top:2px solid #bdcdc3}
+#tracking .trGrid tr.trAgent{background:#f7f5fa}
+#tracking .trGrid th small{color:var(--quiet);display:inline-block;width:1.9em;font:650 12px var(--mono)}
+#tracking[data-cut="12"] td:nth-child(7),#tracking[data-cut="20"] td:nth-child(8){background:var(--mint);color:var(--teal);font-weight:750}
+#tracking .trFinding{background:var(--mint);border-left:3px solid var(--teal);padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.55}
+#tracking .trLessons{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:24px 0}
+#tracking .trLessons h4{font-weight:700;color:var(--teal);font-size:16px;margin:0 0 5px}
+#tracking .trMethod,#tracking .trLessons p{font-size:15px;line-height:1.55}
+#tracking .ref{font-size:13px;color:var(--teal);margin-top:16px}
+#tracking .readnext{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin-top:20px}
+#tracking #trVideo{display:none}
+@media screen and (max-width:990px){
+#tracking #trCols{grid-template-columns:repeat(5,minmax(186px,1fr));overflow:auto;scroll-snap-type:x proximity}
+#tracking .trCard{scroll-snap-align:start}
+#tracking .trGrid th:first-child{position:sticky;left:0;background:white;box-shadow:2px 0 #dde6df;max-width:150px;white-space:normal}
+#tracking .trGrid th:first-child span{display:block}
+#tracking .trLessons{grid-template-columns:1fr;gap:14px}
+}
+@media screen and (max-width:700px){
+#tracking .trTools{padding:12px}
+#tracking :is(.trSwap,.trTools label){display:flex;width:100%}
+#tracking .trSwap button{font-size:12px;flex:1;padding:9px 3px;white-space:nowrap}
+#tracking .trTools label select{flex:1}
+#tracking .trRail{flex-wrap:wrap;gap:7px;padding:10px 12px 17px}
+#tracking .trRail :is(button,select){font-size:12px;padding:7px}
+#tracking #trPlay{min-width:56px}
+#tracking .trScrub{order:9;flex:0 0 100%}
+#tracking .trScrub span{font-size:10px}
+#tracking #trTime{margin-right:auto}
+#tracking .trCard{padding:8px}
+#tracking .trNote,#tracking #trDetail{font-size:13px;padding-inline:12px}
+#tracking .trTop{gap:12px}
+#tracking .trGrid :is(th,td){font-size:12px}
+}
+@media print{
+#tracking .chap{margin-bottom:10px}
+#tracking .chap p{font-size:9.7pt;line-height:1.36}
+#tracking .trTheater,#tracking .trSwap{display:none!important}
+#tracking .trScroll{overflow:visible;border-radius:0}
+#tracking .trTop h3{font:bold 12pt var(--sans)}
+#tracking .trKey,#tracking .ref{font-size:8.3pt;line-height:1.28;margin:5px 0}
+#tracking table.trGrid{min-width:0}
+#tracking .trGrid :is(th,td),#tracking .trGrid th small{font-size:8.2pt;padding:3px 3px;line-height:1.15}
+#tracking .trGrid thead th{font-size:7pt;letter-spacing:0;padding:5px 2px}
+#tracking .trGrid thead th:first-child{padding-left:3px}
+#tracking .trGrid td:nth-child(8){background:var(--mint);font-weight:bold}
+#tracking .trFinding{padding:8px 10px;font-size:9.3pt;line-height:1.32;margin:9px 0}
+#tracking .trLessons{display:block;margin:8px 0}
+#tracking .trLessons div{margin:5px 0}
+#tracking .trLessons h4,#tracking .trLessons p{font-size:9pt;display:inline;line-height:1.3}
+#tracking .trLessons h4:after{content:" "}
+#tracking .trMethod{font-size:9pt;line-height:1.32}
+#tracking .trLessons div{line-height:1.2}
+}
