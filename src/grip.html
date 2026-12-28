@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grip checks and second attempts · Robot manipulation benchmark</title>
+<style>_STYLE_</style></head><body>
+<header><div class="wrap bar"><a href="index.html#grip" class="home">Physical AI <span> / </span> Field guide</a><nav><a href="#replay">Replay</a><a href="#results">Results</a><a href="#method">How it works</a></nav></div></header>
+<main class="wrap">
+<section id="replay">
+<div class="lead"><div><p class="kicker">Moving tabletop &nbsp; / &nbsp; Phase 1</p>
+<h1>Did the grip <em>hold?</em></h1></div>
+<p>_LEAD_</p></div>
+<div class="box">
+<div class="filters line">
+<div id="models" role="group" aria-label="Motion model"></div>
+<label>Object <select id="case" aria-label="Moving scene"></select></label>
+<label>Controller <select id="variant" aria-label="Controller"></select></label>
+</div>
+<div class="view">
+<div class="frames"><article><div class="line"><b>Previous</b><span id="oldResult"></span></div>
+<canvas id="oldImage" width="256" height="256" aria-label="Previous trial"></canvas><div id="oldData" class="reading"></div></article>
+<article><div class="line"><b>Phase 1</b><span id="newResult"></span></div>
+<canvas id="newImage" width="256" height="256" aria-label="Phase 1 trial"></canvas><div id="newData" class="reading"></div></article></div>
+<aside><div class="line"><h3 id="eventsTitle">What happened?</h3><span class="small" id="ref"></span></div>
+<p id="explain"></p><div id="jumps" aria-label="Jump to a recorded event"></div></aside>
+</div>
+<div class="rail"><button type="button" id="play">Play</button><output id="time" for="clock"></output><input id="clock" type="range" min="0" max="400" step="1" aria-label="Trial time in control ticks">
+<select aria-label="Playback speed" id="rate"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="restart">Restart</button></div>
+<div id="messages" role="status" hidden></div>
+</div>
+<div class="line shortcuts"><span class="kicker">Jump to a case</span>
+<button data-jump="A-B1">A clean bottle delivery</button><button data-jump="A-B2">Two retries</button><button data-jump="A-C2">A cup that slipped</button>
+<a id="film" href="_HF_/blob/main/grip/results/P.mp4">Watch all five together ↗</a></div>
+<p class="fine" id="context"></p>
+<p class="fine">Each side shows a separate run from the same start. Base is height above the table, and Fingers counts fingers touching the object. The video updates four times a second. Readings update 20 times a second. After an early stop the last frame stays visible. Each cup carries 28 simulated beads.</p>
+<details id="plans"><summary>Inspect Astra’s actual inputs</summary>
+<p class="fine">Times on the buttons show when commands reached the control loop, in elapsed seconds. Select one to jump to its simulation step. An instruction can only affect a later VLA prediction. Finger and pace requests can act sooner. The local controller may alter a request.</p>
+<div class="planPair"><div><h3>Previous</h3><div id="oldPlans"></div></div><div><h3>Phase 1</h3><div id="newPlans"></div></div></div></details>
+<video id="oldFilm" preload="auto" playsinline muted hidden></video><video id="newFilm" preload="auto" playsinline muted hidden></video>
+</section>
+<section id="results">
+<div class="lead"><div><p class="kicker">Matched results &nbsp; / &nbsp; 78 pairs</p><h2>From contact to delivery</h2></div><p>Choose a deadline to see how many attempts reached each stage. Select a row to replay it for the current object. Each pair reads <b>previous → Phase 1</b>.</p></div>
+<div class="line metric"><div id="deadlines"><button data-sec="12">12 seconds</button><button data-sec="20">20 seconds</button></div><span class="small">Each row covers three bottles and three cups.</span></div>
+<div class="scroll box"><table id="board"><thead><tr><th>Motion model</th><th>Setup</th><th>Contact</th><th>Lift</th><th>Level for ¼ s</th><th>Placed</th><th>Clean</th><th>Beads lost ↓</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">Both timing rows reran without the new controller. Direct Astra uses the same six attempts across VLA views. The arrows include any differences in timing and decisions between runs. Beads count individual losses across three cups, up to 84. A robot that leaves the cup untouched can score zero losses.</p>
+<details id="pairMap" open>
+<summary>Which starts improved or got worse?</summary>
+<div class="line metric"><label>Outcome <select id="outcome"><option value="stable_lift">Level lift for ¼ second</option><option value="lifted">Lift</option><option value="placed">Placement</option><option value="clean">Clean delivery</option></select></label>
+<span class="small" id="pairDeadline"></span></div>
+<p class="fine">Gained means the new attempt reached the selected outcome and the previous one missed it. Lost means the reverse. Select a cell to compare the actual attempts.</p>
+<div class="scroll box"><table id="pairs"><thead><tr><th>Motion model</th><th>Setup</th><th>Amber bottle</th><th>Blue bottle</th><th>Plum bottle</th><th>Coral cup</th><th>Jade cup</th><th>Ivory cup</th></tr></thead><tbody></tbody></table></div>
+</details>
+<div class="findings"><div><p class="kicker">What changed in 42 attempts</p><h3>_FINDING_</h3><p>_FINDTEXT_</p></div>
+<div><p class="kicker">Recovery &nbsp; / &nbsp; 20 seconds</p><h3>How far did a retry get?</h3>
+<div id="funnel">_FUNNEL_</div><p class="fine">Each row counts attempts that reached that stage at least once, including any that later failed.</p></div></div>
+</section>
+<section id="method">
+<div class="lead"><div><p class="kicker">Controller design</p><h2>Who decides what?</h2></div><p>A VLA is a model that turns camera images and instructions into movements. Here, the new checks run in software between the proposed movement and the simulated robot.</p></div>
+<div class="method"><div><span>01</span><h3>Approach</h3><p>A VLA or direct Astra chooses the path. In supervised trials, Astra can change the instruction, grip request or speed. A depth tracker helps center the hand within 12 cm.</p></div>
+<div><span>02</span><h3>Check the hold</h3><p>Both fingers must feel contact for three readings. The controller tries a short vertical lift. It checks that the contact points rise with the hand before sideways travel.</p></div>
+<div><span>03</span><h3>Retry or carry</h3><p>A failed test or lost grip triggers a search on the source table. The hand can try twice more. If it holds, the planner still has to take the object across and request release.</p></div></div>
+<details open><summary>What counts as success?</summary><p>Contact requires both fingers on the target. A lift requires earlier contact, a finger still touching and a base more than 25 mm up. A level lift requires five consecutive samples that high with both fingers touching and tilt under 15°. The robot must let go on the blue table and leave the object stable and upright for half a second. A clean delivery also requires no drop, no tilt above 45° and no bead loss. The primary deadline is 12 seconds. The same attempt continues to 20 seconds unless it ends early.</p></details>
+<details><summary>Where did this controller come from?</summary><p>We added a rule-based controller to <a href="_HF_/blob/main/tracking/control.py">our depth tracker</a> in this benchmark. The three model checkpoints stayed unchanged. The <a href="https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_UR_PDF_2026-03-17.pdf#page=64">Robotiq gripper manual</a> documents a related automatic finger adjustment. Earlier researchers studied <a href="https://arxiv.org/abs/1805.11085">regrasping with vision and touch</a> and <a href="https://arxiv.org/abs/2010.01928">slip detection with tactile sensors</a>. Our implementation uses idealized fingertip contacts from MuJoCo and thresholds tuned in local tests. It has no object identity or score. The evaluator checks true target contact separately.</p></details>
+<details><summary>Why could the arm lose a verified grip?</summary><p>The short lift happens almost straight up. Turning a stationary hold into a sideways carry changes the forces on the object. Finger contact can shift or vanish. A retry also needs the object to remain visible and reachable on the source side. The simulation continues while the model thinks and while the hand retries. These recordings show where contact disappeared. They cannot isolate the physical cause of every failure.</p></details>
+<div class="links"><a href="_HF_/blob/main/grip/README.md">Experiment notes</a><a href="_HF_/resolve/main/grip/results/matched.csv">78 pairs</a><a href="_HF_/resolve/main/grip/results/holds.csv">Hold durations</a><a href="_HF_/blob/main/grip/guard.py">Controller code</a><a href="_HF_/resolve/main/grip/results/runs.zip">Raw trials</a></div>
+</section>
+</main>
+<script type="application/json" id="study">_DATA_</script>
+<script>_JS_</script></body></html>

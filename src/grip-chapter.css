@@ -1,0 +1,26 @@
+#grip .grOverview{max-width:90ch;margin-bottom:20px}
+#grip figure{margin:18px auto;max-width:850px}
+#grip img{width:100%;height:auto;display:block;border-radius:12px}
+#grip figcaption,#grip .grNote{font-size:13px;color:var(--quiet);line-height:1.48;margin:9px 0}
+#grip .grTable{overflow:auto;border-radius:12px;border:1px solid var(--rule);margin:12px 0 8px}
+#grip table{margin:0;width:100%;border:none;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#grip :is(td,th){font-size:14px;background:white;text-align:center;padding:10px;white-space:nowrap}
+#grip th{background:#eef4ee;color:var(--ink)}
+#grip :is(td,th):first-child{text-align:left}
+#grip td:last-child{background:var(--mint);font-weight:640}
+#grip .grNotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f1f5ef;border-radius:12px;padding:16px;margin-top:18px}
+#grip .grNotes p{font-size:15px;margin:0}
+@media(max-width:690px){#grip .grNotes{grid-template-columns:1fr}#grip :is(td,th){font-size:12px}}
+@media print{
+#grip .chap{margin-bottom:8px}
+#grip .chap p,#grip p.grOverview{font-size:9.6pt;line-height:1.36;margin:0 0 7px}
+#grip figure{margin:9px auto;max-width:160mm;break-inside:avoid}
+#grip img{border-radius:4px}
+#grip h3{font-size:12pt}
+#grip .grTable{margin:7px 0;overflow:visible;border-radius:0}
+#grip table{min-width:0}
+#grip :is(td,th){font-size:8.3pt;line-height:1.27;padding:4px 3px}
+#grip figcaption,#grip .grNote,#grip .ref{font-size:8.4pt;line-height:1.35;margin:6px 0}
+#grip .grNotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px;margin:9px 0}
+#grip .grNotes p{font-size:9pt;line-height:1.37}
+}
