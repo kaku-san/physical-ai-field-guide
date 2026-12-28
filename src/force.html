@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From grip to release · Three moving-table experiments</title>
+<style>_STYLE_</style></head><body>
+<header><div class="wrap line"><a href="index.html#force" class="home">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#replay">Replay</a><a href="#benchmark">Scores</a><a href="#mechanics">Grip tests</a><a href="#sources">Data</a></nav></div></header>
+<main class="wrap">
+<section id="replay">
+<div class="intro"><div><div class="kicker">Moving tabletop &nbsp; / &nbsp; Phase 3</div><h1>From grip to release</h1></div>
+<p>_LEAD_</p></div>
+<div class="filters">
+<label>Robot policy<select id="model"><option value="A" hidden disabled>No VLA</option><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label>Control setup<select id="config"><option value="0">VLA · original timing</option><option value="1">VLA · corrected timing</option><option value="2">VLA + local controller</option><option value="3">VLA + controller + Astra</option><option value="4" selected>Direct Astra + controller</option></select></label>
+<label>Moving start<select id="scene"><option value="B0">Short amber bottle</option><option value="B1">Tall blue bottle</option><option value="B2">Wide plum bottle</option><option value="C0">Coral cup</option><option value="C1" selected>Jade cup</option><option value="C2">Wide ivory cup</option></select></label></div>
+<div class="panels">_CARDS_</div>
+<div class="line player"><button id="play">Play</button><input id="seek" type="range" aria-label="Replay time in seconds" min="0" max="19.75" step=".25" value="12"><output id="time">12.00 s</output><button id="start">Restart</button></div>
+<div class="line hint"><span id="role"></span><span>4 frames/s · 20 control steps/s · End frames held</span></div>
+<div class="signal"><div><div class="kicker">Phase 3 &nbsp; / &nbsp; live trial log</div><strong id="state"></strong><p id="result"></p></div>
+<div class="read"><span>Grip request</span><b id="effort"></b></div>
+<div class="read"><span>Left / right contact</span><b id="touch"></b></div>
+<div class="read"><span>Finger gap</span><b id="width"></b></div></div>
+<p id="decision" class="note"></p>
+<div id="moments" class="line"></div>
+<p class="note">Choose a marked moment to inspect the closest recorded frame. Sensors show the associated control tick. Each attempt uses the same moving start. Camera timing and model decisions can vary. The 12 s and 20 s readings come from one continuous attempt.</p>
+</section>
+<section id="benchmark">
+<div class="intro"><div><div class="kicker">Three phases &nbsp; / &nbsp; 78 runs per phase</div><h2>Which step improved?</h2></div><p>The controller changed in <b>42 trials</b> each phase. The other 36 repeat the original and timing-only setups so we can see how much the numbers move on their own.</p></div>
+<div class="line bar"><div id="metrics"><button data-col="12_clean">Clean at 12 s</button><button data-col="20_clean">Clean at 20 s</button><button data-col="20_stable_lift">Level for ¼ s</button><button data-col="one_second">Level for 1 s</button><button data-col="level_2s" aria-pressed="true">Level for 2 s after check</button><button data-col="20_lost">Beads lost</button></div>
+<label>Trials<select id="subset"><option value="">All objects</option><option value="B">Bottles</option><option value="C">Cups</option></select></label></div>
+<p id="definition"></p>
+<div class="table"><table><thead><tr><th>Policy</th><th>Setup · select for replay</th><th>Phase 1</th><th>Phase 2</th><th>Phase 3</th><th>3 vs 2</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">The two-second check starts when the controller verifies a short lift. A dash means the check does not apply. Direct Astra uses the local controller without a VLA and appears once. Selecting a row above changes the replay.</p>
+</section>
+<section id="mechanics">
+<div class="intro"><div><div class="kicker">Mechanics &nbsp; / &nbsp; separate checks</div><h2>What did the fingers do?</h2></div><p>Each phase keeps the same six objects, moving tables, gravity, friction, stock fingers and model weights. Phase 3 changes where the fingers meet, how hard they squeeze and when the hand can withdraw.</p></div>
+<div class="columns"><article><h3>01 &nbsp; Find a grip</h3><p>Depth estimates the shape. On a tall object, aim 21 mm below the top. On a cup, aim 70% of the way up the side. Wait for the hand to align within 4 mm. After contact the hand tries a short lift.</p></article>
+<article><h3>02 &nbsp; Adjust the squeeze</h3><p>Contact force, finger spacing and downward movement at the pads change the motor request. The hand holds still for two seconds before sideways travel. A warning can stop that travel.</p></article>
+<article><h3>03 &nbsp; Check release</h3><p>Lower only inside the blue table’s safe area. If Astra supplied a landing point, get within 25 mm of it. After opening, wait for a wide enough gap and three clear readings. The object must still settle on the table.</p></article></div>
+<div class="columns two"><article><div class="kicker">Live test · 42 controller runs</div><h3>How far did the robot get?</h3>_FUNNEL_</article><article><div class="kicker">Separate CPU replays</div><h3>Does adjusting the force help?</h3><p>_ISO_</p><p>The old blue-bottle opening was <b>105 mm</b> from the requested spot. Replaying the opening alone, the old hand pulled away while one finger touched. The new check kept the hand in place for the full three-second observation. This prevented that pull but left the bottle touching a finger.</p></article></div>
+<p><b>Closest to a release.</b> Versal-16B with the controller began lowering the ivory cup at 19.10 s. When time ran out, the base was 6.5 mm above the table and both fingers still touched. <button id="ivory">Watch the last two seconds ↑</button></p>
+<p class="takeaway">_NEXT_</p>
+</section>
+<section id="sources"><h2>How to read this test</h2>
+<div class="columns two"><p>Two fresh, blinded GPT-6.3 Astra agents made live decisions during Phase 3. Direct Astra sent timed hand poses and grip requests. Supervisory Astra sent instructions, pace and finger requests to a VLA. Simulation time kept running. _LIVE_</p>
+<p>These are custom MuJoCo scenes. Each policy gets one attempt per start. Coffee is 28 movable beads. The scores tell us about these simulations. They cannot establish real-world liquid handling or a model ranking. _COST_</p></div>
+<div class="line refs"><a href="_HF_/blob/main/force/README.md">Experiment notes ↗</a><a href="_HF_/resolve/main/force/results/three.csv">Three-phase table ↓</a><a href="_HF_/resolve/main/force/results/triples.csv">Matched starts ↓</a><a href="_HF_/resolve/main/force/results/effort.csv">Force log ↓</a><a href="_HF_/resolve/main/force/results/decisions.csv">Astra decisions ↓</a></div>
+</section></main>
+<script id="data" type="application/json">_DATA_</script><script>_JS_</script></body></html>
