@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can robots learn from successful transfers? · Phase 8</title>
+<style>_STYLE_</style>
+</head>
+<body>
+<header><div class="wrap bar"><a href="index.html#eight">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#compare">Results</a><a href="#replay">Replays</a><a href="#learn">Training</a><a href="#methods">Evidence</a></nav></div></header>
+<main class="wrap">
+<section id="compare">
+<div class="ey">Phase 08 &nbsp; / &nbsp; Moving café &nbsp; / &nbsp; MuJoCo</div>
+<div class="intro"><h1>Can the robot learn <br>from its best runs?</h1><div><p>_LEAD_</p><p class="sub">Each run starts with one moving bottle or coffee cup. The robot has 20 seconds to lift it, carry it upright to the blue table and leave it there.</p></div></div>
+<div class="bar filters"><div class="switch" id="sets" aria-label="Scene set"><button data-v="new" aria-pressed="true">6 new scenes</button><button data-v="repeat" aria-pressed="false">12 repeats</button><button data-v="all" aria-pressed="false">All 18</button></div>
+<div class="switch"><label>Object <select id="kind"><option value="both">Both</option><option value="bottle">Bottles</option><option value="cup">Coffee cups</option></select></label>
+<label>Measure <select id="measure"><option value="strict">Verified release</option><option value="clean20">Clean landing</option><option value="lift">Lift</option><option value="hold">Steady hold</option><option value="arrived">Reached target</option><option value="clean12">Clean by 12 s</option></select></label></div></div>
+<div class="panel">
+<div class="bar heading"><h2 id="scoreTitle">Verified releases</h2><span class="ref" id="local"></span></div>
+<p id="scoredef"></p>
+<div class="overflow"><table id="board"><thead><tr><th>Motion model</th><th>Base</th><th>Base <br>+ Astra</th><th>Tuned</th><th>Tuned <br>+ Astra</th></tr></thead><tbody></tbody></table></div>
+<p class="micro">Read the small marks from left to right in the same scene order. Filled marks show passes. Choose a mark for a replay.</p>
+<div class="strip" id="pair" aria-live="polite"></div>
+<p class="micro" id="origin"></p>
+</div>
+</section>
+<section id="replay">
+<div class="ey">01 &nbsp; / &nbsp; Recorded simulation</div>
+<div class="bar"><h2>Where did the runs diverge?</h2>
+<div class="switch"><select id="family" aria-label="Motion model"><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select>
+<select id="scene" aria-label="Choose a scene"></select></div></div>
+<p id="sceneinfo"></p>
+<div class="player">
+<div id="views"></div>
+<video id="film" hidden playsinline muted preload="auto"></video>
+<div class="playbar"><button id="play" disabled>Play</button><input id="scrub" type="range" min="0" max="79" value="0" aria-label="Frame at four frames per second"><output id="now">0.00 s</output><select id="rate" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div id="telemetry"></div>
+</div>
+<p class="micro">Select any view to inspect its readings. Each video shows four frames per second. Earlier finishes hold their last image. The simulator recorded contact and height one control step after each picture. Negative heights show contact compression or a fall. <span id="error" role="status"></span></p>
+<div class="overflow"><table id="timeline"><thead><tr><th>Setup</th><th>Lift</th><th>Release</th><th>Clear</th><th>Peak tilt</th><th>Astra first replied</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+<p id="readout" class="strip"></p>
+<details><summary>Two transfers worth watching</summary><p>_EXAMPLE_</p></details>
+<p class="micro">A dash means the event did not occur or the run had no supervisor. Every missed deadline counts as a failure. <a id="rawfilm" href="#">Watch all 13 recordings together ↗</a></p>
+</section>
+<section id="learn">
+<div class="ey">02 &nbsp; / &nbsp; How the robot learned</div>
+<h2>One controller, three different learners</h2>
+<div class="tri"><article><b>1 &nbsp; Rebuild the examples</b><p>We replayed 68 Phase 7 transfers that passed the strict check. Twenty reproduced the motion closely enough to use. We trained on 17 and kept three from two other scenes for validation.</p></article>
+<article><b>2 &nbsp; Change one layer</b><p>Each model saw the two cameras, the instruction and robot state. We adjusted its last movement layer to better predict the actions the robot actually took. The rest of each model stayed fixed.</p></article>
+<article><b>3 &nbsp; Test the hand</b><p>The same local software still tracked the item, verified the grip, held it steady and managed release. Local-only uses a programmed approach. A VLA replaces that approach with model requests.</p></article></div>
+<div class="overflow"><table id="fits"><thead><tr><th>Model</th><th>Weights fitted</th><th>Validation error before</th><th>After</th><th>Decrease</th><th>Prediction time</th></tr></thead><tbody></tbody></table></div>
+<p class="micro">Every tuned model changed its first prediction on all six new starts. The typical distance between original and tuned hand paths over the first five seconds was 23 mm for π0.5, 20 mm for 9B and 4 mm for 16B (median root mean square over the solo pairs). <a href="_HF_/resolve/main/eight/results/motion.csv">Movement details ↗</a></p>
+<p class="micro">The error measures how well the model predicted the training target for held-back movements. Compare before and after within each row. The models use different representations. Time is the median of per-trial median prediction times for tuned runs without Astra, measured on an RTX PRO 6000.</p>
+<p class="strip">_LEARNING_</p>
+<h3>What could Astra change?</h3>
+<p>A single GPT-6.3 Astra test agent received the task, camera-derived tracking, hand position, finger opening and wrist feedback. It had no access to the tested model’s identity, the true weight or the score. The agent chose the instruction, grip request and pace. It could revise its choice after the wrist provided a load estimate. The simulation kept moving while it responded.</p>
+<p>_ASTRA_</p>
+</section>
+<section id="methods">
+<div class="ey">03 &nbsp; / &nbsp; How to read the evidence</div>
+<h2>What the comparison can tell us</h2>
+<p>_TAKEAWAY_</p>
+<details open><summary>Which comparisons are fair?</summary><p>The six new starts vary shape, position, color and mass within the same motion pattern. Every condition ran fresh there. The 12 repeat scenes reuse 72 Phase 7 base trials with the same fixed grip setting. We reran the local-only control. Each cell contains one attempt per distinct scene. A bottle can appear in several configurations, so pooling them does not create more independent objects.</p></details>
+<details><summary>What counts as a success?</summary><p>A clean landing requires the item to be upright on the target table, settled and free of the hand for ten ticks, with no drop, excessive tilt or lost contents. A verified release also requires the recorded release sequence, confirmed clearance and no later finger contact before the run ends. Coffee is represented by 28 movable beads. No Phase 8 run lost beads, even when the robot failed to carry the cup. This setup cannot establish how well it handles real liquid.</p></details>
+<details><summary>Did we check timing and weight changes?</summary><p>_TIMING_</p><p>Each worker predicted actions for one training frame with original, tuned and restored weights. All three changed their predictions. The restored π0.5 and 9B predictions matched exactly. Versal-16B varied on repetition, with a maximum output difference of 0.034 compared with 0.145 after tuning.</p></details>
+<details><summary>How much did this cost?</summary><p>_COST_</p></details>
+<p class="links"><a href="_HF_/blob/main/eight/README.md">Study notes ↗</a><a href="_HF_/resolve/main/eight/results/matrix.csv">All 234 results ↗</a><a href="_HF_/resolve/main/eight/results/decisions.csv">Astra decisions ↗</a><a href="_HF_/resolve/main/eight/results/demonstrations.csv">Training split ↗</a><a href="_HF_/tree/main/eight">Code &amp; recordings ↗</a></p>
+</section>
+</main>
+<footer><div class="bar wrap"><a href="seven.html">← Phase 7 · Script vs. Astra</a><a href="#compare">Back to results ↑</a></div></footer>
+<script type="application/json" id="payload">_DATA_</script>
+_SOURCES_
+<script>_JS_</script>
+</body>
+</html>
