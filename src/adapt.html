@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving objects · Phase 6 · Robot Manipulation Bench</title>
+<style>_STYLE_</style>
+</head>
+<body>
+<header><div class="wrap bar"><a href="index.html#adapt">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#score">Scores</a><a href="#viewer">Replays</a><a href="#load">Weight</a><a href="#timing">Timing</a><a href="#method">Method</a></nav></div></header>
+<main class="wrap">
+<section id="score">
+<div class="tag">06 &nbsp; / &nbsp; Moving tabletop &nbsp; · &nbsp; 29 December 2026</div>
+<div class="intro"><h1>Can the hand adapt<br>to the load?</h1><p>_LEAD_</p></div>
+<div class="panel">
+<div class="bar"><h2>Seven ways to move the same object</h2><div id="metric" class="switch"><button data-k="clean12">12 s</button><button data-k="clean20" aria-pressed="true">20 s</button><button data-k="strict">Strict</button><button data-k="lift">Lift</button></div></div>
+<p id="def" class="hint"></p>
+<div class="filters">
+<label>Motion model<select id="model"><option value="">All three VLAs</option><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label>Object<select id="kind"><option value="">Bottles and cups</option><option value="B">Bottles</option><option value="C">Cups</option></select></label>
+<label>Grip rule<select id="rule"><option value="">Both settings</option><option value="fixed">Fixed</option><option value="adaptive">Adaptive</option></select></label>
+<button id="reset">Reset filters</button>
+</div>
+<div class="clip"><table class="board"><thead><tr><th>Who controls the hand?</th><th>Phase 5<br><small>Original scenes</small></th><th>Phase 6<br><small>Same scenes</small></th><th>Phase 6<br><small>New scenes</small></th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p class="hint">Compare the first five rows across phases. The two new rows have no Phase 5 score. Astra without a VLA and the local controller alone each run once per grip and scene. The grip filter changes only rows with local assistance.</p>
+<div class="readout" id="pairs" aria-live="polite"></div>
+</div>
+<div class="panel">
+<div class="bar"><h3>Motion models side by side</h3><label>Scene set<select id="block"><option value="both">Phase 6 · All 12</option><option value="same">Phase 6 · Original six</option><option value="new">Phase 6 · New six</option><option value="old">Phase 5 · Original six</option></select></label></div>
+<p class="hint" id="modelrule"></p>
+<div class="clip"><table><thead><tr><th>Configuration</th><th>π0.5-LIBERO</th><th>Versal-9B</th><th>Versal-16B</th></tr></thead><tbody id="modelscores"></tbody></table></div>
+<p class="hint">This table always shows all three motion models. It shares the score, object and grip filters above. Direct Astra and local-only use no VLA. A dash means the configuration or measurement was unavailable.</p>
+</div>
+</section>
+<section id="viewer">
+<div class="tag">01 &nbsp; / &nbsp; Replay the evidence</div>
+<div class="intro"><h2>Follow the fingers.</h2><p>Each tile shows the simulator’s recorded camera, sampled four times a second. The slider moves every hand together. A finished run holds its last image.</p></div>
+<div class="panel">
+<div class="filters">
+<label>Scene<select id="scene"></select></label>
+<label>Compare<select id="view"><option value="seven">All seven setups</option><option value="models">Three VLAs</option><option value="phases">Phase 5 and 6</option><option value="grip">Two grip rules</option></select></label>
+<label id="mv">VLA<select id="policy"><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label id="mc" hidden>Setup<select id="which"></select></label>
+<label id="mg">Grip<select id="force"><option value="fixed">Fixed</option><option value="adaptive">Adaptive</option></select></label>
+</div>
+<div class="examples"><span>Try a replay</span><button id="eg-close">Bottle · Ask to close</button><button id="eg-cup">Cup · High release</button><button id="eg-weight">Load · 350 g</button></div>
+<div class="scrub"><button id="play">Play</button><input type="range" min="0" max="79" value="24" id="time" aria-label="Timeline in quarter seconds"><output id="sec"></output></div>
+<video muted playsinline preload="auto" id="movie" aria-hidden="true"></video>
+<div id="tiles"></div><p class="hint" id="leg">Select a tile to see what happened and when. Use the event buttons to jump to the nearest following video frame. The sensor log samples five times as often as the video.</p>
+<div class="readout" id="inspect" aria-live="polite"></div>
+<p class="hint" id="alert"></p>
+</div>
+</section>
+<section id="load">
+<div class="tag">02 &nbsp; / &nbsp; A controlled change in weight</div>
+<div class="intro"><h2>One bottle.<br>Three hidden loads.</h2><p>The camera sees the same shape and color on the same moving table. The simulator changes only the weight. Tiny differences in settling can change the starting pixels.</p></div>
+<div class="tri" id="weight"></div>
+<div class="note"><p><b>How the hand weighs an object.</b> After lifting, the hand holds still for two seconds. With both fingers touching, the controller takes the median of seven wrist force changes and divides by gravity. A large reading can slow acceleration. A missed pickup gives no estimate.</p>
+<p>_MASS_</p></div>
+</section>
+<section id="timing">
+<div class="tag">03 &nbsp; / &nbsp; Two clocks</div>
+<div class="intro"><h2>What did speed buy us?</h2><p>The GPU predicts a batch of movements. Separately, the planner reviews sensor readings and replies over a network. The hand keeps moving every 50 milliseconds while it waits for either.</p></div>
+<div class="panel"><h3>Time to produce a movement batch</h3>
+<div class="clip"><table><thead><tr><th>VLA</th><th>Phase 5 median</th><th>Phase 6 median</th><th>Phase 6 p95</th><th>Phase 6 batches</th></tr></thead><tbody id="speeds"></tbody></table></div>
+<p class="hint">The median is the middle observation. The 95th percentile is the time within which 95% of batches arrived. Times include communication with the inference process. They exclude unused final batches. This is our hardware and software setup.</p>
+<div class="readout"><b>The two Versal models took different paths.</b> _SPEED_</div></div>
+<div class="panel"><h3>When did Astra get a say?</h3><p>_PLANNER_</p>
+<div class="clip"><table><thead><tr><th>Matched Phase 6 tests</th><th>Without Astra</th><th>With Astra</th><th>Only with</th><th>Only without</th></tr></thead><tbody id="planner"></tbody></table></div>
+<p class="hint">Clean at 20 seconds. Each pair uses the same starting scene and motion model. The local-assistance pairs also match the grip rule. This includes late and missing replies. Live timing and predictions can vary between trials.</p>
+<div class="readout">_NETWORK_</div></div>
+</section>
+<section id="method"><div class="tag">04 &nbsp; / &nbsp; Method and limitations</div><div class="intro"><h2>What the test measures</h2><p>_NEXT_</p></div>
+<div class="panel details">
+<details open><summary>What changed in 6A through 6D?</summary>
+<ol><li><b>Intercept.</b> The depth camera tracks the moving table and item. A five-sample velocity estimate adjusts the aim for shorter profiles. Taller ones keep the earlier prediction.</li>
+<li><b>Grip point.</b> The controller looks for the transition from the neck to the body. It aims 26–27 mm below the top of tall objects and 60% up shorter ones.</li>
+<li><b>Weigh.</b> The wrist reports the change in force during the hold. The first available estimate is used for our error analysis. Regrasps may produce another estimate.</li>
+<li><b>Carry.</b> The hand lifts tall items more slowly, adjusts speed and acceleration to the estimated load and watches for slip. Light cups keep the earlier travel profile.</li></ol>
+<p>In 258 local mechanical trials we screened different settings. In the 36 matched delay trials, Phase 5 produced 15 strict releases and the new combination produced 14. We kept the new version to test its behavior with real model delays. The local tests never enter the score table.</p><p>In a follow-up on the Mac, the same local rule finished 4/12 by 20 seconds when it started immediately and 6/12 when it started 4.8 seconds late. A delay also changes where the moving object is when the fingers close. The delayed version missed the 12-second deadline every time. This test had no VLA or live planner, and the Mac’s immediate score differed from the GPU worker’s 7/12 on the original scenes.</p></details>
+<details open><summary>Why did Versal-9B ask to close without closing?</summary>
+<p>On the original 12 local attempts the model asked for closure every time. In 11, the software was still aligning vertically during a request and never sent a close command to the fingers. In Phase 5 it sent that command in 8 of 12. A brief request can expire before the hand reaches the right height.</p><p>With Astra’s standing permission in Phase 6, all 12 attempts lifted the item, but only three finished cleanly. Getting two fingers around it still leaves the hold, carry and set-down. These comparisons include differences in timing.</p></details>
+<details><summary>Who chooses the movement?</summary><dl id="roles"></dl></details>
+<details><summary>What is a clean transfer?</summary><p>After lifting, the object must stand within 10° of vertical on the target area of the blue table. The fingers must be open and clear. Movement must stay below 1.5 mm per step for ten consecutive steps. A tilt over 45°, a fall over 35 mm below the table, or any lost bead rules out a clean result.</p>
+<p>The strict check adds a recorded set-down, opening and three consecutive clearance readings, followed by no later finger contact through the end of recording. It requires the local controller. The simulation ends at ten stable readings, a drop or 20 seconds. A later disturbance is outside our measurements.</p><p>Release height is a separate diagnostic. We sample the height of the object’s base at the first 50 ms step after its last recorded finger contact. A few millimeters below zero can occur as the simulator settles. This measure does not affect the scores.</p></details>
+<details><summary>How fair is the comparison?</summary><p>We used the same checkpoints, simulator, scoring code and six previous starts for the matched trials. Controller changes, a faster decoder, live agents and network delays can all affect the result. Each exact combination ran once. Only Phase 6 ran on the six new scenes. Three new bottles share a design. Three new cups vary in geometry, weight, color and position. Every cup contains 28 beads as a simplified spill test.</p><p>All seven setups use the same 12 scenes. VLA-specific rows count three separate models, while direct and controller-only rows count one system each. The first 120 comparisons cover the original five setups. The additional 30 familiar and 150 unseen attempts stay outside that comparison. No model weights were trained here.</p></details>
+</div>
+<footer><a href="_HF_/blob/main/adapt/README.md">Report</a><a href="_HF_/resolve/main/adapt/results/trials.csv">300 trials</a><a href="_HF_/resolve/main/adapt/results/pairs.csv">120 matched pairs</a><a href="_HF_/resolve/main/adapt/results/decisions.csv">Astra commands</a><a href="_HF_/resolve/main/adapt/results/local.csv">Local tests</a><a href="_HF_/resolve/main/adapt/results/touchdown.csv">Release heights</a><a href="_HF_/resolve/main/adapt/results/closing.csv">Finger commands</a><a href="_HF_/resolve/main/adapt/results/delay_check.csv">Delay checks</a><a href="index.html#adapt">Field guide</a></footer>
+</section></main>
+<script type="application/json" id="data">_DATA_</script>
+_SOURCES_
+<script>_JS_</script></body></html>
