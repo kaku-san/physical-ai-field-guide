@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving objects · Phase 7 · Robot Manipulation Bench</title>
+<style>_STYLE_</style>
+</head>
+<body>
+<header><div class="wrap bar"><a href="index.html#seven">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#score">Scores</a><a href="#viewer">Replays</a><a href="#script">Script test</a><a href="#timing">Timing</a><a href="#method">Method</a></nav></div></header>
+<main class="wrap">
+<section id="score">
+<div class="tag">07 &nbsp; / &nbsp; Moving tabletop &nbsp; · &nbsp; 29 December 2026</div>
+<div class="intro"><h1>Does a live planner<br>help the hand?</h1><p>_LEAD_</p></div>
+<div class="panel">
+<div class="bar"><h2>Eight ways to move the same object</h2><div id="metric" class="switch"><button data-k="clean12">12 s</button><button data-k="clean20" aria-pressed="true">20 s</button><button data-k="strict">Strict</button><button data-k="lift">Lift</button></div></div>
+<p id="def" class="hint"></p>
+<div class="filters">
+<label>Motion model<select id="model"><option value="">All three VLAs</option><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label>Object<select id="kind"><option value="">Bottles and cups</option><option value="B">Bottles</option><option value="C">Cups</option></select></label>
+<label>Grip rule<select id="rule"><option value="">Both settings</option><option value="fixed">Fixed</option><option value="adaptive">Adaptive</option></select></label>
+<button id="reset">Reset filters</button>
+</div>
+<div class="clip"><table class="board"><thead><tr><th>Who controls the hand?</th><th>Phase 5<br><small>Original scenes</small></th><th>Phase 6<br><small>Original</small></th><th>Phase 7<br><small>Original</small></th><th>Phase 6<br><small>Held out</small></th><th>Phase 7<br><small>Retest</small></th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p class="hint">Compare the first five rows across phases. The last two columns use the six scenes first held out in Phase 6. The script appears only in Phase 7. Astra without a VLA and the local controller alone each run once per grip and scene. The grip filter changes only rows with local assistance.</p>
+<div class="readout" id="pairs" aria-live="polite"></div>
+</div>
+<div class="panel">
+<div class="bar"><h3>Motion models side by side</h3><label>Scene set<select id="block"><option value="both">Phase 7 · All 12</option><option value="seven-original">Phase 7 · Original six</option><option value="seven-other">Phase 7 · Retest</option><option value="six">Phase 6 · All 12</option><option value="same">Phase 6 · Original six</option><option value="new">Phase 6 · Held out</option><option value="old">Phase 5 · Original six</option></select></label></div>
+<p class="hint" id="modelrule"></p>
+<div class="clip"><table><thead><tr><th>Configuration</th><th>π0.5-LIBERO</th><th>Versal-9B</th><th>Versal-16B</th></tr></thead><tbody id="modelscores"></tbody></table></div>
+<p class="hint">This table always shows all three motion models. It shares the score, object and grip filters above. Direct Astra and local-only use no VLA. A dash means the configuration or measurement was unavailable.</p>
+</div>
+</section>
+<section id="viewer">
+<div class="tag">01 &nbsp; / &nbsp; Replay the evidence</div>
+<div class="intro"><h2>Follow the fingers.</h2><p>Each tile shows a Phase 7 simulator recording, sampled four times a second. The slider moves every hand together. A finished run holds its last image.</p></div>
+<div class="panel">
+<div class="filters">
+<label>Scene<select id="scene"></select></label>
+<label>Compare<select id="view"><option value="seven">All eight setups</option><option value="models">Three VLAs</option><option value="duel">Astra vs fixed instruction</option><option value="grip">Two grip rules</option></select></label>
+<label id="mv">VLA<select id="policy"><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label id="mc" hidden>Setup<select id="which"></select></label>
+<label id="mg">Grip<select id="force"><option value="fixed">Fixed</option><option value="adaptive">Adaptive</option></select></label>
+</div>
+<div class="examples"><span>Try a replay</span><button id="eg-close">Bottle · Compare orders</button><button id="eg-cup">Cup · Compare orders</button><button id="eg-weight">Load · 350 g</button></div>
+<div class="scrub"><button id="play">Play</button><input type="range" min="0" max="79" value="24" id="time" aria-label="Timeline in quarter seconds"><output id="sec"></output></div>
+<video muted playsinline preload="auto" id="movie" aria-hidden="true"></video>
+<div id="tiles"></div><p class="hint" id="leg">Select a tile to see what happened and when. Use the event buttons to jump to the nearest following video frame. The sensor log samples five times as often as the video.</p>
+<div class="readout" id="inspect" aria-live="polite"></div>
+<p class="hint" id="alert"></p>
+</div>
+</section>
+
+<section id="script">
+<div class="tag">02 &nbsp; / &nbsp; The instruction test</div>
+<div class="intro"><h2>One sentence.<br>Two sources.</h2><p>_SCRIPT_</p></div>
+<div class="panel"><div class="bar"><h3>What changed when we replaced Astra?</h3><div class="switch"><button id="pair20" aria-pressed="true">20 s</button><button id="pairStrict" aria-pressed="false">Strict</button></div></div>
+<div class="clip"><table class="pair"><thead><tr><th id="pairLabel">Clean by 20 seconds</th><th>Pairs</th><th>Astra</th><th>Script</th><th>Only Astra</th><th>Only script</th></tr></thead><tbody id="versus"></tbody></table></div>
+<p class="hint">These totals cover the full experiment. Each pair uses the same VLA, grip setting, starting scene and local controller. The rows describe overlapping groups. The last two columns count passes where the alternative failed.</p>
+<div class="readout"><b>What the script does</b><p>It sends one preset command at normal speed. “Pick up the moving object, lift and hold upright for two seconds, then carry it upright to the stationary blue table and release gently.” The controller can close near the item, then open at the destination. It still has to locate the object and verify the grasp.</p>
+<p>We replayed the time of the first Astra decision in the paired trial. If Astra never replied we scheduled the script at 4 seconds and flagged that pair. A run that ended before its trigger stays in the overall score. The script never reads Astra’s words, selected speed, camera feed or score.</p></div>
+<p>_PLANNER_</p><h3 style="margin-top:23px">Where the Versal-9B strict scores differed</h3><p class="hint">Select a pair to replay it. The button names the side that passed the strict release check.</p><div class="examples" id="swaps"></div></div>
+</section>
+<section id="timing">
+<div class="tag">03 &nbsp; / &nbsp; From sensing to action</div>
+<div class="intro"><h2>Did the grip hold?</h2><p>_MASS_</p></div>
+<div class="panel"><h3>Where transfers broke down</h3><div class="clip"><table><thead><tr><th>Local control enabled</th><th>Attempts</th><th>Lifted</th><th>Held still</th><th>Reached zone</th><th>Clean</th><th>Strict</th></tr></thead><tbody id="stage"></tbody></table></div><p class="hint">Milestones can occur on different attempts within a trial. An object can slip free and settle upright without a controlled release. The strict check catches this.</p></div>
+<div class="panel"><h3>Time to predict and apply a movement batch</h3>
+<div class="clip"><table><thead><tr><th>VLA</th><th>Median</th><th>95th percentile</th><th>Median age at use</th><th>Batches</th></tr></thead><tbody id="speeds"></tbody></table></div>
+<p class="hint">The prediction timer includes worker communication. Age measures the delay between capturing the observation and first using the prediction, in 50 ms steps. The simulator continues to run throughout.</p><div class="readout">_NETWORK_</div></div></section>
+<section id="method"><div class="tag">04 &nbsp; / &nbsp; Method and limits</div>
+<div class="intro"><h2>What changed?</h2><p>_NEXT_</p></div>
+<div class="panel details">
+<details open><summary>Phase 7A through 7D</summary>
+<ul class="methods">
+<li><b>7A &nbsp; Weigh early</b>Measure the load during the two-second hold. Five stable wrist readings set a lower bound on adaptive grip effort while the hand is still. Fixed grip stays fixed during carry.</li>
+<li><b>7B &nbsp; Choose the grip height</b>Use the camera’s estimate of the neck length. Aim 24–26 mm below the top of a tall bottle. Aim 60% of the way up a cup. We tested deeper grips locally.</li>
+<li><b>7C &nbsp; Remember a brief request</b>Keep a nearby close request for up to 0.8 seconds after its last refresh. Cancel it if tracking goes stale, alignment drifts too far or the planner explicitly opens. Require alignment before closing.</li>
+<li><b>7D &nbsp; Watch for slipping</b>Use four readings to project the next 100 milliseconds. Two of three signs must agree before slowing the carry. The signs are a sliding contact patch, changing finger gap and falling pressure. Adaptive grip can also squeeze more. The older emergency brake stays active.</li>
+</ul><p>_LOCAL_</p></details>
+<details><summary>Who controls what in the eight setups?</summary><dl id="roles"></dl></details>
+<details><summary>What can the scores tell us?</summary><p>One moving item, one complete recording per condition, two time limits. The 12 original and retest scenes are reused across models. The held-out scenes were already evaluated in Phase 6. Only the original six were used for local tuning. Coffee is represented by 28 beads. These results describe this simulation and cannot establish real-world reliability.</p>
+<p>We used unchanged model weights. The three workers ran independently. The agents received camera-derived tracking and robot feedback. They could not see scores, true weights or the VLA name. All seven previous setups ran before the scripted comparison on each worker. Timing variation can change a moving pickup even with identical instructions.</p></details>
+</div>
+<footer><a href="_HF_/tree/main/seven">Source and recordings ↗</a><a href="_HF_/resolve/main/seven/results/trials.csv">372 trial rows ↗</a><a href="_HF_/resolve/main/seven/results/instructions.csv">72 instruction pairs ↗</a><a href="adapt.html">Phase 6 replays</a><a href="index.html#seven">Field guide</a></footer>
+</section></main>
+<script type="application/json" id="data">_DATA_</script>
+_SOURCES_
+<script>_JS_</script></body></html>

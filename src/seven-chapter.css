@@ -1,0 +1,8 @@
+#seven .grTable + p + h3, #seven p.grOverview + h3 {margin-top:1.2em}
+@media print{
+  #guideindex {zoom:.91}
+  #guideindex ul {row-gap:0}
+  #seven .grTable + p + h3, #seven p.grOverview + h3 {margin-top:8px}
+  #seven :is(th,td) {padding:3px 4px}
+  #seven p {font-size:9.35pt;line-height:1.36}
+}
