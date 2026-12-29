@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean transfers · Phases 4 and 5</title>
+<style>_STYLE_</style></head><body>
+<header><div class="wrap line"><a href="index.html#carry" class="home">Physical AI &nbsp; / &nbsp; Field guide</a><nav><a href="#replay">Replay</a><a href="#benchmark">Scores</a><a href="#mechanics">What changed</a><a href="#sources">Data</a></nav></div></header>
+<main class="wrap">
+<section id="replay">
+<div class="intro"><div><div class="kicker">Moving tabletop &nbsp; / &nbsp; Phase 5</div><h1>Can the hand leave cleanly?</h1></div>
+<p>_LEAD_</p></div>
+<div class="filters">
+<label>Robot policy<select id="model"><option value="A" hidden disabled>No VLA</option><option value="P">π0.5-LIBERO</option><option value="N">Versal-9B</option><option value="X">Versal-16B</option></select></label>
+<label>Control setup<select id="config"><option value="0">VLA · original timing</option><option value="1">VLA · corrected timing</option><option value="2">VLA + local controller</option><option value="3">VLA + controller + Astra</option><option value="4" selected>Direct Astra + controller</option></select></label>
+<label>Moving start<select id="scene"><option value="B0">Short amber bottle</option><option value="B1">Tall blue bottle</option><option value="B2">Wide plum bottle</option><option value="C0">Coral cup</option><option value="C1" selected>Jade cup</option><option value="C2">Wide ivory cup</option></select></label></div>
+<div class="panels">_CARDS_</div>
+<div class="line player"><button id="play">Play</button><input id="seek" type="range" aria-label="Replay time in seconds" min="0" max="20" step=".25" value="12"><output id="time">12.00 s</output><button id="start">Restart</button></div>
+<div class="line hint"><span id="role"></span><span>4 frames/s · 20 control steps/s · End frames held</span></div>
+<div class="line bar"><label>Inspect events<select id="law"><option value="0">4 · Fixed</option><option value="1">5 · Fixed</option><option value="2">4 · Adaptive</option><option value="3">5 · Adaptive</option></select></label><div id="moments" class="line"></div></div>
+<p id="decision" class="note"></p>
+<p class="note">Each view starts from matching camera images. The hand moves at 20 control steps per second. The replay shows a frame every quarter second. Select an event to jump to the nearest frame. The label underneath each view gives the final outcome.</p>
+</section>
+<section id="benchmark">
+<div class="intro"><div><div class="kicker">Phase 4 → Phase 5 &nbsp; / &nbsp; 120 paired attempts</div><h2>Which runs finished cleanly?</h2></div><p>Compare each row across columns. The first two setups have no local grip controller. We reran each of them once per start. The change column adds both grip settings where applicable.</p></div>
+<div class="line bar"><div id="metrics"><button data-col="s12_clean">Clean at 12 s</button><button data-col="s20_clean" aria-pressed="true">Clean at 20 s</button><button data-col="controlled20">Verified clean at 20 s</button><button data-col="untouched">Verified without retouch</button><button data-col="arrived">In zone</button><button data-col="s20_placed">Placed</button><button data-col="s20_lifted">Lifted</button><button data-col="level_2s">Held level for 2 s</button><button data-col="s20_lost">Beads lost</button></div>
+<label>Trials<select id="subset"><option value="">All objects</option><option value="B">Bottles</option><option value="C">Cups</option></select></label></div>
+<p id="definition"></p>
+<div class="table"><table><thead><tr><th>Policy</th><th>Setup · select to replay</th><th>4 · Fixed</th><th>5 · Fixed</th><th>4 · Adaptive</th><th>5 · Adaptive</th><th>Change</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">The first two columns also hold the Phase 4 and Phase 5 control scores. A dash means the comparison does not apply. Each row has three bottle starts and three cup starts. The direct Astra row has no VLA and appears once.</p>
+</section>
+<section id="mechanics">
+<div class="intro"><div><div class="kicker">42 matched starts &nbsp; / &nbsp; Each grip setting</div><h2>Where did transfers break down?</h2></div><p>_FINDING_</p></div>
+<div class="table"><table><thead><tr><th>By 20 seconds</th><th>4 · Fixed</th><th>5 · Fixed</th><th>4 · Adaptive</th><th>5 · Adaptive</th></tr></thead><tbody>_STAGES_</tbody></table></div>
+<p class="note">These are counts of attempts reaching each milestone. A retry stays part of the original attempt. The simulator checks clean placement independently of the controller’s finger sensors.</p>
+<article class="pair"><h3>The same cup, two releases</h3>
+<p>Watch the coral cup at 9.70 seconds. Both hands made exactly the same first 194 movements. Astra's earlier request to open lets the controller lower the cup once it arrives. The other hand keeps carrying until it loses its grip. Both earn a clean score at 20 seconds.</p>
+<video controls muted playsinline preload="metadata" src="_PAIR_" aria-label="Matched coral cup comparison for π0.5 with fixed grip"></video></article>
+<div class="columns two">
+<article><h3>5A · Where to close</h3><p>The camera estimates height. For a tall object the hand closes 26 mm below the top. For a shorter one it aims at 60% of the height. That choice came from six grasp tests on each object under each grip setting.</p></article>
+<article><h3>5B · How fast to move</h3><p>Instead of jumping between speed limits, the hand gradually accelerates, then slows near the blue table. The ramp lasts 1.2 seconds for a bottle and 0.8 seconds for a cup.</p></article>
+<article><h3>5C · How to recover</h3><p>As long as both fingers still feel the object, the hand can slow down in stages. If the contact point moves slightly and then settles, the controller checks stability again before restarting. Losing a finger signal stops travel immediately.</p></article>
+<article><h3>5D · How to let go</h3><p>Near the pickup height the hand can open when descent almost stops. This is an estimate of support. It keeps the fingers spread as it withdraws. We count any later touch until the trial ends.</p></article>
+</div>
+<div class="columns two"><article><h3>Local practice</h3><p>We ran 240 scripted checks on these six scenes. In the final opening test, the previous release logic logged 3 verified clean transfers out of 12, all followed by contact. The selected version logged 6 out of 12 with no further contact. These checks share the same earlier changes.</p></article><article><h3>Live comparison</h3><p>_MATCH_</p><p>_NEXT_</p></article></div>
+<p class="note">_LIVE_ The six starts also informed controller tuning. Coffee is represented by 28 loose beads. A real liquid and a real gripper can behave differently. _COST_</p></section>
+<section id="sources"><div class="kicker">Check the evidence</div><nav class="refs">
+<a href="_HF_/blob/main/carry/README.md">Method</a><a href="_HF_/resolve/main/carry/results/local.csv">240 local checks</a><a href="_HF_/resolve/main/carry/results/phase45.csv">120 matched comparisons</a><a href="_HF_/resolve/main/carry/results/by_setup.csv">By setup</a><a href="_HF_/resolve/main/carry/results/decisions.csv">Astra decisions</a><a href="_HF_/tree/main/carry/results">Videos and raw logs</a><a href="_HF_/tree/main/land/results">Phase 4 recordings</a></nav></section></main>
+<script type="application/json" id="data">_DATA_</script><script>_JS_</script></body></html>
