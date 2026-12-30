@@ -4,9 +4,15 @@ We started with a bowl that a robot could not pick up. We ended with a stricter 
 
 [Watch the 55-second replay](media/nine/replay.mp4) · [Read Phase 9](lessons/nine.md) · [Trial data](data/nine/trials.csv) · [Earlier studies](HISTORY.md)
 
-[![Matched simulation views showing a controlled release and an unverified landing](media/nine/preview.jpg)](media/nine/replay.mp4)
+## Results by phase and model
+
+[![Clean landings on the same six starts in Phases 1–8 and verified releases on 100 new Phase 9 scenes](charts/phase-by-model.png)](charts/README.md)
+
+[All configurations and the Phase 8 test](charts/README.md) · [Full-size graph](charts/phase-by-model.png) · [Download the numbers](charts/results.csv)
 
 ## Phase 9 · Final results
+
+[![Matched simulation views showing a controlled release and an unverified landing](media/nine/preview.jpg)](media/nine/replay.mp4)
 
 **Keep the frozen controller for this task.** The Phase 8 local controller completed **57 of 100** new moving-object transfers with a verified release. Learning from 301 public demonstrations gave **47 of 100**. The strongest learned variant, **Public + π0.5 examples**, completed **50 of 100**.
 
