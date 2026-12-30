@@ -2,7 +2,7 @@
 
 [![Two views of the same cup, before and after the grip change](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/ten/cover.jpg)](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/comparison.mp4)
 
-[Watch the 48-second film](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/comparison.mp4) · [Every recording](ten-videos.md) · [Full findings](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/README.md) · [Data](https://huggingface.co/kakusanjain/robot-manipulation-bench/tree/main/ten/results) · [Credits](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/CREDITS.md)
+[Watch the 48-second film](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/comparison.mp4) · [Every recording](ten-videos.md) · [Hugging Face report](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/README.md) · [Data](https://huggingface.co/kakusanjain/robot-manipulation-bench/tree/main/ten/results) · [Credits](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/CREDITS.md)
 
 **Across the same 100 LitchiCore scenes, the local controller went from 53 to 72 verified transfers.** Its cup score went from 13 to 33 out of 50. Its bottle score went from 40 to 39 out of 50 with the bottle rule unchanged. On **20 fresh cup positions** the local controller improved from **5 to 18 verified transfers**.
 
@@ -22,7 +22,7 @@ Both phases used LitchiCore for this comparison. Each row covers 100 starts. A c
 
 On a cup estimated at 95 mm tall, the original hand aimed 57 mm above the table. The new hand aims 72 mm up, 23 mm below the rim. This leaves more room for the palm. The fingers still have to be aligned within 4 mm before closing. The camera estimates the height on each approach. No coordinates from the scoring program are given to the hand.
 
-The project changed this rule after studying the earlier failures. The 100 scenes are reused. We also repeated 18 older scenes per controller for continuity. The [paired table](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/paired.csv) labels those as anchor and keeps all 90 attempts out of the headline scores. The [earlier LitchiCore run](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/litchi/results/README.md) and the [original Mac study](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/nine/README.md) have different baselines.
+The project changed this rule after studying the earlier failures. The 100 scenes are reused. We also repeated 18 older scenes per controller for continuity. The [paired table](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/paired.csv) labels those as anchor and keeps all 90 attempts out of the headline scores. The [earlier LitchiCore run](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/litchi/results/README.md) and the [original Mac study](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/nine/README.md) have different baselines.
 
 ## The strongest evidence comes from fresh cups
 
@@ -37,7 +37,7 @@ On 13 starts the revision turned a failure into a verified transfer. None went t
 - **H12** passed the lift and hold checks, then lost its grip. [Watch the carry failure](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/videos/revised-043-local.mp4)
 - **H16** landed cleanly after contact was lost while lowering. The hand never confirmed a deliberate release. [Watch the landing](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/videos/revised-051-local.mp4)
 
-[Fresh results](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/holdout.csv) · [Height traces](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/height-traces.csv) · [Method and reproduction](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/METHODS.md)
+[Fresh results](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/holdout.csv) · [Height traces](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/height-traces.csv) · [Method and reproduction](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/METHODS.md)
 
 ## How to read the scores
 
@@ -45,11 +45,11 @@ On 13 starts the revision turned a failure into a verified transfer. None went t
 
 Across the five sets of 100 attempts there were 500 lifts. Of 473 clean landings, 112 lacked a verified release. In 82 of these the controller never issued a release event, and in 30 the fingers touched the item again after clearance. These are repeated views of the same scenes, so they are not 500 independent tests. The public-skills controller scored 75, just one above the 16B-example variant. The 9B-example variant led on cups (39/50) but scored 31/50 on bottles. The next control problem is keeping the grip through lowering and withdrawing without another touch.
 
-The eight Phase 9 videos are **new replays** of the previous local rule. Previously we saved only scores and fingerprints. None of the eight reproduced a bit-identical action stream. Six reproduced the archived verification outcome. B11 and C11 changed. All comparisons use the original Phase 9 scores. [Replay audit](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/replays.csv)
+The eight Phase 9 videos are **new replays** of the previous local rule. Previously we saved only scores and fingerprints. None of the eight reproduced a bit-identical action stream. Six reproduced the archived verification outcome. B11 and C11 changed. All comparisons use the original Phase 9 scores. [Replay audit](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/replays.csv)
 
 ## What the liquid check tells us
 
-The main score uses 28 beads weighing 112 g together. In a separate LitchiCore SPH test, water followed four old and four revised cup trajectories. All eight retained a nominal 112 mL. At high fill, two particles escaped on the revised C10 path, about 0.13 mL in the simulator. C11 lost a particle before movement in a stationary check, so its high-fill results are excluded. These small differences do not establish spill resistance with real coffee. The water could not push back on the arm. [Controls, limits and clips](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/water/README.md)
+The main score uses 28 beads weighing 112 g together. In a separate LitchiCore SPH test, water followed four old and four revised cup trajectories. All eight retained a nominal 112 mL. At high fill, two particles escaped on the revised C10 path, about 0.13 mL in the simulator. C11 lost a particle before movement in a stationary check, so its high-fill results are excluded. These small differences do not establish spill resistance with real coffee. The water could not push back on the arm. [Controls, limits and clips](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/water/README.md)
 
 ## What we learned through Phase 10
 
@@ -66,7 +66,7 @@ The main score uses 28 beads weighing 112 g together. In a separate LitchiCore S
 | 9 | Fit timing from 301 public examples, then include 23 archived successes | The Mac baseline verified 57/100 versus 47 for public skills. The GPU replication exposed a cup-height failure. |
 | 10 | Change the cup target, trace alignment and film every attempt | The new hand lifted all 20 fresh cups. Two still failed verification after pickup. |
 
-[All phases and configurations](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/phases.csv) · [Original model comparisons](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/charts/README.md) · [Earlier experiments](https://github.com/kaku-san/robot-manipulation-bench/blob/main/HISTORY.md)
+[All phases and configurations](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/phases.csv) · [Original model comparisons](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/charts/README.md) · [Earlier experiments](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/HISTORY.md)
 
 ## Closing decision
 
@@ -74,6 +74,6 @@ Keep the rim-relative target for this simulated hand and cup family. Preserve th
 
 ## Audit and costs
 
-The archive contains 590 scored recordings, 40 separate fresh checks, eight prior-controller replays, 22 fluid recordings and one comparison film. The [file manifest](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/files.csv) covers videos and pose or particle files. All 590 initial state and camera fingerprints match the earlier GPU run. The solver reached its iteration limit in 11 scored trials. They remain in the totals. [Warnings](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/warnings.csv) · [Scored trials](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/trials.csv)
+The archive contains 590 scored recordings, 40 separate fresh checks, eight prior-controller replays, 22 fluid recordings and one comparison film. The [file manifest](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/files.csv) covers videos and pose or particle files. All 590 initial state and camera fingerprints match the earlier GPU run. The solver reached its iteration limit in 11 scored trials. They remain in the totals. [Warnings](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/warnings.csv) · [Scored trials](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/trials.csv)
 
-Estimated Phase 10 compute was **$3.57** using Hugging Face running seconds at the recorded hourly rate. This includes startup, the extra experiments and failed fluid checks. The previous Phase 9 LitchiCore replication cost an estimated $3.54 separately. [Compute ledger](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/results/cost.csv) · [Sources and credit](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/CREDITS.md)
+Estimated Phase 10 compute was **$3.57** using Hugging Face running seconds at the recorded hourly rate. This includes startup, the extra experiments and failed fluid checks. The previous Phase 9 LitchiCore replication cost an estimated $3.54 separately. [Compute ledger](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/results/cost.csv) · [Sources and credit](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/CREDITS.md)

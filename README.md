@@ -4,7 +4,7 @@ We started with a bowl that the robot could not pick up. We finished by testing 
 
 ## Phase 10 · Closing results
 
-[Watch the 48-second film](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/comparison.mp4) · [Every recording](lessons/ten-videos.md) · [Full findings](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/README.md) · [Data](https://huggingface.co/kakusanjain/robot-manipulation-bench/tree/main/ten/results) · [Credits](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/CREDITS.md)
+[Watch the 48-second film](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/comparison.mp4) · [Every recording](lessons/ten-videos.md) · [Full findings](https://github.com/kaku-san/robot-manipulation-bench-guide/blob/main/lessons/ten.md) · [Data](https://huggingface.co/kakusanjain/robot-manipulation-bench/tree/main/ten/results) · [Credits](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/CREDITS.md)
 
 **Across the same 100 LitchiCore scenes, the local controller went from 53 to 72 verified transfers.** Its cup score went from 13 to 33 out of 50. Its bottle score went from 40 to 39 out of 50 with the bottle rule unchanged. On **20 fresh cup positions** the local controller improved from **5 to 18 verified transfers**.
 
@@ -20,7 +20,7 @@ We started with a bowl that the robot could not pick up. We finished by testing 
 
 Both phases used LitchiCore for this comparison. Each row covers 100 starts. A clean landing counts once the item settles upright with no tip, drop or bead loss. A verified transfer also requires a deliberate release, withdrawal and no further finger contact. Gained and lost count the starts that changed verdict. The five controllers share the same hand and sensing code. Model names identify archived training examples. **No live Astra or large VLA ran in Phase 9 or 10.**
 
-**What to keep.** Use the measured rim height for these cups. Check release separately from pickup. The 23 mm offset depends on this gripper. The water test followed recorded paths and cannot establish real spill safety. [Read the phase-by-phase lessons](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/README.md#what-we-learned-through-phase-10) · [Download all phase scores](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/ten/results/phases.csv) · [Liquid controls](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/water/README.md)
+**What to keep.** Use the measured rim height for these cups. Check release separately from pickup. The 23 mm offset depends on this gripper. The water test followed recorded paths and cannot establish real spill safety. [Read the phase-by-phase lessons](https://github.com/kaku-san/robot-manipulation-bench-guide/blob/main/lessons/ten.md#what-we-learned-through-phase-10) · [Download all phase scores](https://huggingface.co/kakusanjain/robot-manipulation-bench/resolve/main/ten/results/phases.csv) · [Liquid controls](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/water/README.md)
 
 ## Earlier results by phase and model
 

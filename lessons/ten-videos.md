@@ -187,7 +187,7 @@ We recorded these eight additional attempts with Phase 9 settings because the or
 
 ## Water
 
-[How this works](https://github.com/kaku-san/robot-manipulation-bench/blob/main/cafe/ten/water/README.md) · [Particle counts](../data/ten/water.csv). The water follows a prescribed path. An invalid control excludes the associated fill and cup from spill comparisons.
+[How this works](https://huggingface.co/kakusanjain/robot-manipulation-bench/blob/main/ten/water/README.md) · [Particle counts](../data/ten/water.csv). The water follows a prescribed path. An invalid control excludes the associated fill and cup from spill comparisons.
 
 | Clip | Fill | Particles lost | Use |
 |---|---:|---:|---|
